@@ -113,15 +113,44 @@ button{font:inherit;color:inherit;cursor:pointer}
 .slot svg{width:28px;height:28px;fill:currentColor}
 .slot.sel{outline:2px solid #fff;outline-offset:2px}
 .slot em{position:absolute;bottom:0;right:3px;font:800 12px 'Alegreya Sans';font-style:normal;text-shadow:0 1px 2px #000}
-#inv .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
-@media(max-width:560px){#inv .cols{grid-template-columns:minmax(0,1fr)}}
-#eqs .eq{display:flex;gap:8px;align-items:center;margin:5px 0}
-#eqs .eq span{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---- Charakterfenster ---- */
+#inv{width:min(860px,96vw);padding:12px 14px 14px}
+#inv .chh{display:flex;gap:10px;align-items:center;padding-right:44px;margin-bottom:8px}
+#inv .chh .por{width:42px;height:42px;font-size:17px}
+#inv .chh h2{font-size:20px}
+#inv .ch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+#inv .doll{display:grid;grid-template-columns:auto minmax(120px,170px) auto;gap:8px;align-items:stretch}
+#inv .ecol{display:flex;flex-direction:column;gap:6px}
+#inv .ecol .slot{width:52px;height:52px}
+#inv .ecol .slot small{position:absolute;left:0;right:0;bottom:-1px;font:700 9px 'Alegreya Sans';color:#9c8e74;letter-spacing:.2px;text-transform:uppercase;text-shadow:0 1px 2px #000}
+#inv .ecol .slot.empty{border-style:dashed;color:#5a5346}
+#inv .ecol .slot.empty svg{opacity:.55}
+#inv .prev{position:relative;border-radius:12px;border:1px solid #5a4a2e;background:radial-gradient(ellipse at 50% 35%,#3a3148 0%,#1a1722 60%,#0d0c12 100%);box-shadow:inset 0 0 30px #000a;min-height:226px;overflow:hidden}
+#inv .prev canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#inv .prev .pvhint{position:absolute;right:8px;top:6px;font-size:11px;color:#8a7d66;pointer-events:none}
+#inv .prev .pvlvl{position:absolute;left:8px;top:6px;font:700 12px Cinzel,serif;color:var(--gold);text-shadow:0 1px 2px #000;pointer-events:none}
+#inv .chr{min-width:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #4a3f2c;margin-bottom:8px}
+.tab{font:800 14px 'Alegreya Sans';color:#b9ab8f;background:transparent;border:0;border-bottom:3px solid transparent;padding:8px 12px;min-height:40px;border-radius:6px 6px 0 0}
+.tab.on{color:var(--gold);border-bottom-color:var(--gold);background:#ffffff0a}
+.tab em{font-style:normal;color:#9c8e74;font-weight:700;font-size:12px}
+.ct{display:none}.ct.on{display:block}
 #bagg{display:grid;grid-template-columns:repeat(auto-fill,48px);gap:7px}
 #stt{font-size:14px;line-height:1.5;color:#e9dcc0}
-#tip{margin-top:12px;background:#0a0a10cc;border:1px solid #444;border-radius:10px;padding:10px 12px;display:none;font-size:15px;line-height:1.4}
+.sgrp{margin-bottom:8px}
+.sgrp h3{margin:4px 0 2px;font-size:13px;color:#c9b682;letter-spacing:.3px}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:3px 8px;border-radius:6px}
+.srow:nth-child(even){background:#ffffff07}
+.srow b{color:#fff;font-weight:700;white-space:nowrap}
+.srow .gn{color:#5fe06a}
+.xpb{height:8px;border-radius:4px;background:#0008;border:1px solid #4a3f2c;overflow:hidden;margin:4px 0 2px}
+.xpb i{display:block;height:100%;background:linear-gradient(90deg,#8a5ad0,#d6a6ff)}
+#tip{position:absolute;z-index:3;width:min(270px,80vw);background:linear-gradient(#17151ef6,#0b0a10f6);border:1px solid #7a6440;border-radius:10px;padding:10px 12px;display:none;font-size:15px;line-height:1.4;box-shadow:0 8px 24px #000c}
 #tip.on{display:block}
 #tip .n{font-weight:800;font-size:17px}
+#tip .row{margin-top:8px}
+#tip .row .btn{flex:1;padding:8px 10px;font-size:15px}
+@media(max-width:640px){#inv .ch{grid-template-columns:minmax(0,1fr)}#inv .doll{grid-template-columns:auto minmax(0,1fr) auto;justify-content:center}#inv .prev{min-height:230px}}
 .gn{color:#5fe06a}.rd{color:#ff6a5a}
 i.cg,i.cs,i.ck{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-left:2px}
 i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{background:radial-gradient(circle at 35% 30%,#fff,#9aa3ad)}i.ck{background:radial-gradient(circle at 35% 30%,#ffc79a,#a85a24)}
@@ -172,10 +201,49 @@ i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{backgrou
 .ql b{color:#ffd23a}
 .qm{font:900 20px Georgia,serif;color:#ffd23a;width:22px;text-align:center;flex:none}
 .qm.g{color:#aaa}
-.tr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#ffffff08;margin:6px 0}
-.tr div{flex:1}
-.tr .rk{font-weight:800;color:#ffd23a;white-space:nowrap}
-.tr .btn{min-width:48px;padding:8px 12px}
+/* ---- Talente ---- */
+#tal{width:min(760px,96vw)}
+#tal .talw{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,1fr);gap:14px;align-items:start}
+.tree{position:relative;padding:6px 0 2px}
+.tier{display:flex;justify-content:center;gap:22px;position:relative;padding:6px 0}
+.tier+.tier::before{content:'';position:absolute;left:50%;top:-22px;width:2px;height:22px;background:linear-gradient(#6a5838,#c9a25a);transform:translateX(-50%)}
+.tier+.tier.locked::before{background:#4a4336}
+.tierl{text-align:center;font:700 12px Cinzel,serif;color:#9c8e74;margin:2px 0 0;letter-spacing:.4px}
+.tierl.ok{color:#c9b682}
+.tn{width:104px;background:transparent;border:0;color:#e9dcc0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0}
+.tn .ic{width:60px;height:60px;border-radius:14px;border:2px solid #6a5838;background:radial-gradient(circle at 35% 30%,#3a3348,#15131c);display:grid;place-items:center;position:relative;box-shadow:0 3px 10px #000a,inset 0 0 10px #0008;transition:transform .12s}
+.tn .ic svg{width:34px;height:34px;fill:currentColor;color:#8f8470;filter:drop-shadow(0 1px 1px #000)}
+.tn .ic .rk{position:absolute;right:-8px;bottom:-8px;background:#1a1620;border:1px solid #6a5838;border-radius:8px;font:800 12px 'Alegreya Sans';padding:1px 5px;color:#c9b682}
+.tn.av .ic{border-color:#c9a25a;box-shadow:0 0 0 1px #c9a25a55,0 0 14px #e8c46a55,inset 0 0 10px #0008}
+.tn.av .ic svg{color:#f3e2b0}
+.tn.has .ic{border-color:#3ddc4a;background:radial-gradient(circle at 35% 30%,#2a4a30,#10201a)}
+.tn.has .ic svg{color:#bfffc4}.tn.has .ic .rk{color:#5fe06a;border-color:#3ddc4a}
+.tn.max .ic{border-color:#ffd23a;background:radial-gradient(circle at 35% 30%,#5a4a1a,#2a2010);box-shadow:0 0 16px #ffd23a66,inset 0 0 10px #0008}
+.tn.max .ic svg{color:#fff2a0}.tn.max .ic .rk{color:#ffd23a;border-color:#ffd23a}
+.tn.lk .ic{opacity:.55;filter:grayscale(.6)}
+.tn.sel .ic{outline:2px solid #fff;outline-offset:3px;transform:scale(1.06)}
+.tn .nm{font-size:13px;font-weight:700;line-height:1.15;text-align:center;color:#d9ccb0}
+.tn .pips{display:flex;gap:3px}
+.tn .pips i{width:9px;height:9px;border-radius:50%;background:#2a2633;border:1px solid #5a4e3a}
+.tn .pips i.on{background:#ffd23a;border-color:#ffe890;box-shadow:0 0 5px #ffd23a}
+.tinfo{background:#0a0a10aa;border:1px solid #4a3f2c;border-radius:12px;padding:10px 12px;min-height:150px;font-size:15px;line-height:1.4}
+.tinfo .n{font:800 18px 'Alegreya Sans';color:var(--gold)}
+.tinfo .rk{font-size:13px;color:#b9ab8f}
+.tinfo .eff{margin-top:6px}.tinfo .eff div{padding:2px 0}
+.tinfo .lock{color:#ff9a6a;font-size:14px;margin-top:6px}
+.tinfo .btn{width:100%;margin-top:10px}
+.tinfo .btn[disabled]{opacity:.4}
+.abl{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#ffffff08;margin:6px 0}
+.abl .ic{width:44px;height:44px;border-radius:50%;border:2px solid #c9a25a;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 35% 30%,var(--a),var(--b));box-shadow:0 2px 6px #000a}
+.abl .ic svg{width:22px;height:22px;fill:#fff;filter:drop-shadow(0 1px 1px #000)}
+.abl.lk .ic{filter:grayscale(1);opacity:.55}
+.abl b{font-size:16px}.abl .m{font-size:13px;color:#b9ab8f}.abl p{margin:2px 0 0;font-size:14px;line-height:1.35}
+@media(max-width:640px){#tal .talw{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:420px){.tn .ic{width:52px;height:52px}.tn .ic svg{width:30px;height:30px}.tier{padding:3px 0}.tinfo{min-height:0}}
+#abtip{position:fixed;z-index:30;max-width:min(300px,70vw);background:linear-gradient(#17151ef6,#0b0a10f6);border:1px solid #7a6440;border-radius:10px;padding:8px 11px;font-size:14px;line-height:1.35;pointer-events:none;display:none;box-shadow:0 8px 24px #000c}
+#abtip.on{display:block}
+#abtip b{font-size:16px;color:var(--gold)}
+#abtip .m{color:#b9ab8f;font-size:13px}
 @media (max-width:640px){#tf{top:118px;left:8px}#qt{top:196px}.bars{width:150px}#side{top:162px;right:10px;flex-direction:row}#quick{top:214px;right:10px;left:auto;bottom:auto;transform:none}}
 @media (max-height:420px){#qt{width:200px}#qt p{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -218,11 +286,21 @@ i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{backgrou
 
   <div class="panel" id="dlg"><button class="x" data-close="dlg">×</button><h2 id="dlgn"></h2><div class="sub" id="dlgs"></div><div id="dlgb"></div><div class="row" id="dlgr"></div></div>
   <div class="panel" id="loot"><button class="x" data-close="loot">×</button><h2>Beute</h2><div class="sub" id="lootn"></div><div id="lootl"></div><div class="row"><button class="btn" id="lootall">Alles plündern</button></div></div>
-  <div class="panel" id="inv"><button class="x" data-close="inv">×</button><h2>Ausrüstung &amp; Tasche</h2><div class="sub" id="invsub"></div>
-    <div class="cols"><div><h3>Angelegt</h3><div id="eqs"></div><h3>Werte</h3><div id="stt"></div></div><div><h3>Tasche <span class="sub" id="bagc"></span></h3><div id="bagg"></div><div class="rw" style="margin-top:10px"><span id="coins"></span><button class="btn s" id="selljunk" style="display:none">Schrott verkaufen</button></div></div></div>
+  <div class="panel" id="inv"><button class="x" data-close="inv">×</button>
+    <div class="chh"><div class="por" id="cpor">V</div><div><h2 id="chn">Abenteurer</h2><div class="sub" id="invsub"></div></div></div>
+    <div class="ch">
+      <div class="doll"><div class="ecol" id="eqL"></div><div class="prev"><canvas id="pv"></canvas><span class="pvlvl" id="pvlvl"></span><div class="pvhint">Ziehen zum Drehen</div></div><div class="ecol" id="eqR"></div></div>
+      <div class="chr"><div class="tabs"><button class="tab on" data-ct="stats">Werte</button><button class="tab" data-ct="bag">Tasche <em id="bagc"></em></button></div>
+        <div class="ct on" id="ctstats"><div id="stt"></div></div>
+        <div class="ct" id="ctbag"><div id="bagg"></div><div class="rw" style="margin-top:10px"><span id="coins"></span><button class="btn s" id="selljunk" style="display:none">Schrott verkaufen</button></div></div></div>
+    </div>
     <div id="tip"></div></div>
   <div class="panel" id="ql"><button class="x" data-close="ql">×</button><h2>Questlog</h2><div class="sub" id="qlsub"></div><div id="qlb"></div></div>
-  <div class="panel" id="tal"><button class="x" data-close="tal">×</button><h2>Talente</h2><div class="sub" id="talsub"></div><div id="talb"></div><div class="row"><button class="btn s" id="talreset">Talente zurücksetzen</button></div></div>
+  <div class="panel" id="tal"><button class="x" data-close="tal">×</button><h2>Talente &amp; Fähigkeiten</h2><div class="sub" id="talsub"></div>
+    <div class="tabs"><button class="tab on" data-tt="tal">Talente <em id="talfree"></em></button><button class="tab" data-tt="ab">Fähigkeiten</button></div>
+    <div class="ct on" id="tttal"><div class="talw"><div class="tree" id="talb"></div><div class="tinfo" id="tinfo"></div></div><div class="row"><button class="btn s" id="talreset">Talente zurücksetzen</button></div></div>
+    <div class="ct" id="ttab"><div id="abl"></div></div></div>
+  <div id="abtip"></div>
   <div class="panel" id="menu"><button class="x" data-close="menu">×</button><h2>Menü</h2>
     <div class="row"><button class="btn s" id="mSnd">Ton: an</button><button class="btn s" id="mFs">Vollbild</button><button class="btn s" id="mMus">Musik: an</button><button class="btn s" id="mGfx">Grafik: Hoch</button><button class="btn s" id="mReset">Neues Spiel</button></div>
     <div class="credits">3D-Modelle: <b>KayKit</b> von Kay Lousberg (kaylousberg.com) und <b>Quaternius</b> (quaternius.com), beide CC0 · Engine: three.js</div>
@@ -272,7 +350,7 @@ const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,un
 vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
 fragmentShader:'varying vec3 v;uniform vec3 sd;void main(){float h=v.y;vec3 top=vec3(.13,.24,.48);vec3 mid=vec3(.52,.50,.66);vec3 hor=vec3(.92,.66,.50);vec3 c=mix(hor,mid,smoothstep(0.,.22,h));c=mix(c,top,smoothstep(.22,.75,h));float s=max(dot(v,sd),0.);c+=vec3(1.,.62,.32)*pow(s,5.)*.7+vec3(1.,.8,.55)*pow(s,40.)*.6+vec3(1.,.95,.8)*pow(s,900.)*4.;if(h<0.)c=mix(hor,vec3(.5,.42,.38),clamp(-h*5.,0.,1.));gl_FragColor=vec4(c,1.);}'});
 const sky=new T.Mesh(new T.SphereGeometry(650,32,16),skyMat);sky.renderOrder=-1;scene.add(sky);
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?74:58;camera.updateProjectionMatrix();layoutBar&&layoutBar();}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?74:58;camera.updateProjectionMatrix();layoutBar&&layoutBar();pvSize();if(selItem)placeTip()}
 
 // ================= WORLD =================
 const LAKE={x:-70,z:-50};
@@ -480,10 +558,17 @@ function animModel(m,a,dt,now){
 }
 // ================= DATA =================
 const RAR=[{n:'Schrott',c:'#a3a3a3'},{n:'Gewöhnlich',c:'#f2f2f2'},{n:'Ungewöhnlich',c:'#3ddc4a'},{n:'Selten',c:'#3d8bff'},{n:'Episch',c:'#b65cff'}];
-const SLOTN={waffe:'Waffe',kopf:'Kopf',brust:'Brust',beine:'Beine'};
+const SLOTN={waffe:'Waffe',kopf:'Kopf',schultern:'Schultern',brust:'Brust',haende:'Hände',beine:'Beine',fuesse:'Füße',schmuck:'Schmuck'};
+const SLOTS=Object.keys(SLOTN),ARMF={kopf:.7,schultern:.8,brust:1.2,haende:.55,beine:1,fuesse:.6,schmuck:0};
 const ICON={
  waffe:'<path d="M19.5 2.5 21.5 4.5 10 16l-2-2zM6.2 14.8l3 3-1.6 1.6-1-1-2.4 2.4-1.4-1.4 2.4-2.4-1-1z"/>',
  kopf:'<path d="M4 14a8 8 0 0 1 16 0v5h-5.2v-5H9.2v5H4z"/>',
+ schultern:'<path d="M3 13c0-4 3-6 7-6h4c4 0 7 2 7 6v2h-4.5v-1.5a1.5 1.5 0 0 0-3 0V15h-3v-1.5a1.5 1.5 0 0 0-3 0V15H3z"/>',
+ haende:'<path d="M8 3h2v7h1V2h2v8h1V3h2v8h1V6h2v9a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9h2z"/>',
+ fuesse:'<path d="M7 3h6v8l6 4v2H16l-2 2H4v-4l3-2z"/>',
+ schmuck:'<path d="M12 2a5 5 0 0 1 5 5v1h-2V7a3 3 0 0 0-6 0v1H7V7a5 5 0 0 1 5-5zm0 8a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>',
+ crit:'<path d="M12 2l1.8 5.6L19 4.5l-3.1 5.2 6 .6-5 3.3 2.6 5.4L14 16l-2 5.8L10 16l-5.5 3 2.6-5.4-5-3.3 6-.6L5 4.5l5.2 3.1z"/>',
+ lock:'<path d="M7 10V8a5 5 0 0 1 10 0v2h1v11H6V10zm2 0h6V8a3 3 0 0 0-6 0z"/>',
  brust:'<path d="M7 3l5 2 5-2 4.2 4.2L18 10.4V21H6V10.4L2.8 7.2z"/>',
  beine:'<path d="M6 3h12v6l-2 12h-3.2L12 12l-.8 9H8L6 9z"/>',
  junk:'<path d="M8 4h8l-1.4 3.2A6.5 6.5 0 1 1 9.4 7.2z"/>',
@@ -507,23 +592,24 @@ const ICON={
  root:'<path d="M12 2v8M12 10c-3 2-6 3-8 7M12 10c3 2 6 3 8 7M12 10v12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
 };
 const svg=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
-const BASE={waffe:['Kurzschwert','Breitschwert','Langschwert','Runenklinge','Bastardschwert'],kopf:['Lederkappe','Kettenhaube','Eisenhelm','Hörnerhelm'],brust:['Lederwams','Kettenhemd','Schuppenpanzer','Brustplatte'],beine:['Lederhose','Kettenbeinlinge','Beinschienen','Schuppengamaschen']};
+const BASE={waffe:['Kurzschwert','Breitschwert','Langschwert','Runenklinge','Bastardschwert'],kopf:['Lederkappe','Kettenhaube','Eisenhelm','Hörnerhelm'],brust:['Lederwams','Kettenhemd','Schuppenpanzer','Brustplatte'],beine:['Lederhose','Kettenbeinlinge','Beinschienen','Schuppengamaschen'],
+  schultern:['Lederschulterstücke','Kettenschultern','Eisenschultern','Plattenschultern'],haende:['Lederhandschuhe','Kettenhandschuhe','Eisenfäustlinge','Panzerhandschuhe'],fuesse:['Lederstiefel','Kettenstiefel','Eisenstiefel','Plattenstiefel'],schmuck:['Kupferring','Silberring','Bernsteinamulett','Mondsteinring']};
 const STAFF=['Eichenstab','Eschenstab','Runenstab','Sternenstab','Kristallstab'],DAG=['Dolch','Langdolch','Kris','Schattendolch','Stilett'];
 const SUF=[['der Stärke',{str:1}],['der Ausdauer',{sta:1}],['des Geistes',{int:1}],['des Kriegers',{str:.6,sta:.6}],['des Runenwirkers',{int:.6,sta:.6}],['des Wolfes',{str:.6,int:.6}],['des Wächters',{sta:.7,str:.4,int:.3}]];
 const PRE=['Talwacht-','Dornfeld-','Grauwind-','Sternstahl-','Eichenherz-'];
 const CHESTCOL=['#6b5b4a','#8a7a62','#3f7a46','#2f5d8a','#6a3a8a'];
 let iid=1;
 function genItem(lvl,rar,slot,name){
-  slot=slot||pick(['waffe','kopf','brust','beine','brust','beine']);lvl=Math.max(1,lvl);
+  slot=slot||pick(['waffe','kopf','brust','beine','brust','beine','schultern','haende','fuesse','schmuck']);lvl=Math.max(1,lvl);
   const list=slot==='waffe'?(P.cls==='arkanist'?STAFF:P.cls==='schatten'?DAG:BASE.waffe):BASE[slot];
   const base=list[Math.min(list.length-1,Math.floor((lvl-1)/2)+ri(0,1))];
   const it={id:iid++,slot,rar,lvl,str:0,sta:0,int:0,arm:0};
-  const budget=(lvl*1.25+2)*[0,0,1,1.65,2.4][rar];
-  let suf=null;if(rar>=2){suf=P.cls==='arkanist'&&Math.random()<.6?pick([SUF[2],SUF[4]]):(P.cls==='krieger'||P.cls==='schatten')&&Math.random()<.6?pick([SUF[0],SUF[3]]):pick(SUF);for(const k in suf[1])it[k]=Math.max(1,Math.round(budget*suf[1][k]))}
+  const budget=(lvl*1.25+2)*(slot==='schmuck'?[0,.8,1.1,1.75,2.5]:[0,0,1,1.65,2.4])[rar];
+  let suf=null;if(rar>=2||slot==='schmuck'){suf=P.cls==='arkanist'&&Math.random()<.6?pick([SUF[2],SUF[4]]):(P.cls==='krieger'||P.cls==='schatten')&&Math.random()<.6?pick([SUF[0],SUF[3]]):pick(SUF);for(const k in suf[1])it[k]=Math.max(1,Math.round(budget*suf[1][k]))}
   it.name=name||((rar>=3?pick(PRE):'')+base+(suf?' '+suf[0]:''));
   const rm=[.6,1,1.15,1.32,1.55][rar];
   if(slot==='waffe'){const avg=(3+lvl*2.3)*rm;it.dmin=Math.round(avg*.75);it.dmax=Math.round(avg*1.25)}
-  else it.arm=Math.round((lvl*3+5)*rm*{kopf:.7,brust:1.2,beine:1}[slot]);
+  else it.arm=Math.round((lvl*3+5)*rm*ARMF[slot]);
   it.val=Math.round((lvl*9+10)*(1+rar*1.3));
   return it;
 }
@@ -590,11 +676,14 @@ const ABS={
     {k:'licht',n:'Lichtquell',lvl:1,cost:22,cast:2,a:'#fff2a0',b:'#3a8a3a',ic:ICON.heal,d:'Heilt dich.'},POT]
 };
 const TAL={
-  krieger:[['dmg','Waffenmeisterschaft','+4 % Schaden pro Rang'],['crit','Brutale Hiebe','+2 % kritische Trefferchance pro Rang'],['hp','Eiserne Haut','+5 % Gesundheit pro Rang'],['spec','Ungezügelter Zorn','+15 % Wut-Erzeugung pro Rang']],
-  schatten:[['dmg','Tödliche Klingen','+4 % Schaden pro Rang'],['crit','Schwachstellen','+2 % kritische Trefferchance pro Rang'],['hp','Zähigkeit','+5 % Gesundheit pro Rang'],['spec','Flinke Hände','+8 % Energie-Regeneration pro Rang']],
-  arkanist:[['dmg','Arkane Macht','+4 % Schaden pro Rang'],['crit','Brennender Fokus','+2 % kritische Trefferchance pro Rang'],['hp','Runenbarriere','+5 % Gesundheit pro Rang'],['spec','Klarer Geist','-6 % Manakosten pro Rang']],
-  runenklinge:[['dmg','Runenschärfe','+4 % Schaden pro Rang'],['crit','Sternenzorn','+2 % kritische Trefferchance pro Rang'],['hp','Wächterblut','+5 % Gesundheit pro Rang'],['spec','Lebensquell','+12 % Heilung pro Rang']]
+  krieger:[['dmg','Waffenmeisterschaft','+4 % Schaden pro Rang','waffe'],['crit','Brutale Hiebe','+2 % kritische Trefferchance pro Rang','crit'],['hp','Eiserne Haut','+5 % Gesundheit pro Rang','shield'],['spec','Ungezügelter Zorn','+15 % Wut-Erzeugung pro Rang','flame']],
+  schatten:[['dmg','Tödliche Klingen','+4 % Schaden pro Rang','waffe'],['crit','Schwachstellen','+2 % kritische Trefferchance pro Rang','crit'],['hp','Zähigkeit','+5 % Gesundheit pro Rang','shield'],['spec','Flinke Hände','+8 % Energie-Regeneration pro Rang','dash']],
+  arkanist:[['dmg','Arkane Macht','+4 % Schaden pro Rang','flame'],['crit','Brennender Fokus','+2 % kritische Trefferchance pro Rang','crit'],['hp','Runenbarriere','+5 % Gesundheit pro Rang','shield'],['spec','Klarer Geist','-6 % Manakosten pro Rang','drop']],
+  runenklinge:[['dmg','Runenschärfe','+4 % Schaden pro Rang','waffe'],['crit','Sternenzorn','+2 % kritische Trefferchance pro Rang','crit'],['hp','Wächterblut','+5 % Gesundheit pro Rang','shield'],['spec','Lebensquell','+12 % Heilung pro Rang','heal']]
 };
+// Talentbaum: Reihe 1 = dmg + hp, Reihe 2 = crit + spec (ab 2 vergebenen Punkten)
+const TIERS=[{keys:['dmg','hp'],need:0},{keys:['crit','spec'],need:2}];
+const TALMAX=3;
 let AB=ABS.runenklinge;
 
 const NPCS=[
@@ -1038,42 +1127,105 @@ function takeLoot(i){const e=lootE;if(!e)return;const l=e.loot[i];if(!l)return;
   SFX.loot();e.loot.splice(i,1);renderLoot();updQuest();save()}
 function addItem(it){if(P.bag.length>=16){err('Deine Tasche ist voll.');return false}P.bag.push(it);updBadges();return true}
 function updBadges(){$('bagn').textContent=P.bag.length;const b=abEls[6];if(b)b.ct.textContent=P.pots;$('foodn').textContent=P.food+(CL[P.cls].res==='mana'?'/'+P.drink:'');$('bMount').style.opacity=P.hasMount?1:.45;const tp=talPts();$('taln').style.display=tp>0?'block':'none';$('taln').textContent=tp;$('qln').textContent=Object.keys(P.qs).length}
-let selItem=null;
-function openInv(){renderInv();openPanel('inv')}
+let selItem=null,invTab='stats',selSlotEl=null;
+function openInv(){if(sellMode)invTab='bag';renderInv();openPanel('inv');pvOpen()}
 function tipHtml(it,eq){const parts=[`<div class="n" style="color:${RAR[it.rar].c}">${esc(it.name)}</div>`];
   if(it.junk)parts.push('<div class="sub">Schrott, für Händler</div>');else{parts.push(`<div class="sub">${SLOTN[it.slot]} · ${RAR[it.rar].n} · Gegenstandsstufe ${it.lvl}</div>`);if(it.dmin)parts.push(`<div>${it.dmin} bis ${it.dmax} Schaden</div>`);if(it.arm)parts.push(`<div>${it.arm} Rüstung</div>`);for(const[k,n]of[['str','Stärke'],['sta','Ausdauer'],['int','Intellekt']])if(it[k])parts.push(`<div class="gn">+${it[k]} ${n}</div>`);
     if(!eq){const cur=P.eq[it.slot];const d=score(it)-score(cur);parts.push(`<div class="${d>=0?'gn':'rd'}">${cur?(d>=0?'Besser als':'Schwächer als')+' angelegt':'Slot ist leer'}</div>`)}}
   parts.push(`<div class="sub">Verkaufswert: ${money(it.val)}</div>`);return parts.join('')}
+const EQL=['kopf','schultern','brust','haende'],EQR=['waffe','beine','fuesse','schmuck'];
+function eqSlot(sl){const it=P.eq[sl];const col=it?RAR[it.rar].c:'#555';const sel=selItem&&selItem.eq===sl;return `<button class="slot${it?'':' empty'}${sel?' sel':''}" data-eq="${sl}" aria-label="${SLOTN[sl]}${it?': '+esc(it.name):' (leer)'}" style="border-color:${col};color:${it?col:'#666'}">${svg(ICON[sl])}<small>${SLOTN[sl]}</small></button>`}
+function statRows(){const c=CL[P.cls],w=P.eq.waffe,L=P.lvl;const red=ST.arm/(ST.arm+40+L*15);const cr=Math.min(100,(.07+ST.int*.0012+ST.str*.0008+tl('crit')*.02)*100);
+  const g=(t,rows)=>`<div class="sgrp"><h3>${t}</h3>${rows.map(([a,b,cls])=>`<div class="srow"><span>${a}</span><b class="${cls||''}">${b}</b></div>`).join('')}</div>`;
+  const xp=L>=MAXL?'<div class="sub">Höchststufe erreicht</div>':`<div class="xpb"><i style="width:${Math.round(P.xp/need(L)*100)}%"></i></div><div class="sub">Erfahrung ${P.xp} / ${need(L)}</div>`;
+  const spec=P.cls==='krieger'?['Wut-Erzeugung','+'+tl('spec')*15+' %']:P.cls==='schatten'?['Energie-Regeneration','+'+tl('spec')*8+' %']:P.cls==='arkanist'?['Manakosten','-'+tl('spec')*6+' %']:['Heilung','+'+tl('spec')*12+' %'];
+  return xp+g('Grundwerte',[['Stärke',ST.str],['Ausdauer',ST.sta],['Intellekt',ST.int],['Leben',ST.mhp],[c.resN,c.res==='mana'?ST.mmp:'bis 100']])
+    +g('Angriff',[['Waffenschaden',w?w.dmin+' bis '+w.dmax:'2 bis 4'],['Schadensbonus','+'+tl('dmg')*4+' %',tl('dmg')?'gn':''],['Kritische Treffer',cr.toFixed(1).replace('.',',')+' %'],spec])
+    +g('Verteidigung',[['Rüstung',ST.arm],['Schadensminderung',Math.round(red*100)+' %'],['Lebensbonus','+'+tl('hp')*5+' %',tl('hp')?'gn':'']])
+    +g('Vorräte',[['Proviant',P.food+' Brot'+(c.res==='mana'?', '+P.drink+' Wasser':'')],['Heiltränke',P.pots],['Freie Talentpunkte',talPts(),talPts()?'gn':'']])}
 function renderInv(){
   stats();const c=CL[P.cls];
-  $('invsub').textContent=sellMode?'Händlerin Mira kauft deine Gegenstände.':'Tippe einen Gegenstand an, um ihn anzulegen.';
-  $('eqs').innerHTML=['waffe','kopf','brust','beine'].map(s=>{const it=P.eq[s];const col=it?RAR[it.rar].c:'#555';return `<div class="eq"><button class="slot${selItem&&selItem.eq===s?' sel':''}" data-eq="${s}" style="border-color:${col};color:${it?col:'#666'}">${svg(ICON[s])}</button><span style="color:${it?col:'#888'}">${it?esc(it.name):SLOTN[s]+': leer'}</span></div>`}).join('');
-  const w=P.eq.waffe;
-  $('stt').innerHTML=`${esc(P.name)}, Stufe ${P.lvl} ${c.n}<br>Leben ${ST.mhp} · ${c.resN} ${ST.mmp}<br>Stärke ${ST.str} · Ausdauer ${ST.sta} · Intellekt ${ST.int}<br>Rüstung ${ST.arm} · Waffenschaden ${w?w.dmin+' bis '+w.dmax:'2 bis 4'}<br>Proviant: ${P.food} Brot, ${P.drink} Wasser · ${P.pots} Heiltränke`;
+  $('chn').textContent=P.name;$('cpor').firstChild.textContent=P.name[0].toUpperCase();$('cpor').style.background=`radial-gradient(circle at 40% 35%,${c.col},#1a1414)`;$('pvlvl').textContent='Stufe '+P.lvl;
+  $('invsub').textContent=sellMode?'Händlerin Mira kauft deine Gegenstände.':`Stufe ${P.lvl} ${c.n} · ${c.role}`;
+  $('eqL').innerHTML=EQL.map(eqSlot).join('');$('eqR').innerHTML=EQR.map(eqSlot).join('');
+  $('stt').innerHTML=statRows();
   $('bagc').textContent=P.bag.length+'/16';
-  let h='';for(let i=0;i<16;i++){const it=P.bag[i];if(!it){h+='<span class="slot"></span>';continue}const col=RAR[it.rar].c;const up=!it.junk&&score(it)>score(P.eq[it.slot]);h+=`<button class="slot${selItem&&selItem.bag===it.id?' sel':''}" data-bag="${it.id}" style="border-color:${col};color:${col}">${svg(it.junk?ICON.junk:ICON[it.slot])}${up?'<em class="gn">▲</em>':''}</button>`}
+  let h='';for(let i=0;i<16;i++){const it=P.bag[i];if(!it){h+='<span class="slot"></span>';continue}const col=RAR[it.rar].c;const up=!it.junk&&score(it)>score(P.eq[it.slot]);h+=`<button class="slot${selItem&&selItem.bag===it.id?' sel':''}" data-bag="${it.id}" aria-label="${esc(it.name)}" style="border-color:${col};color:${col}">${svg(it.junk?ICON.junk:ICON[it.slot])}${up?'<em class="gn">▲</em>':''}</button>`}
   $('bagg').innerHTML=h;$('coins').innerHTML=money(P.coins);
   $('selljunk').style.display=sellMode&&P.bag.some(i=>i.junk)?'block':'none';
+  $('inv').querySelectorAll('[data-ct]').forEach(t=>t.classList.toggle('on',t.dataset.ct===invTab));$('ctstats').classList.toggle('on',invTab==='stats');$('ctbag').classList.toggle('on',invTab==='bag');
   const tip=$('tip');
-  if(selItem){const it=selItem.eq?P.eq[selItem.eq]:P.bag.find(i=>i.id===selItem.bag);if(!it){selItem=null;tip.classList.remove('on')}else{let btn='';if(selItem.bag){if(!it.junk)btn+='<button class="btn" id="iequip">Anlegen</button>';if(sellMode)btn+=`<button class="btn s" id="isell">Verkaufen</button>`;else btn+='<button class="btn s" id="idel">Wegwerfen</button>'}else btn='<button class="btn s" id="iun">Ablegen</button>';tip.innerHTML=tipHtml(it,!!selItem.eq)+`<div class="row">${btn}</div>`;tip.classList.add('on');
-    const q=x=>$(x);if(q('iequip'))q('iequip').onclick=()=>{equip(it)};if(q('isell'))q('isell').onclick=()=>{sell(it)};if(q('idel'))q('idel').onclick=()=>{P.bag=P.bag.filter(i=>i!==it);selItem=null;updBadges();renderInv()};if(q('iun'))q('iun').onclick=()=>{if(P.bag.length>=16)return err('Deine Tasche ist voll.');P.bag.push(it);delete P.eq[selItem.eq];selItem=null;stats();applyLook();updBadges();renderInv()}}}
+  if(selItem){const it=selItem.eq?P.eq[selItem.eq]:P.bag.find(i=>i.id===selItem.bag);
+    if(!it&&!selItem.eq){selItem=null;tip.classList.remove('on')}
+    else{let btn='',body='';if(!it){body=`<div class="n" style="color:#c9b682">${SLOTN[selItem.eq]}</div><div class="sub">Dieser Platz ist leer. Passende Ausrüstung findest du als Beute oder als Questbelohnung.</div>`}
+      else{if(selItem.bag){if(!it.junk)btn+='<button class="btn" id="iequip">Anlegen</button>';if(sellMode)btn+=`<button class="btn s" id="isell">Verkaufen</button>`;else btn+='<button class="btn s" id="idel">Wegwerfen</button>'}else btn='<button class="btn s" id="iun">Ablegen</button>';body=tipHtml(it,!!selItem.eq)}
+      tip.innerHTML=body+(btn?`<div class="row">${btn}</div>`:'');tip.classList.add('on');placeTip();
+      const q=x=>$(x);if(q('iequip'))q('iequip').onclick=()=>{equip(it)};if(q('isell'))q('isell').onclick=()=>{sell(it)};if(q('idel'))q('idel').onclick=()=>{P.bag=P.bag.filter(i=>i!==it);selItem=null;updBadges();renderInv()};if(q('iun'))q('iun').onclick=()=>{if(P.bag.length>=16)return err('Deine Tasche ist voll.');P.bag.push(it);delete P.eq[selItem.eq];selItem=null;stats();applyLook();updBadges();renderInv()}}}
   else tip.classList.remove('on');
 }
+// Tooltip neben dem angetippten Platz positionieren (innerhalb des Fensters)
+function placeTip(){const tip=$('tip'),pan=$('inv');const el=selItem?(selItem.eq?pan.querySelector(`[data-eq="${selItem.eq}"]`):pan.querySelector(`[data-bag="${selItem.bag}"]`)):null;if(!el)return;
+  const pr=pan.getBoundingClientRect(),r=el.getBoundingClientRect();const tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=r.left-pr.left+pan.scrollLeft,y=r.bottom-pr.top+pan.scrollTop+6;
+  if(selItem.eq&&EQL.includes(selItem.eq)){x=r.right-pr.left+8;y=r.top-pr.top+pan.scrollTop}
+  else if(selItem.eq){x=r.left-pr.left-tw-8;y=r.top-pr.top+pan.scrollTop}
+  x=Math.max(6,Math.min(x,pan.clientWidth-tw-6));
+  if(y+th>pan.scrollTop+pan.clientHeight-6)y=Math.max(pan.scrollTop+6,r.top-pr.top+pan.scrollTop-th-6);
+  tip.style.left=x+'px';tip.style.top=y+'px'}
+// ---- 3D-Vorschau der Figur im Charakterfenster ----
+let pv=null;
+function pvOpen(){const cv=$('pv');if(!pv){const r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+    const sc=new T.Scene();sc.add(new T.HemisphereLight('#ffe6c8','#3a3a50',1.5));const d=new T.DirectionalLight('#ffd9a8',2.2);d.position.set(2,4,3);sc.add(d);const d2=new T.DirectionalLight('#8ab0ff',.9);d2.position.set(-3,2,-2);sc.add(d2);
+    const cam=new T.PerspectiveCamera(28,1,.1,50);pv={r,sc,cam,m:null,cls:null,rot:0,vel:0,drag:null};
+    cv.addEventListener('pointerdown',e=>{pv.drag={x:e.clientX,r:pv.rot};pv.vel=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+    cv.addEventListener('pointermove',e=>{if(!pv.drag)return;const nr=pv.drag.r+(e.clientX-pv.drag.x)*.012;pv.vel=(nr-pv.rot)*8;pv.rot=nr});
+    const up=()=>{pv.drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+  if(pv.cls!==P.cls){if(pv.m)pv.sc.remove(pv.m.g);const lk=CL[P.cls].look;pv.m=charModel(lk.model,{h:1.8,anims:lk.anims});pv.sc.add(pv.m.g);play(pv.m,'idle');pv.cls=P.cls;pv.rot=.35;pv.vel=0}
+  pvSize()}
+function pvSize(){if(!pv)return;const cv=$('pv');const w=cv.clientWidth||1,h=cv.clientHeight||1;pv.r.setSize(w,h,false);pv.cam.aspect=w/h;pv.cam.updateProjectionMatrix();
+  const dist=h/w>1.25?4.6:5.3;pv.cam.position.set(0,1.2,dist);pv.cam.lookAt(0,.95,0)}
+function pvTick(dt){if(!pv||!pv.m||!$('inv').classList.contains('on'))return;if(!pv.drag){pv.vel*=Math.pow(.02,dt);pv.rot+=pv.vel*dt+dt*.15}pv.m.g.rotation.y=pv.rot;pv.m.mixer.update(dt);pv.r.render(pv.sc,pv.cam)}
 function equip(it){if(P.combat&&it.slot!=='waffe')return err('Rüstung kannst du im Kampf nicht wechseln.');const old=P.eq[it.slot];P.bag=P.bag.filter(i=>i!==it);if(old)P.bag.push(old);P.eq[it.slot]=it;selItem=null;stats();applyLook();SFX.click();noise(.2,.2,1500);updBadges();renderInv();logMsg(`Angelegt: ${itemLine(it)}.`);save()}
 function sell(it){P.bag=P.bag.filter(i=>i!==it);P.coins+=it.val;SFX.loot();logMsg(`Verkauft: ${itemLine(it)} für ${money(it.val,true)}.`);selItem=null;updBadges();renderInv();save()}
 // quest log & talents
 function openQl(){const act=QUESTS.filter(q=>q.id in P.qs);$('qlsub').textContent=act.length+' von 6 Quests aktiv';
   $('qlb').innerHTML=act.length?act.map(q=>{const ok=qComplete(q);return `<div class="obj" style="margin-top:8px"><b style="color:#ffd23a">${q.t}</b>${q.elite?' <span class="sub">(Elite)</span>':''}<br><span class="${ok?'gn':''}">${ok?'Erfüllt. Kehre zu '+esc(npcById(q.turn).name)+' zurück.':`${q.obj}: ${P.qs[q.id]}/${q.need}`}</span><p class="sub" style="font-size:14px">${q.text.split('. ').slice(0,2).join('. ')}.</p><button class="btn s" data-ab="${q.id}">Aufgeben</button></div>`}).join(''):'<p>Keine aktiven Quests. Suche nach Figuren mit einem gelben Ausrufezeichen.</p>';
   $('qlb').querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{delete P.qs[b.dataset.ab];updQuest();openQl();save()});openPanel('ql')}
-function openTal(){const pts=talPts();$('talsub').textContent=P.lvl<3?'Ab Stufe 3 erhältst du mit jeder Stufe einen Talentpunkt.':`${pts} freie Talentpunkte · bis zu 3 Ränge pro Talent`;
-  $('talb').innerHTML=TAL[P.cls].map(([k,n,d])=>`<div class="tr"><div><b>${n}</b><br><span class="sub">${d}</span></div><span class="rk">${tl(k)}/3</span><button class="btn" data-tal="${k}" ${pts<1||tl(k)>=3?'disabled style="opacity:.4"':''}>+</button></div>`).join('');
-  $('talb').querySelectorAll('[data-tal]').forEach(b=>b.onclick=()=>{if(talPts()<1)return;P.tal[b.dataset.tal]=tl(b.dataset.tal)+1;SFX.quest();stats();updBadges();openTal();save()});openPanel('tal')}
+let selTal=null,talTab='tal';
+function talSpent(){return Object.values(P.tal).reduce((a,b)=>a+b,0)}
+function talDef(k){return TAL[P.cls].find(t=>t[0]===k)}
+function talPer(d){const m=/([+-]?\d+) % (.+?) pro Rang/.exec(d);return m?{v:+m[1],u:m[2]}:null}
+function talTier(k){return TIERS.find(t=>t.keys.includes(k))}
+function talLocked(k){return talSpent()<talTier(k).need}
+function canSpend(k){return talPts()>0&&tl(k)<TALMAX&&!talLocked(k)}
+function spendTal(k){if(!canSpend(k))return;P.tal[k]=tl(k)+1;SFX.quest();stats();updBadges();openTal();save()}
+function abInfo(a){const c=CL[P.cls];const m=[];if(P.lvl<a.lvl)m.push('Ab Stufe '+a.lvl);if(a.cost)m.push(costOf(a)+' '+c.resN);if(a.range)m.push('Reichweite '+Math.round(a.range)+' m');if(a.cast)m.push('Zauberzeit '+a.cast+' s');if(a.cd)m.push('Abklingzeit '+a.cd+' s');if(a.k==='trank')m.push(P.pots+' Stück');return m.join(' · ')}
+function openTal(){const pts=talPts(),sp=talSpent();
+  $('talsub').textContent=P.lvl<3?'Ab Stufe 3 erhältst du mit jeder Stufe einen Talentpunkt.':`${pts} freie Talentpunkte · ${sp} vergeben · bis zu ${TALMAX} Ränge pro Talent`;
+  $('talfree').textContent=pts>0?'('+pts+')':'';
+  if(!selTal||!talDef(selTal))selTal=TAL[P.cls][0][0];
+  $('talb').innerHTML=TIERS.map((tier,i)=>{const lk=sp<tier.need;return `${i?`<div class="tierl${lk?'':' ok'}">${lk?svg(ICON.lock).replace('<svg','<svg style="width:12px;height:12px;fill:currentColor;vertical-align:-1px"')+' Benötigt '+tier.need+' vergebene Punkte':'Reihe '+(i+1)}</div>`:'<div class="tierl ok">Reihe 1</div>'}<div class="tier${lk?' locked':''}">${tier.keys.map(k=>{const[,n,,ic]=talDef(k);const r=tl(k);const cls=['tn',r>=TALMAX?'max':r>0?'has':'',lk?'lk':'',canSpend(k)?'av':'',selTal===k?'sel':''].join(' ');
+    return `<button class="${cls}" data-tal="${k}" aria-label="${n}, Rang ${r} von ${TALMAX}"><span class="ic">${svg(ICON[ic])}<span class="rk">${r}/${TALMAX}</span></span><span class="nm">${n}</span><span class="pips">${[0,1,2].map(j=>`<i class="${j<r?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>`}).join('');
+  const[k,n,d]=talDef(selTal);const r=tl(k),per=talPer(d),lk=talLocked(k);
+  const eff=per?`<div class="eff"><div>Aktuell: <b class="${r?'gn':''}">${r?(per.v>0?'+':'')+per.v*r+' % '+per.u:'kein Bonus'}</b></div>${r<TALMAX?`<div>Nächster Rang: <b>${per.v>0?'+':''}${per.v*(r+1)} % ${per.u}</b></div>`:'<div class="gn">Höchster Rang erreicht</div>'}</div>`:'';
+  $('tinfo').innerHTML=`<div class="n">${n}</div><div class="rk">Rang ${r} von ${TALMAX} · ${d}</div>${eff}${lk?`<div class="lock">Gesperrt: zuerst ${talTier(k).need} Punkte in Reihe 1 vergeben.</div>`:''}
+    <button class="btn" id="talspend" ${canSpend(k)?'':'disabled'}>${r>=TALMAX?'Ausgebaut':lk?'Gesperrt':pts<1?'Kein Talentpunkt frei':'Punkt setzen ('+pts+' frei)'}</button>`;
+  $('talspend').onclick=()=>spendTal(k);
+  // erstes Tippen zeigt die Info, erneutes Tippen auf das gewählte Talent setzt den Punkt
+  $('talb').querySelectorAll('[data-tal]').forEach(b=>b.onclick=()=>{const key=b.dataset.tal;if(selTal===key){if(canSpend(key))spendTal(key);else SFX.click()}else{selTal=key;SFX.click();openTal()}});
+  $('abl').innerHTML=AB.map((a,i)=>`<div class="abl${P.lvl<a.lvl?' lk':''}" style="--a:${a.a};--b:${a.b}"><span class="ic">${svg(a.ic)}</span><div><b>${a.n}</b> <span class="m">· Taste ${i+1}</span><div class="m">${abInfo(a)}</div><p>${a.d||''}</p></div></div>`).join('');
+  $('tal').querySelectorAll('[data-tt]').forEach(t=>t.classList.toggle('on',t.dataset.tt===talTab));$('tttal').classList.toggle('on',talTab==='tal');$('ttab').classList.toggle('on',talTab==='ab');
+  openPanel('tal')}
+// Fähigkeiten-Info bei langem Drücken eines Leistenknopfs
+let abTipT=0;
+function showAbTip(a,el){const t=$('abtip');t.innerHTML=`<b>${a.n}</b><div class="m">${abInfo(a)}</div>${a.d||''}`;t.classList.add('on');const r=el.getBoundingClientRect();const w=t.offsetWidth,h=t.offsetHeight;let x=r.left+r.width/2-w/2,y=r.top-h-10;x=Math.max(6,Math.min(x,innerWidth-w-6));if(y<6)y=r.bottom+10;t.style.left=x+'px';t.style.top=y+'px'}
+function hideAbTip(){clearTimeout(abTipT);abTipT=0;$('abtip').classList.remove('on')}
 
 // ================= INPUT =================
 const keys={};
 let started=false;
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();if(k==='tab'){e.preventDefault();if(started)cycleTarget();return}keys[k]=true;if(!started)return;
-  if(k>='1'&&k<='7')useAbility(+k-1);if(k===' '){e.preventDefault();jump()}if(k==='f'){interact(nearest())}if(k==='b'||k==='i'){$('inv').classList.contains('on')?closePanels():openInv()}if(k==='l')openQl();if(k==='n')openTal();if(k==='r')toggleMount();if(k==='x')startRest();if(k==='escape'){closePanels();if(P.target)setTarget(null)}});
+  if(k>='1'&&k<='7')useAbility(+k-1);if(k===' '){e.preventDefault();jump()}if(k==='f'){interact(nearest())}if(k==='b'||k==='i'||k==='c'){$('inv').classList.contains('on')?closePanels():openInv()}if(k==='l')openQl();if(k==='n')openTal();if(k==='r')toggleMount();if(k==='x')startRest();if(k==='escape'){closePanels();if(P.target)setTarget(null)}});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -1093,8 +1245,8 @@ canvas.addEventListener('wheel',e=>{cam.tdist=clamp(cam.tdist*(1+e.deltaY*.001),
 function jump(){if(P.dead||!P.ground||P.swim||P.rootT>0)return;if(P.rest)stopRest();P.vy=P.mounted?9.5:8.5;P.ground=false}
 const abEls=[];
 function buildBar(){const bar=$('bar');bar.innerHTML='';abEls.length=0;
-  const mk=(html,cls,fn,a,b)=>{const el=document.createElement('button');el.className='ab '+(cls||'');el.innerHTML=html;if(a){el.style.setProperty('--a',a);el.style.setProperty('--b',b)}el.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();el.classList.add('pr');fn()});const up=()=>el.classList.remove('pr');el.addEventListener('pointerup',up);el.addEventListener('pointerleave',up);el.addEventListener('pointercancel',up);bar.appendChild(el);return el};
-  AB.forEach((a,i)=>{const el=mk(svg(a.ic)+`<span class="kb">${i+1}</span><span class="ct">${a.k==='trank'?P.pots:P.lvl<a.lvl?'St. '+a.lvl:''}</span><span class="cd"></span>`,P.lvl<a.lvl?'lock':'',()=>useAbility(i),a.a,a.b);el.setAttribute('aria-label',a.n);el.title=a.n+': '+(a.d||'');abEls.push({el,cd:el.querySelector('.cd'),ct:el.querySelector('.ct'),a,last:''})});
+  const mk=(html,cls,fn,a,b,ab)=>{const el=document.createElement('button');el.className='ab '+(cls||'');el.innerHTML=html;if(a){el.style.setProperty('--a',a);el.style.setProperty('--b',b)}el.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();el.classList.add('pr');fn();if(ab){clearTimeout(abTipT);abTipT=setTimeout(()=>showAbTip(ab,el),450)}});const up=()=>{el.classList.remove('pr');hideAbTip()};el.addEventListener('pointerup',up);el.addEventListener('pointerleave',up);el.addEventListener('pointercancel',up);bar.appendChild(el);return el};
+  AB.forEach((a,i)=>{const el=mk(svg(a.ic)+`<span class="kb">${i+1}</span><span class="ct">${a.k==='trank'?P.pots:P.lvl<a.lvl?'St. '+a.lvl:''}</span><span class="cd"></span>`,P.lvl<a.lvl?'lock':'',()=>useAbility(i),a.a,a.b,a);el.setAttribute('aria-label',a.n);el.title=a.n+': '+(a.d||'');abEls.push({el,cd:el.querySelector('.cd'),ct:el.querySelector('.ct'),a,last:''})});
   const j=mk('<svg viewBox="0 0 24 24"><path d="M12 3l8 9h-5v9H9v-9H4z"/></svg>','ib2',jump);j.setAttribute('aria-label','Springen');abEls.jump=j;
   const t=mk('<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 3v3H8v2h3v3h2v-3h3v-2h-3V8z"/></svg>','ib2',cycleTarget);t.setAttribute('aria-label','Nächstes Ziel');abEls.tgt=t;
   layoutBar()}
@@ -1107,7 +1259,10 @@ addEventListener('resize',resize);
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){closePanels();return}
   const li=e.target.closest('[data-li]');if(li){takeLoot(+li.dataset.li);return}
   const b=e.target.closest('[data-bag]');if(b){const id=+b.dataset.bag;selItem=selItem&&selItem.bag===id?null:{bag:id};renderInv();return}
-  const q=e.target.closest('[data-eq]');if(q){if(P.eq[q.dataset.eq]){selItem={eq:q.dataset.eq};renderInv()}return}});
+  const q=e.target.closest('[data-eq]');if(q){const sl=q.dataset.eq;selItem=selItem&&selItem.eq===sl?null:{eq:sl};renderInv();return}
+  const ct=e.target.closest('[data-ct]');if(ct){invTab=ct.dataset.ct;selItem=null;SFX.click();renderInv();return}
+  const tt=e.target.closest('[data-tt]');if(tt){talTab=tt.dataset.tt;SFX.click();openTal();return}
+  if(selItem&&$('inv').classList.contains('on')&&!e.target.closest('#tip')){selItem=null;renderInv()}});
 $('lootall').onclick=()=>{while(lootE&&lootE.loot.length){const n=lootE.loot.length;takeLoot(0);if(lootE&&lootE.loot.length===n)break}};
 $('selljunk').onclick=()=>{let s=0;P.bag=P.bag.filter(i=>{if(i.junk){s+=i.val;return false}return true});P.coins+=s;SFX.loot();logMsg(`Schrott verkauft für ${money(s,true)}.`);updBadges();renderInv();save()};
 $('bBag').onclick=()=>{$('inv').classList.contains('on')?closePanels():(sellMode=dist2(mira.pos,P.pos)<7,openInv())};
@@ -1328,7 +1483,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
   if(started){updPlayer(dt);updBuffs(dt);updFrustum();for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];updEnemy(e,dt);if(e.removeMe&&e.dead&&e.deadT>1&&!e.loot.length){scene.remove(e.model.g);scene.remove(e.shadow);e.plate.el.remove();if(P.target===e)setTarget(null);enemies.splice(i,1)}}if(!enemies.some(e=>e.cast&&e.cast.ab.type==='aoe'))tele.visible=false;updProjs(dt);updCamera(dt);updPlates();updFct(dt);updUI(dt);musicTick();if((mmT-=dt)<=0){mmT=.1;drawMinimap()}if((saveT-=dt)<=0){saveT=6;save()}}
   else titleCam();
   updWorld(dt);updParts(dt);updRings(dt);
-  renderer.render(scene,camera)}
+  renderer.render(scene,camera);pvTick(dt)}
 
 // ================= BOOT =================
 let booted=false,selCls='krieger';
