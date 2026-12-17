@@ -1,0 +1,15 @@
+3D-Modelle in "Chroniken von Valdren"
+=====================================
+Alle Modelle stehen unter der CC0-1.0-Lizenz (Public Domain) und wurden fuer das Web verkleinert.
+
+- KayKit Character Pack: Adventurers, KayKit Character Pack: Skeletons, KayKit Dungeon Remastered
+  von Kay Lousberg (https://kaylousberg.com, https://kaylousberg.itch.io) - CC0 1.0
+  Figuren: Knight, Rogue, Rogue_Hooded, Mage, Barbarian, Skeleton_Warrior, Skeleton_Minion, Skeleton_Mage;
+  Verlies-Teile: wall, wall_broken, pillar, torch_mounted, floor_tile_large, chest
+
+- Quaternius Packs (Animals, Easy Enemies, Nature, Medieval Village, Modular Dungeon)
+  von Quaternius (https://quaternius.com) - CC0 1.0
+  Tiere/Gegner: Wolf, Deer, Stag, Fox, Horse, Bull, Frog, Snake_angry, Spider, Rat;
+  Natur und Gebaeude: Baeume, Buesche, Felsen, Blumen, Haeuser, Schmiede, Stall, Marktstaende usw.
+
+Engine: three.js (MIT), https://threejs.org
