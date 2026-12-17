@@ -329,7 +329,7 @@ i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{backgrou
     <div class="row"><button class="btn s" id="mSnd">Ton: an</button><button class="btn s" id="mFs">Vollbild</button><button class="btn s" id="mMus">Musik: an</button><button class="btn s" id="mGfx">Grafik: Hoch</button><button class="btn s" id="mReset">Neues Spiel</button></div>
     <div class="credits">3D-Modelle: <b>KayKit</b> von Kay Lousberg (kaylousberg.com) und <b>Quaternius</b> (quaternius.com), beide CC0 · Engine: three.js</div>
     <h3>Steuerung</h3>
-    <p><b>Laufen:</b> Daumen links auf den Bildschirm legen und ziehen.<br><b>Kamera:</b> rechts wischen, mit zwei Fingern zoomen.<br><b>Ziel wählen:</b> Gegner oder Figur antippen, oder die Ziel-Taste für den nächsten Gegner.<br><b>Kämpfen:</b> der große Knopf ist dein Hauptangriff und startet den Automatik-Angriff. Rot getönte Knöpfe sind außer Reichweite, blau getönte brauchen mehr Mana.<br><b>Zauber mit Zauberzeit</b> brechen ab, wenn du dich bewegst.<br><b>Rasten:</b> Essen und Trinken bei Mira kaufen, dann außerhalb des Kampfes rasten.<br><b>Tod:</b> Als Geist vom Friedhof zurück zum Körper laufen.<br><b>Mitspieler:</b> Im Tal sind andere Abenteurer unterwegs. Über die Sprechblase öffnest du den Chat und die Spielerliste, dort lädst du sie in deine Gruppe ein. Gruppen teilen Erfahrung, Gruppenkills zählen für Quests, Heiler heilen dich, Schutzkrieger halten Gegner von dir fern. Runenklingen können mit Lichtquell auch einen ausgewählten Mitspieler heilen.<br><b>Am PC:</b> WASD laufen, Leertaste springen, 1 bis 7 Fähigkeiten, Tab Ziel, F Interagieren, B Tasche, L Questlog, N Talente, R Reittier, X Rasten, Enter Chat.</p>
+    <p><b>Laufen:</b> Daumen links auf den Bildschirm legen und ziehen.<br><b>Kamera:</b> rechts wischen, mit zwei Fingern zoomen.<br><b>Ziel wählen:</b> Gegner oder Figur antippen, oder die Ziel-Taste für den nächsten Gegner.<br><b>Kämpfen:</b> der große Knopf ist dein Hauptangriff und startet den Automatik-Angriff. Rot getönte Knöpfe sind außer Reichweite, blau getönte brauchen mehr Mana.<br><b>Zauber mit Zauberzeit</b> brechen ab, wenn du dich bewegst.<br><b>Lernen:</b> Neue Fähigkeiten und Ränge gibt es gegen Münzen bei Lehrmeister Aldric im Lager.<br><b>Rasten:</b> Essen und Trinken bei Mira kaufen, dann außerhalb des Kampfes rasten.<br><b>Tod:</b> Als Geist vom Friedhof zurück zum Körper laufen.<br><b>Mitspieler:</b> Im Tal sind andere Abenteurer unterwegs. Über die Sprechblase öffnest du den Chat und die Spielerliste, dort lädst du sie in deine Gruppe ein. Gruppen teilen Erfahrung, Gruppenkills zählen für Quests, Heiler heilen dich, Schutzkrieger halten Gegner von dir fern. Runenklingen können mit Lichtquell auch einen ausgewählten Mitspieler heilen.<br><b>Am PC:</b> WASD laufen, Leertaste springen, 1 bis 7 Fähigkeiten, Tab Ziel, F Interagieren, B Tasche, L Questlog, N Talente, R Reittier, X Rasten, Enter Chat.</p>
     <p class="sub" id="confirmReset" style="display:none">Wirklich alles zurücksetzen? <button class="btn" id="mReset2">Ja, neu beginnen</button></p>
   </div>
 </div>
@@ -419,7 +419,7 @@ function inst(geo,m,list,fn){const im=new T.InstancedMesh(geo,m,list.length);lis
 const lam=(c,o)=>new T.MeshToonMaterial(Object.assign({color:c,gradientMap:GRAD},o||{}));
 const flatM=(c,o)=>new T.MeshLambertMaterial(Object.assign({color:c,flatShading:true},o||{}));
 // ================= ASSETS (3D-Modelle: KayKit / Kay Lousberg und Quaternius, beide CC0) =================
-const MODELS=['Knight','Rogue_Hooded','Mage','Barbarian','Rogue','Skeleton_Warrior','Skeleton_Minion','Skeleton_Mage','Wolf','Deer','Stag','Fox','Horse','Bull','Frog','Snake_angry','Spider','Rat','CommonTree_1','CommonTree_2','CommonTree_3','PineTree_1','PineTree_2','PineTree_3','Willow_1','Willow_2','CommonTree_Dead_1','Bush_1','Bush_2','BushBerries_1','Rock_Moss_1','Rock_Moss_2','Rock_Moss_3','Rock_1','Rock_2','Rock_5','Flowers','TreeStump','WoodLog_Moss','Plant_1','House_1','House_2','House_3','Inn','Blacksmith','Stable','MarketStand_1','MarketStand_2','Bonfire_Lit','Well','Fence','Crate','Barrel','Cart','Hay','Bench_1','Bag','Bones','Bones2','Skull','Column_Broken','Cobweb','WallRocks','wall','wall_broken','pillar','torch_mounted','floor_tile_large','chest'];
+const MODELS=['Knight','Rogue_Hooded','Mage','Barbarian','Rogue','Skeleton_Warrior','Skeleton_Minion','Skeleton_Mage','Wolf','Deer','Stag','Fox','Horse','Bull','Frog','Snake_angry','Spider','Rat','CommonTree_1','CommonTree_2','CommonTree_3','PineTree_1','PineTree_2','PineTree_3','Willow_1','Willow_2','CommonTree_Dead_1','Bush_1','Bush_2','BushBerries_1','Rock_Moss_1','Rock_Moss_2','Rock_Moss_3','Rock_1','Rock_2','Rock_5','Flowers','TreeStump','WoodLog_Moss','Plant_1','House_1','House_2','House_3','House_4','Inn','Blacksmith','Stable','MarketStand_1','MarketStand_2','Bonfire_Lit','Well','Fence','Crate','Barrel','Cart','Hay','Bench_1','Bag','Bones','Bones2','Skull','Column_Broken','Cobweb','WallRocks','wall','wall_broken','pillar','torch_mounted','floor_tile_large','chest'];
 const ASSET={Bag:'e61240a36d7eba5848a8b1bc9cd6fb03',Barbarian:'9805ef646cea63f622ba80792fc2f85c',Barrel:'c86d0ed18c4902c9b17db211790a6345',Bench_1:'0d5f38612acad1a47465f9cdee35de4a',Blacksmith:'2f0ca3431fa38d7a0a868308d4c83d69',Bones:'8b8a5262ed47cec3f2a01a34a0c5e839',Bones2:'9b558e32ee259e69caa3b3599588e0d8',Bonfire_Lit:'a6a70f3967a0e6d18e40b49e8395f552',Bull:'51b85c54794dd2ec7562b8af0367c107',BushBerries_1:'2d9cb185c98a4a39cb1f800ffb969df7',Bush_1:'5b48d32da454e1fbf1538103ac227265',Bush_2:'22f936f09435c4724dd422265cc5876a',Cart:'e2e9607966694c92ac2162a2cd10e696',Chest:'2e425858bb034571e894eaa6a8bba91c',Cobweb:'d079f227116d543360c9753bca15e619',Column:'b28fa48a1aa907c401df6edf6e2de218',Column_Broken:'cc15c657c732ee0594bf9aaa25065b16',CommonTree_1:'abe571a6021f9445caf1f870a3b3fa83',CommonTree_2:'0fad7421836b9c5bfb9892a083b8a50c',CommonTree_3:'b388fa6b0455743fadbdaaae3c7da0f5',CommonTree_Dead_1:'c0b0ea54301a6599be0ecdc194b763b8',Crate:'8a473782ab0cb7a95b1d31d01582b36f',Deer:'fdbfa96c9f1e583155159e812fb95cf2',Fence:'7cfa3a456ebca5fa2c68b8ae75bd293b',Flowers:'e0680490da84548370a6f9e2f7a73508',Fox:'d21665e2c7adcc4e3565f753fd49e58a',Frog:'2c2f339745a10960688747de38a41daf',Grass:'1f3bbf3b2be643c6e589b0f6e1d70cdf',Hay:'34dce8a303953becd649ceeead4c15c5',Horse:'c8d2ea20035c9b0fca8cf9eae59bf404',House_1:'2c7ade926b1719cf7dee79e9c988744d',House_2:'23911de8d72872dc592292eb9a1919e8',House_3:'129a6ff2b3de7bdb0a04f35d9b4eb325',House_4:'150ef7869965ae1ebbe12b65e10dd476',Inn:'709c12a256aa7596397e1522f38393e4',Knight:'ded54c9e4ee3307857905925ec673600',Mage:'1d5c3a3ece807168f338dca1e41b6d48',MarketStand_1:'3591995fc4177066592bf90f4da92723',MarketStand_2:'b2a440f7231ef7d429c57bb1e8e9f5dd',PineTree_1:'1f8ed56f3ffc9a35a20a9812a8116866',PineTree_2:'3a5dcdf38cbdd7a3900b5cf690b4e92e',PineTree_3:'bca6f4e0abb0db764cdb1421dd9d08fa',Plant_1:'93cd30de9f06fd58bd4c2624c4fb5f47',Rat:'5f953cb51d04fc54905ad9db877939e4',Rock_1:'d06072ffe68830748fcf03c35c100d96',Rock_2:'a45f1aa002c362d8def0177b8ca15b80',Rock_5:'0a31d890245bd4a1bbf7328532c38502',Rock_Moss_1:'155857a657e8d0c7791e8af4608f0421',Rock_Moss_2:'e330bec154db9f40a32fdd7135ebc95c',Rock_Moss_3:'689fdd5c82f6b90a6a77c501aeb79661',Rogue:'713de3cba6a79e00f0f0a781054704a0',Rogue_Hooded:'f160308f385709b7e77cd86df47866b8',Skeleton_Mage:'133e7b37d0ebc4d5eac84149290314cd',Skeleton_Minion:'b6b9cbb1c5fc5117472551f6e0de7d4f',Skeleton_Warrior:'c30c56b49e87f44b3e8adfb8a5e34e7b',Skull:'925011bdd96ec33af38936a42c55f936',Snake_angry:'118eea23ae95defc1e8320d0703cbe11',Spider:'7d7c02d860bef7403295722c69384585',Stable:'4f74412d564300806344086a1ff178c1',Stag:'6481341befa4cff4d34c6109ad38bd3a',Torch:'8f5fd1c8352cbc63fb773b2fad5ed2ae',TreeStump:'c96b0b1d130e844a5077f9d38d0828d7',WallRocks:'d3ee6c67cf8c386d7cdaf4fe2af09293',Well:'c615d7cdd3aad990614966da7139d39d',Willow_1:'34a62e2d8412c503e0a35b77015ff20a',Willow_2:'90e57869fb8812fa8fdadfc06e038b6d',Wolf:'1db2ea4a5ccb1564cd3a6ac95d7810ce',WoodLog_Moss:'ba53c2363393174f1357577eb859bcdd',chest:'8f76772e6ee60b44f350d57bb516c63f',floor_tile_large:'ba05799a31144b2af990cdd4f1d6efb9',pillar:'d2e1af0c8d2516d75309e75d7e99750d',torch_mounted:'4fa083cb2589b9dd5798050ebed4b1d8',wall:'3ed324285bd134d34e741ae0d5278b41',wall_broken:'9c9f2fd8eeb481cded20d6df888f0ace',wall_corner:'fdb4e09b76c009559aec1f0e8a8489d6',wall_doorway:'765bf802b14b48d361cd73e6a5969782'};
 const LOCAL_MODELS=location.hostname==="localhost"||location.hostname.endsWith(".github.io")||location.protocol==="file:"||!!document.querySelector('link[rel="manifest"]');
 const modelUrl=n=>(LOCAL_MODELS||!ASSET[n])?"models/"+n+".glb":"/_blob/"+ASSET[n];
@@ -448,6 +448,8 @@ for(let i=0;i<4200&&trees.length<720;i++){
   const type=dl<46?2:(fd>.2||r>138)?0:(srnd()<.55?1:0);
   trees.push({x,z,type,s:.75+srnd()*.75,y:H(x,z),c:srnd()});
 }
+// Platz für Außenposten und das Spinnennest freihalten
+for(const[ox,oz,r]of[[34,16,9],[14,-58,8],[-6,98,8],[92,-48,8],[128,-92,12]])for(let i=trees.length-1;i>=0;i--)if(Math.hypot(trees[i].x-ox,trees[i].z-oz)<r)trees.splice(i,1);
 trees.forEach(t=>addCol(t.x,t.z,.45*t.s));
 const white='#ffffff';
 {const TV={0:['PineTree_1','PineTree_2','PineTree_3'],1:['CommonTree_1','CommonTree_2','CommonTree_3'],2:['Willow_1','Willow_2','CommonTree_Dead_1']};
@@ -641,6 +643,8 @@ function genItem(lvl,rar,slot,name){
   return it;
 }
 function junkItem(e){return{id:iid++,junk:true,rar:0,name:pick(KINDS[e.kind].junk),val:e.lvl*5+ri(1,8),lvl:e.lvl}}
+const VALJUNK=['Angelaufener Silberlöffel','Zerbrochene Brosche','Alte Münze mit fremdem Prägebild','Kleiner Bernstein','Verzierter Knochenknopf'];
+function valJunk(e){return{id:iid++,junk:true,rar:0,name:pick(VALJUNK),val:e.lvl*18+ri(20,60),lvl:e.lvl}}
 const score=it=>!it?0:(it.str||0)+(it.sta||0)+(it.int||0)+(it.arm||0)*.25+((it.dmin||0)+(it.dmax||0))*.75;
 function money(c,txt){c=Math.round(c);const g=Math.floor(c/10000),s=Math.floor(c/100)%100,k=c%100;if(txt){const a=[];if(g)a.push(g+' Gold');if(s)a.push(s+' Silber');if(k||!a.length)a.push(k+' Kupfer');return a.join(' ')}let h='';if(g)h+=g+'<i class="cg"></i> ';if(g||s)h+=s+'<i class="cs"></i> ';return h+k+'<i class="ck"></i>'}
 
@@ -657,6 +661,16 @@ const KINDS={
   grab:{name:'Grabwächter',spd:6.4,hostile:true,dun:1,junk:['Verblichener Knochen','Rostiges Kettenglied'],r:1.1,h:2.8,hpM:1.15,coins:1,build:()=>charModel('Skeleton_Warrior',{scale:1.1,anims:{death:'Death_C_Skeletons'}})},
   ratte:{name:'Gruftratte',spd:7,hostile:true,dun:1,junk:['Rattenschwanz'],beast:1,r:.7,h:1,hpM:.5,build:()=>charModel('Rat',{h:.85,set:'rat'})},
   spinne:{name:'Gruftspinne',spd:6.6,hostile:true,dun:1,junk:['Klebrige Spinnenseide'],beast:1,r:1.2,h:1.4,hpM:.9,build:()=>charModel('Spider',{h:1.2,set:'spider'})},
+  grauwolf:{name:'Grauwindwolf',spd:7.4,hostile:true,junk:['Graues Wolfsfell','Abgewetzter Wolfszahn'],beast:1,r:1.1,h:1.7,build:()=>charModel('Wolf',{h:1.7,set:'animal',tint:'#9a9aa4'})},
+  urbulle:{name:'Hügel-Urbulle',spd:6.4,hostile:false,junk:['Dickes Urbullenfell','Abgebrochenes Horn','Zähes Urbullenfleisch'],beast:1,r:1.4,h:2.4,hpM:1.2,build:()=>charModel('Bull',{h:2.4,set:'animal',tint:'#5a4a3a',anims:{atk:'AnimalArmature|Attack_Headbutt'}})},
+  nebelwandler:{name:'Nebelwandler',spd:6,hostile:true,junk:['Modrige Rippe','Feuchter Leichentuchfetzen','Angelaufene Münze'],coins:1,r:1.1,h:2.4,hpM:1.15,build:()=>charModel('Skeleton_Minion',{scale:1.05,tint:'#b8c8c0',anims:{death:'Death_C_Skeletons',atk:'1H_Melee_Attack_Chop'}})},
+  nebelseher:{name:'Nebelbeschwörer',spd:5.8,hostile:true,junk:['Zerfledderte Schriftrolle','Knochenstaub'],coins:1,hpM:.85,ranged:16,abils:[{n:'Nebelblitz',type:'bolt',cast:2,cd:3.5,range:24,m:1.3,col:'#a8e8ff'}],r:1,h:2.6,build:()=>charModel('Skeleton_Mage',{scale:1.05,tint:'#a8c0d0',anims:{death:'Death_C_Skeletons',atk:'Spellcast_Shoot'}})},
+  nebelspinne:{name:'Nebelspinne',spd:6.8,hostile:true,junk:['Klebrige Spinnenseide','Giftdrüse'],beast:1,r:1.3,h:1.5,hpM:.95,build:()=>charModel('Spider',{h:1.5,set:'spider',tint:'#4a6a5a'})},
+  klammratte:{name:'Klammratte',spd:7.2,hostile:true,junk:['Rattenschwanz','Räudiges Fell'],beast:1,r:.9,h:1.2,hpM:.8,build:()=>charModel('Rat',{h:1.15,set:'rat',tint:'#6a5a50'})},
+  felsnatter:{name:'Felsnatter',spd:6.2,hostile:true,junk:['Natternhaut','Giftzahn','Verschluckter Kieselstein'],hpM:.9,ranged:15,abils:[{n:'Giftspucke',type:'bolt',cast:1.9,cd:3.2,range:24,m:1.35,col:'#9aff6a'}],r:1,h:1.7,build:()=>charModel('Snake_angry',{h:1.8,set:'snake',tint:'#8a7a4a'})},
+  klammwaechter:{name:'Klammwächter',spd:6.4,hostile:true,junk:['Rostige Gürtelschnalle','Alter Schildbuckel','Verbogene Klinge'],coins:1,r:1.1,h:2.8,hpM:1.2,build:()=>charModel('Skeleton_Warrior',{scale:1.1,tint:'#8a8a70',anims:{death:'Death_C_Skeletons'}})},
+  brutspinne:{name:'Brutspinne',spd:7,hostile:true,junk:['Klebrige Spinnenseide'],beast:1,r:.9,h:1,hpM:.5,build:()=>charModel('Spider',{h:1,set:'spider',tint:'#3a2a3a'})},
+  matriarch:{name:'Die Klamm-Matriarchin',spd:6.8,hostile:true,beast:1,elite:1,boss:1,leash:34,junk:['Giftzahn der Matriarchin'],r:2.4,h:2.6,abils:[{n:'Giftnebel',type:'aoe',cast:2.4,cd:13,range:14,m:2.1,aoe:8.5,col:'#9aff6a',warn:'Die Matriarchin speit Gift!'}],summon:{kind:'brutspinne',n:3,lvl:17,yell:'Meine Brut, kommt hervor!'},build:()=>charModel('Spider',{h:2.6,set:'spider',tint:'#3a2a3a'})},
   dboss:{name:'Morgrath der Knochenfürst',spd:6.5,hostile:true,dun:1,elite:1,boss:1,leash:30,junk:['Uraltes Knochenherz'],r:2,h:4.8,coins:1,abils:[{n:'Knochensturm',type:'aoe',cast:2.6,cd:12,range:14,m:2.2,aoe:9,col:'#7aff3a',warn:'Morgrath lässt den Boden beben!'},{n:'Totengriff',type:'root',cast:1.5,cd:17,range:30,m:.6,col:'#c8a050'}],summon:{kind:'wurz',n:2,lvl:7,yell:'Knochen der Tiefe, erhebt euch!'},build:()=>charModel('Skeleton_Mage',{scale:1.8,anims:{death:'Death_C_Skeletons',atk:'Spellcast_Shoot'}})}
 };
 
@@ -700,8 +714,21 @@ const ABS={
     {k:'sprung',n:'Sturmsprung',lvl:2,cost:0,range:25,min:5,cd:12,tgt:1,a:'#7ad0ff',b:'#1a3a8a',ic:ICON.dash,d:'Springt zum Ziel und betäubt es kurz.'},
     {k:'wirbel',n:'Wirbelklinge',lvl:3,cost:18,cd:8,a:'#e0e0e0',b:'#4a4a5a',ic:ICON.whirl,d:'Trifft alle Gegner um dich herum.'},
     {k:'frost',n:'Frostsiegel',lvl:5,cost:20,cd:22,a:'#bff0ff',b:'#2a6aa8',ic:ICON.frost,d:'Friert Gegner in der Nähe ein.'},
-    {k:'licht',n:'Lichtquell',lvl:1,cost:22,cast:2,a:'#fff2a0',b:'#3a8a3a',ic:ICON.heal,d:'Heilt dich.'},POT]
+    {k:'licht',n:'Lichtquell',lvl:1,cost:22,cast:2,a:'#fff2a0',b:'#3a8a3a',ic:ICON.heal,d:'Heilt dich oder ein ausgewähltes Gruppenmitglied.'},POT]
 };
+// Lichtquell nach vorn, dann neue Stufen: die ersten beiden Fähigkeiten kennt man, der Rest wird beim Lehrmeister gelernt
+ABS.runenklinge.splice(2,0,ABS.runenklinge.splice(5,1)[0]);
+const ABLVL=[1,1,4,8,12,16];for(const k in ABS)ABS[k].forEach((a,i)=>{if(a.k!=='trank')a.lvl=ABLVL[i]});
+// alte Lernstufen (Spielstände v2): wer die Fähigkeit damals schon hatte, behält sie
+const OLDLVL={krieger:{donner:2,gnade:3,wirbel:4,bastion:6},schatten:{gift:2,schritt:3,knauf:4,tanz:6},arkanist:{nova:2,splitter:3,phase:4,schild:6},runenklinge:{sprung:2,wirbel:3,frost:5,licht:1}};
+const known=a=>a.k==='trank'||a.lvl<=1||P.learned.includes(a.k);
+const rkOf=a=>P.rk[a.k]||1;
+const rkMul=a=>1+.15*(rkOf(a)-1);
+const rkLvl=(a,r)=>a.lvl+(r-1)*5;
+const trainCost=L=>Math.round(L*L*L*1.1+L*25);
+// Was der Lehrmeister gerade anbieten kann (neue Fähigkeit oder nächster Rang, Stufe erreicht)
+function trainOffers(){const o=[];for(const a of AB){if(a.k==='trank')continue;if(!known(a)){if(P.lvl>=a.lvl)o.push({a,rank:1,cost:trainCost(a.lvl),lvl:a.lvl});continue}const r=rkOf(a)+1;if(r<=3&&rkLvl(a,r)<=MAXL&&P.lvl>=rkLvl(a,r))o.push({a,rank:r,cost:Math.round(trainCost(rkLvl(a,r))*.6),lvl:rkLvl(a,r)})}return o}
+
 const TAL={
   krieger:[['dmg','Waffenmeisterschaft','+4 % Schaden pro Rang','waffe'],['crit','Brutale Hiebe','+2 % kritische Trefferchance pro Rang','crit'],['hp','Eiserne Haut','+5 % Gesundheit pro Rang','shield'],['spec','Ungezügelter Zorn','+15 % Wut-Erzeugung pro Rang','flame']],
   schatten:[['dmg','Tödliche Klingen','+4 % Schaden pro Rang','waffe'],['crit','Schwachstellen','+2 % kritische Trefferchance pro Rang','crit'],['hp','Zähigkeit','+5 % Gesundheit pro Rang','shield'],['spec','Flinke Hände','+8 % Energie-Regeneration pro Rang','dash']],
@@ -709,8 +736,8 @@ const TAL={
   runenklinge:[['dmg','Runenschärfe','+4 % Schaden pro Rang','waffe'],['crit','Sternenzorn','+2 % kritische Trefferchance pro Rang','crit'],['hp','Wächterblut','+5 % Gesundheit pro Rang','shield'],['spec','Lebensquell','+12 % Heilung pro Rang','heal']]
 };
 // Talentbaum: Reihe 1 = dmg + hp, Reihe 2 = crit + spec (ab 2 vergebenen Punkten)
-const TIERS=[{keys:['dmg','hp'],need:0},{keys:['crit','spec'],need:2}];
-const TALMAX=3;
+const TIERS=[{keys:['dmg','hp'],need:0},{keys:['crit','spec'],need:3}];
+const TALMAX=5;
 let AB=ABS.runenklinge;
 
 const NPCS=[
@@ -718,6 +745,12 @@ const NPCS=[
   {id:'mira',name:'Mira Kesselfeld',title:'Händlerin',x:-6.2,z:3.6,ry:2.5,vendor:1,greet:'Ware gegen Münze, so einfach ist das. Proviant, Tränke, und für die Glücklichen sogar ein Reittier.',look:{model:'Rogue'}},
   {id:'brannoc',name:'Brannoc',title:'Schmied',x:7,z:-1,ry:-1.6,greet:'Ein guter Hammer und ein heißes Feuer, mehr braucht man nicht.',look:{model:'Barbarian',work:1},lines:['Bringt Ihr mir Bullenhörner, schleife ich Euch die schärfste Klinge im Tal.','Hört Ihr das? Die Wölfe heulen wieder.','In den alten Grüften im Südwesten regt sich etwas. Ich spüre es in den Knochen.']},
   {id:'thoren',name:'Wache Thoren',title:'Lagerwache',x:16,z:6.4,ry:1.4,greet:'Haltet die Augen offen, Fremder. Und wenn Ihr nach Westen geht, haltet sie doppelt offen.',look:{model:'Knight',tint:'#b8c4dc'},lines:['Haltet die Augen offen, Fremder.','Im Südosten soll ein Wolf hausen, groß wie ein Ochse.','Das Schlickmoor stinkt heute schlimmer als sonst.']},
+  {id:'aldric',name:'Lehrmeister Aldric',title:'Lehrmeister',x:-5,z:-9.5,ry:.3,trainer:1,greet:'Jede Klinge und jeder Zauber will geübt sein. Für ein paar Münzen zeige ich Euch, was Ihr auf Eurer Stufe lernen könnt.',look:{model:'Mage',tint:'#c8b890'},lines:['Übung macht den Meister, Münzen machen den Lehrer satt.','Kommt wieder, wenn Ihr ein paar Stufen weiter seid.','Ein neuer Rang macht aus einem guten Schlag einen besseren.']},
+  {id:'hilde',name:'Kräuterfrau Hilde',title:'Kräuterkundige',x:-13,z:1,ry:1.3,greet:'Das Tal ist voller Kräuter, man muss nur wissen, wo man hinschaut. Habt Ihr Zeit für einen kleinen Spaziergang?',look:{model:'Mage',tint:'#e0c8b0'},lines:['Dornbeeren wachsen an den Büschen südlich des Lagers.','Mondblüten öffnen sich nur in den Nordhügeln.','Riecht Ihr das? Nebelkappen. Die wachsen nur, wo die Toten nicht ruhen.']},
+  {id:'ansgar',name:'Jäger Ansgar',title:'Fallensteller',x:35,z:18,ry:-2.2,greet:'Still, Ihr verscheucht mir das Wild. Ah, Ihr seid vom Lager? Dann kann ich Hilfe gebrauchen.',look:{model:'Rogue',tint:'#b8a888'},lines:['Die Wölfe werden dreister, jedes Jahr ein Stück mehr.','Ein guter Pelz hält wärmer als drei schlechte.','Weiter im Osten haust Gnarzahn. Da gehe ich nicht hin, nicht für alles Gold des Tals.']},
+  {id:'runa',name:'Wegwächterin Runa',title:'Wache des Nordpfads',x:14,z:-58,ry:2.6,greet:'Ihr seid weit vom Lager entfernt, Fremder. Hier oben heulen die Grauwindwölfe schon am Nachmittag.',look:{model:'Knight',tint:'#a8b8c8'},lines:['Die Nordhügel sind nichts für Anfänger.','Nachts sieht man von hier die Lichter des Lagers. Manchmal.','Die Urbullen sind friedlich, bis man ihnen zu nahe kommt.']},
+  {id:'ormund',name:'Bruder Ormund',title:'Wanderprediger',x:-6,z:98,ry:-.4,greet:'Setzt Euch ans Feuer, Wanderer. Die Senke dort unten ist kein Ort für die Lebenden, und doch gehen sie dort umher.',look:{model:'Mage',tint:'#d0c8c0'},lines:['Die Nebelwandler waren einmal Menschen wie wir.','Wer in der Senke stirbt, steht dort wieder auf. Vorsicht.','Die Beschwörer rufen den Nebel. Ohne sie würde er sich lichten.']},
+  {id:'gilm',name:'Prospektor Gilm',title:'Erzsucher',x:92,z:-48,ry:-2.4,greet:'Eisen! Die ganze Klamm ist voll davon. Und voll von Dingen, die mich davon abhalten wollen, es auszugraben.',look:{model:'Barbarian',tint:'#c0a890'},lines:['Die Ratten hier sind so groß wie Hunde.','In der Klamm hängt eine Spinne, die ich nur einmal gesehen habe. Einmal reicht.','Brannoc zahlt gut für Erz aus der Klamm, sagt man.']},
   {id:'hueter',name:'Die Grabhüterin',title:'Hüterin der Seelen',x:-28,z:23,ry:.8,spirit:1,greet:'Dein Licht flackert, Wanderer. Ich kann dich hier zurückholen, doch dein Körper wird eine Weile geschwächt sein.',look:{model:'Mage',tint:'#c8e0ff'}}
 ];
 const QUESTS=[
@@ -743,10 +776,71 @@ const QUESTS=[
    text:'Im Südwesten, am Ende des Bullenpfads, liegt die Wurzelgruft. Früher haben wir dort unsere Ahnen bestattet. Jetzt kriechen Wurzeln aus dem Eingang, und die Toten stehen nicht mehr still. Etwas Altes namens Morgrath herrscht dort unten. Geht hinein und beendet seine Herrschaft. Es ist ein Verlies für die Mutigen: Rüstet Euch gut und nehmt Tränke mit.',
    prog:'Morgrath herrscht noch in der Gruft. Ich spüre es im Boden.',done:'Die Wurzeln ziehen sich zurück! Ihr habt Morgrath bezwungen. Aus seiner Rinde habe ich Euch etwas geschmiedet, das kein Schwert durchdringt.'}
 ];
-const ZONES=[['Die Wurzelgruft',1000,950,200],['Gnarzahns Bau',118,98,24],['Lager Rauhfels',0,0,19],['Friedhof des Lagers',-28,22,9],['Wolfsforst',60,44,42],['Bullenwiesen',-38,68,30],['Gruftpfad',-80,88,16],['Schlickmoor',-70,-50,44]];
+const Q2=[
+  {id:'wolfspelz',giver:'ansgar',turn:'ansgar',lvl:2,t:'Pelze für den Winter',item:'Unversehrter Wolfspelz',kinds:['wolf'],need:8,drop:.4,obj:'Unversehrte Wolfspelze',xp:220,coins:110,rew:['fuesse',1],area:[52,38,26],
+   text:'Der Winter kommt früher, als man denkt, und meine Vorräte an Pelzen sind dünn. Die Dornwölfe im Forst haben dichtes Fell, aber die meisten Pelze reißen beim Kampf. Bringt mir acht unversehrte, dann habt Ihr Euch ein Paar Stiefel verdient.',
+   prog:'Acht unversehrte Pelze, nicht weniger. Lasst Euch Zeit.',done:'Die sind gut. Richtig gut. Hier, die Stiefel habe ich selbst genäht.'},
+  {id:'proviant',giver:'ansgar',turn:'ansgar',lvl:3,t:'Proviant für den Posten',item:'Bullenlende',kinds:['boar'],need:6,drop:.5,obj:'Bullenlenden',xp:320,coins:170,rew:['haende',2],area:[-38,68,22],
+   text:'Von Pelzen allein wird niemand satt. Auf den Bullenwiesen im Südwesten grasen die Zottelbullen. Sechs gute Lenden, und mein Posten ist für Wochen versorgt. Reizt nicht die ganze Herde auf einmal.',
+   prog:'Ich rieche noch kein Bratfleisch. Wie viele Lenden habt Ihr?',done:'Das ist ein Fest! Nehmt diese Handschuhe, ich habe sowieso zwei Paar.'},
+  {id:'waechter',giver:'ansgar',turn:'ansgar',lvl:5,pre:['wolfspelz'],t:'Die Rudelwächter',kinds:['guard'],need:2,obj:'Rudelwächter getötet',xp:600,coins:380,rew:['schultern',2],area:[108,84,10],
+   text:'Zwei besonders große Wölfe bewachen den Weg zu Gnarzahns Bau im Osten. Sie halten die Herden fern und uns Jäger auch. Erledigt die beiden Rudelwächter, dann kann ich meine Fallen wieder weiter östlich stellen.',
+   prog:'Die Wächter streifen noch um den Bau.',done:'Ihr habt sie erwischt? Dann kann ich endlich wieder im Osten jagen. Nehmt diese Schulterstücke.'},
+  {id:'beere',giver:'hilde',turn:'hilde',lvl:2,t:'Dornbeeren für den Sud',gather:'beere',need:8,obj:'Dornbeeren gepflückt',xp:200,coins:90,rew:['pots',2],area:[-18,48,18],
+   text:'Mein Hustensud geht zur Neige, und ohne Dornbeeren schmeckt er nach nichts. Die Büsche stehen südlich des Lagers am Pfad zu den Bullenwiesen. Pflückt mir acht Handvoll. Und esst nicht alle unterwegs auf.',
+   prog:'Die Beeren sind rot, wenn sie reif sind. Habt Ihr genug?',done:'Wunderbar! Der Sud wird dieses Jahr besonders gut. Hier, zwei Tränke als Dank.'},
+  {id:'giftzahn',giver:'mira',turn:'mira',lvl:4,t:'Zähne der Nattern',item:'Frischer Giftzahn',kinds:['seer'],need:5,drop:.5,obj:'Frische Giftzähne',xp:420,coins:220,rew:['schmuck',2],area:[-70,-50,40],
+   text:'Ein Händler aus der Stadt zahlt gut für Natterngift. Die Sumpfnattern im Schlickmoor haben davon reichlich, aber die Zähne brechen leicht. Bringt mir fünf frische, dann teile ich den Gewinn.',
+   prog:'Fünf Zähne, unbeschädigt. Die Nattern geben sie nicht freiwillig her.',done:'Prächtig! Der Händler wird sich freuen. Hier, dieser Ring lag schon zu lange in meiner Kiste.'},
+  {id:'grauwolf',giver:'runa',turn:'runa',lvl:8,t:'Graue Schatten',kinds:['grauwolf'],need:8,obj:'Grauwindwölfe getötet',xp:900,coins:480,rew:['brust',2],area:[30,-95,30],
+   text:'Die Grauwindwölfe kommen jede Nacht näher an meinen Posten. Letzte Woche haben sie einen Boten gerissen. Dünnt das Rudel in den Nordhügeln aus. Acht sollten reichen, damit der Rest Abstand hält.',
+   prog:'Ich höre sie noch heulen. Weiter, bitte.',done:'Heute Nacht wird es ruhiger. Dieser Harnisch gehörte dem Boten. Er hätte gewollt, dass er noch jemanden schützt.'},
+  {id:'urhorn',giver:'runa',turn:'runa',lvl:9,pre:['grauwolf'],t:'Hörner der Urbullen',item:'Krummes Urbullenhorn',kinds:['urbulle'],need:6,drop:.45,obj:'Krumme Urbullenhörner',xp:1050,coins:560,rew:['beine',2],area:[-5,-105,22],
+   text:'Edda will wissen, ob die Urbullen in den Hügeln noch gesund sind. Ein Horn verrät mehr als tausend Worte, sagt sie. Bringt mir sechs. Die Tiere sind friedlich, aber wenn sie angreifen, tun sie es mit der ganzen Herde.',
+   prog:'Sechs Hörner. Lasst Euch Zeit, die Bullen laufen nicht weg.',done:'Die Hörner sind kräftig, die Herde ist gesund. Nehmt diese Beinschienen, ich habe sie von einem Händler getauscht.'},
+  {id:'bericht',giver:'runa',turn:'edda',lvl:9,pre:['urhorn'],t:'Bericht aus dem Norden',need:0,obj:'Bericht an Hauptfrau Edda überbringen',xp:500,coins:300,rew:['pots',3],area:[3,-4,6],
+   text:'Ich kann meinen Posten nicht verlassen. Bringt Hauptfrau Edda im Lager diesen Bericht über die Wölfe und die Herden. Sie wartet schon darauf.',
+   prog:'Ihr habt einen Bericht von Runa? Gebt her.',done:'Runa schreibt, die Hügel seien ruhiger geworden. Das ist Euer Verdienst. Nehmt diese Tränke, Ihr werdet sie brauchen.'},
+  {id:'mondbluete',giver:'hilde',turn:'hilde',lvl:9,pre:['beere'],t:'Mondblüten der Nordhügel',gather:'mondbluete',need:6,obj:'Mondblüten gepflückt',xp:850,coins:400,rew:['kopf',2],area:[20,-85,22],
+   text:'In den Nordhügeln wachsen Mondblüten, blassblau und selten. Aus ihnen braue ich ein Mittel gegen Fieber. Pflückt mir sechs. Und passt auf die Grauwindwölfe auf, die mögen keine Kräutersammler.',
+   prog:'Mondblüten erkennt man am blassen Leuchten. Sechs Stück.',done:'Ganz frisch! Damit komme ich durch den Winter. Diese Kappe hat mein Mann getragen, sie soll Euch warm halten.'},
+  {id:'nebelwandler',giver:'ormund',turn:'ormund',lvl:11,t:'Unruhige Tote',kinds:['nebelwandler'],need:10,obj:'Nebelwandler zur Ruhe gelegt',xp:1400,coins:800,rew:['waffe',2],area:[15,120,30],
+   text:'In der Nebelsenke gehen die Toten umher. Ich habe gebetet, bis mir die Stimme versagte, aber Gebete allein legen sie nicht zur Ruhe. Zehn von ihnen, bitte. Jeder einzelne ist eine Seele weniger im Nebel.',
+   prog:'Der Nebel ist noch dicht. Es gibt noch viel zu tun.',done:'Der Nebel lichtet sich ein wenig. Diese Waffe habe ich bei einem der Toten gefunden. Sie gehört in lebende Hände.'},
+  {id:'seide',giver:'ormund',turn:'ormund',lvl:12,t:'Seide für die Verbände',item:'Nebelspinnenseide',kinds:['nebelspinne'],need:8,drop:.45,obj:'Nebelspinnenseide',xp:1500,coins:900,rew:['haende',2],area:[40,112,20],
+   text:'Die Spinnen am Rand der Senke spinnen eine Seide, die Wunden besser schließt als jedes Leinen. Acht Bündel, dann kann ich Verbände für ein ganzes Jahr machen.',
+   prog:'Die Seide klebt, ich weiß. Acht Bündel.',done:'Weich und fest zugleich. Nehmt diese Handschuhe, Ihr werdet sie bei den Spinnen vermisst haben.'},
+  {id:'ketten',giver:'ormund',turn:'ormund',lvl:13,pre:['nebelwandler'],t:'Die Beschwörer',item:'Beschwörerkette',kinds:['nebelseher'],need:4,drop:.5,obj:'Beschwörerketten',xp:1800,coins:1100,rew:['schmuck',3],area:[15,125,26],
+   text:'Zwischen den Toten stehen Beschwörer und murmeln. Sie halten den Nebel am Leben. Jeder trägt eine Kette aus Knochen. Bringt mir vier davon, dann weiß ich, dass die Senke bald still wird.',
+   prog:'Vier Ketten. Die Beschwörer treffen aus der Ferne, geht nahe heran.',done:'Vier Ketten, vier Stimmen weniger im Nebel. Dieses Amulett hat einer von ihnen getragen. Ich habe es gesegnet.'},
+  {id:'nebelkappe',giver:'hilde',turn:'hilde',lvl:12,pre:['mondbluete'],t:'Nebelkappen aus der Senke',gather:'nebelkappe',need:8,obj:'Nebelkappen gesammelt',xp:1500,coins:800,rew:['fuesse',2],area:[0,120,22],
+   text:'Nebelkappen sind Pilze, die nur in der Nebelsenke im Süden wachsen, dort, wo die Toten umhergehen. Getrocknet helfen sie gegen Schmerzen. Acht Stück, mehr brauche ich nicht. Und sprecht ein Gebet, bevor Ihr hineingeht.',
+   prog:'Acht Nebelkappen. Sie leuchten schwach im Dunkeln.',done:'Ihr riecht nach Nebel und Moder, aber Ihr lächelt. Nehmt diese Stiefel, sie sind trocken.'},
+  {id:'ratten',giver:'gilm',turn:'gilm',lvl:15,t:'Ratten in der Klamm',kinds:['klammratte'],need:10,obj:'Klammratten getötet',xp:2400,coins:1500,rew:['schultern',2],area:[95,-60,24],
+   text:'Die Klammratten fressen mir die Vorräte weg und knabbern an meinen Seilen. Zehn weniger, und ich kann wieder ruhig schlafen. Zumindest fast.',
+   prog:'Zehn Ratten. Die laufen in Rudeln, lasst Euch nicht einkreisen.',done:'Endlich Ruhe in der Vorratskiste. Hier, diese Schulterstücke gehörten meinem Partner. Er braucht sie nicht mehr.'},
+  {id:'erz',giver:'gilm',turn:'gilm',lvl:15,t:'Eisenadern in der Klamm',gather:'erz',need:5,obj:'Eisenerz abgebaut',xp:2200,coins:1400,rew:['pots',3],area:[110,-65,26],
+   text:'Die Eisenadern liegen offen im Fels, man muss nur hinlangen. Schlagt fünf Brocken los und bringt sie mir. Ich will wissen, ob das Erz so gut ist, wie es glänzt.',
+   prog:'Fünf Brocken Eisenerz. Die Adern schimmern rostrot.',done:'Reines Eisen! Brannoc wird Augen machen. Nehmt diese Tränke, in der Klamm braucht man sie.'},
+  {id:'natternhaut',giver:'gilm',turn:'gilm',lvl:16,pre:['ratten'],t:'Haut der Felsnattern',item:'Unbeschädigte Natternhaut',kinds:['felsnatter'],need:6,drop:.4,obj:'Unbeschädigte Natternhäute',xp:2700,coins:1700,rew:['brust',3],area:[120,-75,22],
+   text:'Felsnatternhaut ist zäh wie Leder und hält Funken ab. Daraus mache ich Handschuhe fürs Schmelzen. Sechs unbeschädigte Häute, wenn Ihr die Nattern erwischt, bevor sie spucken.',
+   prog:'Sechs Häute ohne Riss. Nicht einfach, ich weiß.',done:'Die halten! Als Dank diesen Harnisch, ich habe ihn aus der Klamm geborgen und nie getragen.'},
+  {id:'klammw',giver:'gilm',turn:'gilm',lvl:17,pre:['natternhaut'],t:'Wächter im Fels',kinds:['klammwaechter'],need:6,obj:'Klammwächter besiegt',xp:3000,coins:2000,rew:['kopf',3],area:[125,-42,18],
+   text:'Oben in der Klamm stehen Gerippe in alten Rüstungen und lassen niemanden an die besten Adern. Klammwächter nenne ich sie. Sechs von ihnen müssen weg, sonst komme ich nie an das gute Erz.',
+   prog:'Die Wächter stehen noch. Sie sind langsam, aber zäh.',done:'Der Weg zu den Adern ist frei! Nehmt diesen Helm, einer der Wächter trug ihn. Ich habe ihn ausgeklopft.'},
+  {id:'matriarch',giver:'gilm',turn:'gilm',lvl:19,pre:['klammw'],t:'Die Klamm-Matriarchin',kinds:['matriarch'],need:1,obj:'Die Klamm-Matriarchin besiegt',xp:5000,coins:6000,rew:['waffe',4,'Giftzahnklinge der Matriarchin'],area:[128,-92,16],elite:1,
+   text:'Ganz oben in der Klamm hängt sie: eine Spinne, größer als ein Ochsenkarren. Ihre Brut kriecht aus jeder Ritze. Solange sie lebt, ist die Klamm nie sicher. Nehmt Freunde mit, allein geht da niemand hinauf. Und wenn sie Gift speit: weg aus dem Nebel!',
+   prog:'Die Matriarchin lebt noch. Ich spüre, wie der Fels zittert.',done:'Sie ist tot? Bei allen Adern der Erde! Aus ihrem Giftzahn habe ich Euch eine Klinge geschliffen. Nehmt sie und erzählt im Lager davon.'},
+  {id:'eisen',giver:'brannoc',turn:'brannoc',lvl:16,pre:['erz'],t:'Eisen für die Esse',gather:'erz',need:8,obj:'Eisenerz abgebaut',xp:2600,coins:1600,rew:['beine',3],area:[110,-65,26],
+   text:'Gilm schwärmt von seinem Erz aus der Klamm. Reden kann er. Bringt mir acht Brocken, dann schmiede ich etwas, das sich sehen lassen kann.',
+   prog:'Acht Brocken Erz. Meine Esse ist schon heiß.',done:'Das ist gutes Eisen, da hatte Gilm recht. Diese Beinschienen sind das Erste, was ich daraus gemacht habe.'}
+];
+QUESTS.push(...Q2);
+const GATHERN={kraut:'Sammeln',beere:'Pflücken',mondbluete:'Pflücken',nebelkappe:'Sammeln',erz:'Abbauen',tagebuch:'Untersuchen'};
+const ZONES=[['Die Wurzelgruft',1000,950,200],['Jägerposten',34,16,9],['Wegposten Nord',14,-58,9],['Ormunds Rast',-6,98,9],['Gilms Lager',92,-48,9],['Nordhügel',18,-98,42],['Nebelsenke',18,120,42],['Rauhklamm',118,-68,44],['Gnarzahns Bau',118,98,24],['Lager Rauhfels',0,0,19],['Friedhof des Lagers',-28,22,9],['Wolfsforst',60,44,42],['Bullenwiesen',-38,68,30],['Gruftpfad',-80,88,16],['Schlickmoor',-70,-50,44]];
 
 // ================= PLAYER =================
-const P={pos:new T.Vector3(0,0,7),rot:Math.PI,vy:0,ground:true,hp:1,mp:1,lvl:1,xp:0,coins:0,pots:3,food:0,drink:0,bag:[],eq:{},qs:{},qdone:[],tal:{},cls:'runenklinge',name:'Abenteurer',target:null,auto:false,swingT:0,gcd:0,cds:[0,0,0,0,0,0,0],cast:null,dead:false,ghost:false,corpse:null,charge:null,combat:false,lastCombat:-99,cp:0,buffs:[],rootT:0,rest:null,hasMount:false,mounted:false,runeCd:0,inDun:false};
+const P={pos:new T.Vector3(0,0,7),rot:Math.PI,vy:0,ground:true,hp:1,mp:1,lvl:1,xp:0,coins:0,pots:3,food:0,drink:0,bag:[],eq:{},qs:{},qdone:[],tal:{},learned:[],rk:{},bagMax:12,cls:'runenklinge',name:'Abenteurer',target:null,auto:false,swingT:0,gcd:0,cds:[0,0,0,0,0,0,0],cast:null,dead:false,ghost:false,corpse:null,charge:null,combat:false,lastCombat:-99,cp:0,buffs:[],rootT:0,rest:null,hasMount:false,mounted:false,runeCd:0,inDun:false};
 let pm=null;
 function makePM(){if(pm){scene.remove(pm.g)}const lk=CL[P.cls].look;pm=charModel(lk.model,{scale:1.12,anims:lk.anims,atkTs:1.6});scene.add(pm.g);P.model=pm}
 makePM();P.anim={phase:0,walk:0,atk:0,cast:0,spin:0,seed:0};addShadow(P,1.6);
@@ -760,7 +854,7 @@ function stats(){const c=CL[P.cls],L=P.lvl;const s={str:Math.round(7+L*c.g[0]),s
   if(hasBuff('satt'))s.sta+=4+Math.floor(L/2);
   s.mhp=Math.round((50+s.sta*5+L*12)*(1+tl('hp')*.05));s.mmp=c.res==='mana'?Math.round(40+s.int*5+L*6):100;ST=s;P.hp=Math.min(P.hp,s.mhp);P.mp=Math.min(P.mp,s.mmp);return s}
 function applyLook(){}
-const need=l=>80+l*l*40;const MAXL=10;
+const need=l=>Math.round(100+l*l*44+l*40);const MAXL=20;
 function setGhostLook(on){for(const m of pm.emats){m.transparent=on;m.opacity=on?.45:1;m.needsUpdate=true}$('c').classList.toggle('ghost',on)}
 
 // ================= WORLD EXTRAS: graveyard, dungeon, nodes =================
@@ -811,6 +905,20 @@ function addNode(q,x,z,name,build){const g=new T.Group();g.position.set(x,H(x,z)
 seed=901;for(let i=0;i<14;i++){let x,z,k=0;do{const a=srnd()*6.28,d=srnd()*22;x=22+Math.cos(a)*d;z=42+Math.sin(a)*d;k++}while((pathD(x,z)<2||Math.hypot(x,z)<20)&&k<20);
   addNode('kraut',x,z,'Glimmkraut',g=>{for(let j=0;j<4;j++){const c=new T.Mesh(new T.ConeGeometry(.07,.8,4),lam('#3a8a5a'));c.position.set(rnd(-.2,.2),.4,rnd(-.2,.2));c.rotation.z=rnd(-.3,.3);g.add(c);const b=new T.Mesh(new T.OctahedronGeometry(.1,0),lam('#8ae8ff',{emissive:'#3ab8ff',emissiveIntensity:1.2}));b.position.copy(c.position);b.position.y=.85;g.add(b)}})}
 addNode('tagebuch',-46,-25,'Joriks Leiche',g=>{const s=charModel('Knight',{scale:1.05,tint:'#a8a8b0'});s.g.rotation.y=.8;g.add(s.g);poseDead(s);prop('Bag',.5,1.2,0,.6,.5,g)});
+// weitere Sammelstellen: Dornbeeren (Süden), Mondblüten (Nordhügel), Nebelkappen (Nebelsenke), Eisenerz (Rauhklamm)
+function nodeRing(q,name,cx,cz,rad,n,build,minR){seed=700+n;for(let i=0;i<n;i++){let x,z,k=0;do{const a=srnd()*6.28,d=(minR||3)+srnd()*(rad-(minR||3));x=cx+Math.cos(a)*d;z=cz+Math.sin(a)*d;k++}while(pathD(x,z)<2.5&&k<20);addNode(q,x,z,name,build)}}
+nodeRing('beere','Dornbeerbusch',-18,48,16,12,g=>prop('BushBerries_1',1.1,0,0,0,rnd(0,6),g));
+nodeRing('mondbluete','Mondblüte',20,-85,20,10,g=>{prop('Flowers',.7,0,0,0,rnd(0,6),g);const b=new T.Mesh(new T.OctahedronGeometry(.12,0),lam('#cfe0ff',{emissive:'#7aa8ff',emissiveIntensity:1.1}));b.position.y=.75;g.add(b)});
+nodeRing('nebelkappe','Nebelkappe',0,120,20,12,g=>{for(let j=0;j<3;j++){const st=new T.Mesh(new T.CylinderGeometry(.08,.11,.5,6),lam('#d8d0c0'));st.position.set(rnd(-.35,.35),.25,rnd(-.35,.35));g.add(st);const c=new T.Mesh(new T.ConeGeometry(.3,.28,8),lam('#8aa8b0',{emissive:'#4a7a88',emissiveIntensity:.6}));c.position.copy(st.position);c.position.y=.58;g.add(c)}});
+nodeRing('erz','Eisenader',110,-65,24,10,g=>{prop('Rock_Moss_1',1.2,0,0,0,rnd(0,6),g);const v=new T.Mesh(new T.BoxGeometry(.5,.35,.3),lam('#9a5a3a',{emissive:'#6a2a10',emissiveIntensity:.5}));v.position.set(.2,.55,.35);v.rotation.set(.3,.6,.2);g.add(v)});
+// Außenposten: Jägerposten (Ost), Wegposten Nord, Ormunds Rast (Süd), Gilms Lager (Nordost)
+{const op=(name,h,x,z,ry,col)=>{prop(name,h,x,H(x,z)-.08,z,ry);if(col)addCol(x,z,col)};
+ op('House_4',4.8,31,12,.6,3);op('Barrel',1.1,34.2,14.6,.3,.6);op('Hay',1.2,29,16,1,.7);op('Fence',1.1,37,13,.4,0);op('Fence',1.1,38.6,15.1,1.2,0);op('Bonfire_Lit',.8,37.5,19.5,0,.9);
+ op('Cart',2,17,-61,1.2,1.3);op('Crate',.9,16.5,-56.5,.4,.5);op('Crate',.8,15.6,-55.6,1.3,.5);op('Bonfire_Lit',.8,11,-60.5,0,.9);op('Column_Broken',1.6,19,-56,2,.6);
+ op('Bench_1',1,-3.5,96,-.6,0);op('Bonfire_Lit',.8,-6.5,101,0,.9);op('Column_Broken',1.8,-10,95,.5,.6);op('Column_Broken',1.5,-1,103,2.3,.6);op('Skull',.45,-9,100,1,0);
+ op('Cart',2,95,-52,2.2,1.3);op('Crate',.9,89.5,-45.5,.2,.5);op('Barrel',1.1,90.8,-44.6,.7,.6);op('Bonfire_Lit',.8,94,-46,0,.9);op('Rock_2',1.6,97,-45,.8,.9);
+ const den=[];for(let i=0;i<8;i++){const a=i/8*Math.PI*1.5+1.9;den.push([128+Math.cos(a)*8.5,null,-92+Math.sin(a)*8.5,a,1+(i%3)*.25]);addCol(128+Math.cos(a)*8.5,-92+Math.sin(a)*8.5,2.4)}
+ propsAt('Rock_1',4.2,den.filter((_,i)=>i%2==0));propsAt('Rock_5',3.6,den.filter((_,i)=>i%2==1));propsAt('Cobweb',2.2,[[124,null,-95,.5],[132,null,-89,2],[128,null,-97,1.2]],{shadow:false});propsAt('Bones',1.1,[[126,null,-90,1],[131,null,-94,2.5]]);}
 objs.push({kind:'portal',to:'in',name:'Die Wurzelgruft',pos:new T.Vector3(ENT.x,H(ENT.x,ENT.z),ENT.z),r:2,h:4});
 objs.push({kind:'portal',to:'out',name:'Ausgang',pos:new T.Vector3(1000,0,1014.5),r:2,h:4});
 const corpseBeam=new T.Mesh(new T.CylinderGeometry(.5,.5,30,12,1,true),new T.MeshBasicMaterial({map:pillarTex,color:'#bfe8ff',transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));corpseBeam.geometry.translate(0,15,0);corpseBeam.visible=false;scene.add(corpseBeam);
@@ -825,11 +933,21 @@ function mkEnemy(kind,x,z,lvl){
   setStats(e);e.plate=mkPlate(K.hostile?'hos':'neu');e.plate.nn.style.color=K.hostile?'#ff5040':'#ffd23a';e.plate.tt.style.display='none';
   addShadow(e,K.boss?4:K.critter?.8:1.8);enemies.push(e);return e;
 }
-function setStats(e){const K=e.K;e.maxHp=Math.max(4,Math.round((34+e.lvl*18+e.lvl*e.lvl*2)*(K.hpM||1)*(e.elite?3.3:1)));e.hp=e.maxHp;e.dmg=K.critter?0:(3+e.lvl*2)*(K.dmgM||1)*(e.elite?1.55:1);e.aspd=K.boss?2.1:2}
+function setStats(e){const K=e.K;e.maxHp=Math.max(4,Math.round((34+e.lvl*18+e.lvl*e.lvl*1.3)*(K.hpM||1)*(e.elite?3.3:1)));e.hp=e.maxHp;e.dmg=K.critter?0:(3+e.lvl*2)*(K.dmgM||1)*(e.elite?1.55:1);e.aspd=K.boss?2.1:2}
 seed=500;
 function spawnGroup(kind,cx,cz,rad,n,l0,l1,minR){for(let i=0;i<n;i++){let x,z,k=0;do{const a=srnd()*6.28,d=(minR||0)+srnd()*(rad-(minR||0));x=cx+Math.cos(a)*d;z=cz+Math.sin(a)*d;k++}while((Math.hypot(x,z)<26||Math.hypot(x-LAKE.x,z-LAKE.z)<28)&&k<30);const lvl=l0+Math.round(clamp((Math.hypot(x,z)-30)/60,0,1)*(l1-l0)*srnd()+srnd()*.4);mkEnemy(kind,x,z,clamp(lvl,l0,l1))}}
-spawnGroup('wolf',50,36,30,10,1,3);
-spawnGroup('boar',-38,70,22,9,2,4);
+spawnGroup('wolf',50,36,30,12,1,3);
+spawnGroup('boar',-38,70,22,10,2,4);
+// Nordhügel (8-11), Nebelsenke (11-14), Rauhklamm (14-19)
+spawnGroup('grauwolf',30,-95,28,9,8,10);
+spawnGroup('urbulle',-5,-105,20,7,9,11);
+spawnGroup('nebelwandler',12,124,26,8,11,13);
+spawnGroup('nebelseher',14,128,24,3,12,13);
+spawnGroup('nebelspinne',40,112,18,6,11,14);
+spawnGroup('klammratte',95,-60,20,7,14,16);
+spawnGroup('felsnatter',120,-75,20,7,15,17);
+spawnGroup('klammwaechter',125,-42,16,5,17,18);
+mkEnemy('matriarch',128,-92,19);
 spawnGroup('moor',-70,-50,46,7,4,6,32);
 spawnGroup('seer',-70,-50,44,3,4,6,33);
 spawnGroup('hase',0,10,60,10,1,1,28);spawnGroup('hirsch',-10,40,50,4,1,1,30);
@@ -944,7 +1062,7 @@ function engage(e,by){by=by||P;if(e.dead||entDown(by))return;if(e.K.critter){if(
 function questKill(kind){for(const q of QUESTS){if(!(q.id in P.qs)||q.item||q.gather||!q.kinds.includes(kind))continue;if(P.qs[q.id]<q.need){P.qs[q.id]++;msg(`${q.obj}: ${P.qs[q.id]}/${q.need}`);if(P.qs[q.id]>=q.need)questReady(q)}}}
 function questReady(q){SFX.quest();const n=npcById(q.turn);logMsg(`Quest erfüllt: <b>${q.t}</b>. Kehre zu ${esc(n.name)} zurück.`,'#ffd23a');updQuest()}
 function killEnemy(e,by){by=by||P;
-  e.dead=true;e.hp=0;e.state='dead';e.deadT=0;e.cast=null;e.dots=[];e.anim.dead=true;e.anim.dk=0;
+  e.dead=true;e.hp=0;e.state='dead';e.deadT=0;e.cast=null;e.dots=[];e.anim.dead=true;e.anim.dk=0;e.resp=e.K.dun?240:e.K.critter?30:rnd(55,95)+(e.K.boss?240:0);
   const nearE=o=>!o.dead&&dist2(o.pos,e.pos)<70;
   const tagged=e.thr.has(P)||(by!==P&&by.grp&&dist2(P.pos,e.pos)<70)||group.some(s=>e.thr.has(s)&&dist2(P.pos,e.pos)<70);
   if(tagged){
@@ -964,13 +1082,15 @@ function killEnemy(e,by){by=by||P;
 }
 function genLoot(e){
   const L=[];const K=e.K;
-  if(K.coins||Math.random()<.25)L.push({coins:Math.round((e.lvl*7+rnd(0,e.lvl*9))*(e.elite?8:1))});
-  if(Math.random()<(K.beast?.65:.3))L.push(junkItem(e));
-  for(const q of QUESTS)if(q.item&&q.id in P.qs&&q.kinds.includes(e.kind)&&P.qs[q.id]<q.need&&Math.random()<.7)L.push({quest:q.id,name:q.item,rar:1});
+  if(K.coins||Math.random()<.35)L.push({coins:Math.round((e.lvl*7+rnd(0,e.lvl*9))*(e.elite?8:1))});
+  if(Math.random()<(K.beast?.75:.5))L.push(junkItem(e));
+  if(Math.random()<.05)L.push(valJunk(e));
+  for(const q of QUESTS)if(q.item&&q.id in P.qs&&q.kinds.includes(e.kind)&&P.qs[q.id]<q.need&&Math.random()<(q.drop||.5))L.push({quest:q.id,name:q.item,rar:1});
   const r=Math.random();
   if(e.kind==='boss'){L.push(genItem(e.lvl,3));if(Math.random()<.5)L.push(Object.assign(genItem(e.lvl+1,4,'kopf','Krone des Rudelführers'),{str:7,sta:9,int:4}))}
   else if(e.kind==='dboss'){L.push(genItem(e.lvl+1,4));L.push(genItem(e.lvl,3));L.push({pot:1,name:'Heiltrank',rar:1})}
-  else if(r<(K.dun?.12:.045))L.push(genItem(e.lvl,3));else if(r<(K.dun?.4:.22))L.push(genItem(e.lvl,2));else if(r<.36)L.push(genItem(e.lvl,1));
+  else if(e.elite){L.push(genItem(e.lvl,3));if(Math.random()<.5)L.push(genItem(e.lvl+1,4))}
+  else if(r<(K.dun?.03:.008))L.push(genItem(e.lvl,3));else if(r<(K.dun?.16:.07))L.push(genItem(e.lvl,2));else if(r<.2)L.push(genItem(e.lvl,1));
   if(Math.random()<.04)L.push({pot:1,name:'Heiltrank',rar:1});
   return L;
 }
@@ -999,8 +1119,8 @@ function gainXP(n){if(P.lvl>=MAXL)return;P.xp+=n;while(P.lvl<MAXL&&P.xp>=need(P.
 function talPts(){return Math.max(0,P.lvl-2)-Object.values(P.tal).reduce((a,b)=>a+b,0)}
 function levelUp(){stats();P.hp=ST.mhp;P.anim.cheer=1.8;if(CL[P.cls].res==='mana')P.mp=ST.mmp;pillar.visible=true;pillarT=0;SFX.lvl();
   emit(P.pos.x,P.pos.y+1,P.pos.z,'#ffe080',60,{sp:3,up:7,g:-2,size:.5,life:1.4,spread:1});
-  $('lvlb').textContent='Stufe '+P.lvl+'!';const nw=AB.filter(a=>a.lvl===P.lvl);const lines=[];if(nw.length)lines.push('Neue Fähigkeit: '+nw.map(a=>a.n).join(', '));if(P.lvl>=3)lines.push('Talentpunkt erhalten');if(!lines.length)lines.push('Deine Werte sind gestiegen');$('lvls').textContent=lines.join(' · ');$('lvlup').style.opacity=1;setTimeout(()=>$('lvlup').style.opacity=0,3400);
-  logMsg(`<b>Glückwunsch! Du hast Stufe ${P.lvl} erreicht.</b>`,'#ffe066');if(Math.random()<.9)simReact(null,'gz',rnd(2,6));nw.forEach(a=>logMsg(`Du hast eine neue Fähigkeit erlernt: <b>${a.n}</b>.`,'#ffe066'));if(P.lvl>=3)logMsg('Du hast einen Talentpunkt erhalten. Öffne die Talente über den Stern.','#ffe066');
+  $('lvlb').textContent='Stufe '+P.lvl+'!';const nw=AB.filter(a=>a.lvl===P.lvl&&!known(a));const nr=trainOffers().filter(o=>o.rank>1&&o.lvl===P.lvl);const lines=[];if(nw.length)lines.push('Beim Lehrmeister: '+nw.map(a=>a.n).join(', '));else if(nr.length)lines.push('Neuer Rang beim Lehrmeister: '+nr.map(o=>o.a.n).join(', '));if(P.lvl>=3)lines.push('Talentpunkt erhalten');if(!lines.length)lines.push('Deine Werte sind gestiegen');$('lvls').textContent=lines.join(' · ');$('lvlup').style.opacity=1;setTimeout(()=>$('lvlup').style.opacity=0,3400);
+  logMsg(`<b>Glückwunsch! Du hast Stufe ${P.lvl} erreicht.</b>`,'#ffe066');if(Math.random()<.9)simReact(null,'gz',rnd(2,6));nw.forEach(a=>logMsg(`Lehrmeister Aldric im Lager kann dir jetzt <b>${a.n}</b> beibringen.`,'#ffe066'));nr.forEach(o=>logMsg(`Lehrmeister Aldric kann <b>${o.a.n}</b> jetzt auf Rang ${o.rank} bringen.`,'#ffe066'));if(P.lvl>=3)logMsg('Du hast einen Talentpunkt erhalten. Öffne die Talente über den Stern.','#ffe066');
   buildBar();updQuest();updBadges();save()}
 
 // ================= ABILITIES =================
@@ -1010,7 +1130,7 @@ function proj(t,col,spd,size,hit,from){const o=from||P;const s=new T.Sprite(new 
 function addDot(e,n,per,ticks,col,by){let d=e.dots.find(x=>x.n===n);if(!d){d={n,t:2,col};e.dots.push(d)}d.per=per;d.left=ticks;d.t=2;d.by=by||P}
 function useAbility(i){
   if(P.dead)return;if(P.ghost)return err('Als Geist kannst du nicht kämpfen.');const a=AB[i];audioInit();
-  if(P.lvl<a.lvl)return err(`${a.n} erlernst du auf Stufe ${a.lvl}.`);
+  if(!known(a))return err(P.lvl<a.lvl?`${a.n} lehrt dich Lehrmeister Aldric ab Stufe ${a.lvl}.`:`${a.n} musst du erst bei Lehrmeister Aldric im Lager lernen.`);
   if(a.k==='trank'&&P.pots<=0)return err('Du hast keine Heiltränke.');
   if(P.cast)return err('Du wirkst bereits etwas.');
   if(!a.nogcd&&P.gcd>0)return err('Fähigkeit noch nicht bereit.');
@@ -1030,32 +1150,33 @@ function useAbility(i){
   if(a.cast){if(moving())return err('Du kannst dich dabei nicht bewegen.');P.cast={i,t:0,dur:a.cast,tg:P.target,n:a.n};P.anim.cast=1;SFX.cast();if(!a.nogcd)P.gcd=1.5;return}
   exec(i);
 }
-function melee(t,amt,c,delay){P.anim.atk=.38;SFX.swing();const m=dmul();setTimeout(()=>{if(t&&!t.dead)dmgEnemy(t,amt*(c?1.7:1)*m,c)},delay??140)}
+let exR=1;
+function melee(t,amt,c,delay){P.anim.atk=.38;SFX.swing();const m=dmul()*exR;setTimeout(()=>{if(t&&!t.dead)dmgEnemy(t,amt*(c?1.7:1)*m,c)},delay??140)}
 function exec(i){
   const a=AB[i],t=P.target;P.mp-=costOf(a);if(!a.nogcd)P.gcd=Math.max(P.gcd,P.cls==='schatten'?1:1.5);if(a.cd)P.cds[i]=a.cd;if(a.tgt||['donner','wirbel','nova','frost'].includes(a.k))P.lastCombat=now;
-  const c=crit(),L=P.lvl;
+  const c=crit(),L=P.lvl,R=rkMul(a);exR=R;
   switch(a.k){
   case 'hieb':melee(t,wdmg()+ST.str*.6+4,c);P.swingT=Math.max(P.swingT,.6);break;
   case 'kerbe':melee(t,wdmg()*1.1+ST.str*.75+6+L,c);break;
   case 'stich':melee(t,wdmg()*1.05+ST.str*.5+5,c);addCp(1);break;
-  case 'gift':melee(t,wdmg()*.5+3,c);addDot(t,'Gift',(3+L*1.6+ST.str*.12)*dmul(),6,'#9aff6a');addCp(1);break;
+  case 'gift':melee(t,wdmg()*.5+3,c);addDot(t,'Gift',(3+L*1.6+ST.str*.12)*dmul()*R,6,'#9aff6a');addCp(1);break;
   case 'kehle':{const cp=P.cp;melee(t,wdmg()+(8+L*3.2+ST.str*.32)*cp,c);P.cp=0;break}
   case 'knauf':{const cp=P.cp;melee(t,wdmg()*.4,false);setTimeout(()=>{if(!t.dead){t.stun=1+cp*.8;t.cast=null;fct(t.pos,'Betäubt','mi',t.h+.6)}},150);P.cp=0;break}
   case 'gnade':melee(t,wdmg()*1.5+ST.str*1.6+20+L*4,c);break;
-  case 'pfeil':{proj(t,'#ffa030',30,1.3,()=>{dmgEnemy(t,(rnd(12,17)+L*3+ST.int*.9)*(c?1.5:1)*dmul(),c,'spell');SFX.fire();emit(t.pos.x,t.pos.y+t.h*.5,t.pos.z,'#ff8a2a',18,{sp:4,up:4,size:.6,life:.5})});break}
-  case 'arkan':{proj(t,'#c08aff',34,1.4,()=>{dmgEnemy(t,(rnd(13,18)+L*3.4+ST.int*1.05)*(c?1.5:1)*dmul(),c,'spell');SFX.arcane();emit(t.pos.x,t.pos.y+t.h*.5,t.pos.z,'#c8a8ff',18,{sp:4,up:4,size:.6,life:.5})});break}
-  case 'splitter':{proj(t,'#fff2a0',45,1,()=>{dmgEnemy(t,(10+L*2.7+ST.int*.75)*(c?1.5:1)*dmul(),c,'spell');SFX.arcane();emit(t.pos.x,t.pos.y+t.h*.5,t.pos.z,'#fff2a0',14,{sp:4,up:3,size:.45,life:.4})});break}
-  case 'glut':{proj(t,'#ff7a2a',40,.9,()=>{dmgEnemy(t,4+L,false,'spell');addDot(t,'Glutmal',(4+L*1.7+ST.int*.28)*dmul(),6,'#ff8a2a');SFX.fire()});break}
+  case 'pfeil':{proj(t,'#ffa030',30,1.3,()=>{dmgEnemy(t,(rnd(12,17)+L*3+ST.int*.9)*(c?1.5:1)*dmul()*R,c,'spell');SFX.fire();emit(t.pos.x,t.pos.y+t.h*.5,t.pos.z,'#ff8a2a',18,{sp:4,up:4,size:.6,life:.5})});break}
+  case 'arkan':{proj(t,'#c08aff',34,1.4,()=>{dmgEnemy(t,(rnd(13,18)+L*3.4+ST.int*1.05)*(c?1.5:1)*dmul()*R,c,'spell');SFX.arcane();emit(t.pos.x,t.pos.y+t.h*.5,t.pos.z,'#c8a8ff',18,{sp:4,up:4,size:.6,life:.5})});break}
+  case 'splitter':{proj(t,'#fff2a0',45,1,()=>{dmgEnemy(t,(10+L*2.7+ST.int*.75)*(c?1.5:1)*dmul()*R,c,'spell');SFX.arcane();emit(t.pos.x,t.pos.y+t.h*.5,t.pos.z,'#fff2a0',14,{sp:4,up:3,size:.45,life:.4})});break}
+  case 'glut':{proj(t,'#ff7a2a',40,.9,()=>{dmgEnemy(t,4+L,false,'spell');addDot(t,'Glutmal',(4+L*1.7+ST.int*.28)*dmul()*R,6,'#ff8a2a');SFX.fire()});break}
   case 'sprung':case 'sturm':P.charge={t,time:0};SFX.charge();if(a.gen)gainRes(a.gen);break;
   case 'schritt':{const b=t.rot+Math.PI;P.pos.x=t.pos.x+Math.sin(b)*1.8;P.pos.z=t.pos.z+Math.cos(b)*1.8;P.rot=t.rot;emit(P.pos.x,P.pos.y+1,P.pos.z,'#a87aff',25,{sp:2,up:2,size:.5,life:.5,spread:.6});SFX.portal();addBuff('hinter',4);break}
-  case 'wirbel':{P.anim.spin=.5;SFX.whirl();ringFx(P.pos.x,P.pos.z,'#e8f0ff',1,7,.45);let n=0;const m=dmul();for(const e of enemies)if(!e.dead&&!e.K.critter&&dist2(e.pos,P.pos)<6.5+e.r*.4){const cc=crit();dmgEnemy(e,(wdmg()*.8+ST.str*.45+5)*(cc?1.7:1)*m,cc);n++}if(!n)fct(P.pos,'Kein Ziel getroffen','mi',3);break}
-  case 'donner':{SFX.crit();ringFx(P.pos.x,P.pos.z,'#ffe27a',1,8,.5);emit(P.pos.x,P.pos.y+.5,P.pos.z,'#ffe27a',30,{sp:7,up:1,g:-1,size:.4,life:.5,spread:1.5});const m=dmul();for(const e of enemies)if(!e.dead&&!e.K.critter&&e.state!=='evade'&&dist2(e.pos,P.pos)<8){const cc=crit();dmgEnemy(e,(8+L*3+ST.str*.3)*(cc?1.7:1)*m,cc);e.slow=6}break}
-  case 'frost':case 'nova':{SFX.frost();ringFx(P.pos.x,P.pos.z,'#9adfff',1,10,.6);emit(P.pos.x,P.pos.y+1,P.pos.z,'#bff0ff',40,{sp:8,up:2,g:-1,size:.45,life:.8,spread:2});for(const e of enemies)if(!e.dead&&!e.K.critter&&e.state!=='evade'&&dist2(e.pos,P.pos)<9.5){e.root=e.K.boss?2:5;dmgEnemy(e,(4+L*1.5)*dmul(),false,'spell');if(!e.dead)fct(e.pos,'Gefroren','mi',e.h+.6)}break}
-  case 'licht':{const h=Math.round((30+L*8+ST.int*1.6)*(c?1.5:1)*(1+tl('spec')*.12));const al=t&&t.ally&&!t.dead&&dist2(P.pos,t.pos)<30?t:null;if(al){al.hp=Math.min(al.ST.mhp,al.hp+h);fct(al.pos,'+'+h+(c?'!':''),'he',2.8);emit(al.pos.x,al.pos.y+1,al.pos.z,'#c8ffa0',30,{sp:1.5,up:4,g:1,size:.4,life:1,spread:1})}else{P.hp=Math.min(ST.mhp,P.hp+h);fct(P.pos,'+'+h+(c?'!':''),'he',2.8);emit(P.pos.x,P.pos.y+1,P.pos.z,'#c8ffa0',30,{sp:1.5,up:4,g:1,size:.4,life:1,spread:1})}SFX.heal();break}
-  case 'bastion':{const h=Math.round(ST.mhp*.3);P.hp=Math.min(ST.mhp,P.hp+h);fct(P.pos,'+'+h,'he',2.8);addBuff('bastion',8);SFX.heal();ringFx(P.pos.x,P.pos.z,'#c8d0e0',1,3,.6);break}
+  case 'wirbel':{P.anim.spin=.5;SFX.whirl();ringFx(P.pos.x,P.pos.z,'#e8f0ff',1,7,.45);let n=0;const m=dmul()*R;for(const e of enemies)if(!e.dead&&!e.K.critter&&dist2(e.pos,P.pos)<6.5+e.r*.4){const cc=crit();dmgEnemy(e,(wdmg()*.8+ST.str*.45+5)*(cc?1.7:1)*m,cc);n++}if(!n)fct(P.pos,'Kein Ziel getroffen','mi',3);break}
+  case 'donner':{SFX.crit();ringFx(P.pos.x,P.pos.z,'#ffe27a',1,8,.5);emit(P.pos.x,P.pos.y+.5,P.pos.z,'#ffe27a',30,{sp:7,up:1,g:-1,size:.4,life:.5,spread:1.5});const m=dmul()*R;for(const e of enemies)if(!e.dead&&!e.K.critter&&e.state!=='evade'&&dist2(e.pos,P.pos)<8){const cc=crit();dmgEnemy(e,(8+L*3+ST.str*.3)*(cc?1.7:1)*m,cc);e.slow=6}break}
+  case 'frost':case 'nova':{SFX.frost();ringFx(P.pos.x,P.pos.z,'#9adfff',1,10,.6);emit(P.pos.x,P.pos.y+1,P.pos.z,'#bff0ff',40,{sp:8,up:2,g:-1,size:.45,life:.8,spread:2});for(const e of enemies)if(!e.dead&&!e.K.critter&&e.state!=='evade'&&dist2(e.pos,P.pos)<9.5){e.root=e.K.boss?2:5;dmgEnemy(e,(4+L*1.5)*dmul()*R,false,'spell');if(!e.dead)fct(e.pos,'Gefroren','mi',e.h+.6)}break}
+  case 'licht':{const h=Math.round((30+L*8+ST.int*1.6)*(c?1.5:1)*(1+tl('spec')*.12)*R);const al=t&&t.ally&&!t.dead&&dist2(P.pos,t.pos)<30?t:null;if(al){al.hp=Math.min(al.ST.mhp,al.hp+h);fct(al.pos,'+'+h+(c?'!':''),'he',2.8);emit(al.pos.x,al.pos.y+1,al.pos.z,'#c8ffa0',30,{sp:1.5,up:4,g:1,size:.4,life:1,spread:1})}else{P.hp=Math.min(ST.mhp,P.hp+h);fct(P.pos,'+'+h+(c?'!':''),'he',2.8);emit(P.pos.x,P.pos.y+1,P.pos.z,'#c8ffa0',30,{sp:1.5,up:4,g:1,size:.4,life:1,spread:1})}SFX.heal();break}
+  case 'bastion':{const h=Math.round(ST.mhp*.3*R);P.hp=Math.min(ST.mhp,P.hp+h);fct(P.pos,'+'+h,'he',2.8);addBuff('bastion',8);SFX.heal();ringFx(P.pos.x,P.pos.z,'#c8d0e0',1,3,.6);break}
   case 'tanz':addBuff('tanz',10);SFX.whirl();emit(P.pos.x,P.pos.y+1.2,P.pos.z,'#fff2a0',20,{sp:2,up:2,size:.35,life:.6,spread:.8});break;
   case 'phase':{const ox=P.pos.x,oz=P.pos.z;emit(ox,P.pos.y+1.2,oz,'#a8e0ff',20,{sp:2,up:2,size:.5,life:.5,spread:.6});for(let s=0;s<14;s+=.5){P.pos.x+=Math.sin(P.rot)*.5;P.pos.z+=Math.cos(P.rot)*.5;if(P.inDun)dunClamp(P.pos,P.pos.x-Math.sin(P.rot)*.5,P.pos.z-Math.cos(P.rot)*.5,.8);else collide(P.pos,.5)}P.rootT=0;rmBuff('root');emit(P.pos.x,P.pos.y+1.2,P.pos.z,'#a8e0ff',20,{sp:2,up:2,size:.5,life:.5,spread:.6});SFX.portal();break}
-  case 'schild':addBuff('schild',30,{amt:30+L*10+ST.int*2});SFX.arcane();ringFx(P.pos.x,P.pos.z,'#7ab0ff',1,2.5,.6);break;
+  case 'schild':addBuff('schild',30,{amt:Math.round((30+L*10+ST.int*2)*R)});SFX.arcane();ringFx(P.pos.x,P.pos.z,'#7ab0ff',1,2.5,.6);break;
   case 'trank':{P.pots--;const h=Math.round(ST.mhp*.4);P.hp=Math.min(ST.mhp,P.hp+h);fct(P.pos,'+'+h,'he',2.8);SFX.heal();emit(P.pos.x,P.pos.y+1,P.pos.z,'#ff8a9a',20,{sp:1.5,up:3,g:1,size:.35,life:.8,spread:.8});updBadges();break}
   }
 }
@@ -1063,7 +1184,7 @@ function addCp(n){P.cp=Math.min(5,P.cp+n)}
 function finishCast(){const c=P.cast;P.cast=null;P.anim.cast=0;
   if(c.i==='mount'){P.mounted=true;mountM.g.visible=true;SFX.hoof();return}
   if(c.i==='rune'){P.runeCd=300;teleport(false,0,6.5);logMsg('Die Rückkehrrune bringt dich zum Lager Rauhfels.','#bfe8ff');return}
-  if(c.i==='gather'){const o=c.node;if(o.hidden)return;o.hidden=o.q==='kraut'?45:120;o.g.visible=false;const q=QUESTS.find(x=>x.gather===o.q);if(q&&q.id in P.qs&&P.qs[q.id]<q.need){P.qs[q.id]++;SFX.loot();msg(`${q.obj}: ${P.qs[q.id]}/${q.need}`);if(P.qs[q.id]>=q.need)questReady(q);updQuest();save()}return}
+  if(c.i==='gather'){const o=c.node;if(o.hidden)return;o.hidden=o.q==='tagebuch'?120:rnd(50,80);o.g.visible=false;const q=QUESTS.find(x=>x.gather===o.q);if(q&&q.id in P.qs&&P.qs[q.id]<q.need){P.qs[q.id]++;SFX.loot();msg(`${q.obj}: ${P.qs[q.id]}/${q.need}`);if(P.qs[q.id]>=q.need)questReady(q);updQuest();save()}return}
   const a=AB[c.i];
   if(a.tgt){const t=c.tg;if(!t||t.dead){return err('Ungültiges Ziel.')}if(dist2(P.pos,t.pos)>a.range+2)return err('Außer Reichweite.');P.target=t}
   if(P.mp<costOf(a))return err(`Nicht genug ${CL[P.cls].resN}.`);exec(c.i)}
@@ -1073,7 +1194,7 @@ function teleport(dun,x,z){SFX.portal();setEnv(dun);P.pos.set(x,0,z);P.pos.y=gro
 function startRest(){if(P.dead||P.ghost)return;if(P.combat)return err('Nicht im Kampf.');if(P.mounted)dismount();if(P.rest)return stopRest();const mana=CL[P.cls].res==='mana';if(P.food<=0&&(!mana||P.drink<=0))return err(mana?'Du hast nichts zu essen oder trinken. Mira verkauft Proviant.':'Du hast nichts zu essen. Mira verkauft Proviant.');
   const f=P.food>0,d=mana&&P.drink>0;if(f)P.food--;if(d)P.drink--;P.rest={t:0,f,d};SFX.eat();addBuff('rast',18);updBadges();logMsg(`Du setzt dich und ${f&&d?'isst und trinkst':f?'isst':'trinkst'}.`)}
 function stopRest(){if(!P.rest)return;if(P.rest.t>=10&&P.rest.f){addBuff('satt',600);logMsg('Du bist gut genährt: mehr Ausdauer für 10 Minuten.','#ffd27a')}P.rest=null;rmBuff('rast')}
-function toggleMount(){if(P.dead||P.ghost)return;if(P.mounted)return dismount();if(!P.hasMount)return err('Du besitzt kein Reittier. Mira verkauft eines ab Stufe 3.');if(P.inDun)return err('Hier drinnen kannst du nicht reiten.');if(P.combat)return err('Nicht im Kampf.');if(P.cast)return;if(moving())return err('Du kannst dich dabei nicht bewegen.');if(P.rest)stopRest();P.cast={i:'mount',t:0,dur:1.5,n:'Steppenläufer rufen'};P.anim.cast=1;SFX.cast()}
+function toggleMount(){if(P.dead||P.ghost)return;if(P.mounted)return dismount();if(!P.hasMount)return err(`Du besitzt kein Reittier. Mira verkauft eines ab Stufe ${MOUNTLVL}.`);if(P.inDun)return err('Hier drinnen kannst du nicht reiten.');if(P.combat)return err('Nicht im Kampf.');if(P.cast)return;if(moving())return err('Du kannst dich dabei nicht bewegen.');if(P.rest)stopRest();P.cast={i:'mount',t:0,dur:1.5,n:'Steppenläufer rufen'};P.anim.cast=1;SFX.cast()}
 function dismount(silent){if(!P.mounted)return;P.mounted=false;mountM.g.visible=false;pm.body.position.y=0;if(!silent)SFX.hoof()}
 function useRune(){if(P.dead||P.ghost)return;if(P.runeCd>0)return err(`Die Rückkehrrune lädt sich noch auf (${Math.ceil(P.runeCd/60)} Min.).`);if(P.combat)return err('Nicht im Kampf.');if(P.cast)return;if(moving())return err('Du kannst dich dabei nicht bewegen.');if(P.mounted)dismount();if(P.rest)stopRest();P.cast={i:'rune',t:0,dur:6,n:'Rückkehrrune'};P.anim.cast=1;SFX.cast()}
 
@@ -1097,7 +1218,7 @@ function tap(x,y){
 // ================= QUESTS =================
 const qAvail=q=>!P.qdone.includes(q.id)&&!(q.id in P.qs)&&P.lvl>=q.lvl&&(q.pre||[]).every(p=>P.qdone.includes(p));
 const qComplete=q=>q.id in P.qs&&P.qs[q.id]>=q.need;
-function npcMark(n){if(QUESTS.some(q=>q.turn===n.id&&qComplete(q)))return '?';if(QUESTS.some(q=>q.giver===n.id&&qAvail(q)))return '!';if(QUESTS.some(q=>q.turn===n.id&&q.id in P.qs))return 'g';return null}
+function npcMark(n){if(QUESTS.some(q=>q.turn===n.id&&qComplete(q)))return '?';if(n.trainer&&trainOffers().some(o=>P.coins>=o.cost))return '!';if(QUESTS.some(q=>q.giver===n.id&&qAvail(q)))return '!';if(QUESTS.some(q=>q.turn===n.id&&q.id in P.qs))return 'g';return null}
 function updMarkers(){for(const n of npcs){const m=n.spirit?null:npcMark(n);n.markC=m;n.mark.visible=!!m;if(m){n.mark.material.map=MK[m];n.mark.material.needsUpdate=true}}}
 const pendingRew={};
 function rewardItem(q){if(q.rew[0]==='pots')return null;if(!pendingRew[q.id]){const it=genItem(Math.max(P.lvl,q.lvl)+1,q.rew[1],q.rew[0],q.rew[2]);if(q.rew[2]){it.str=Math.round(it.str*1.2)+5;it.sta+=6;it.int+=P.cls==='arkanist'?8:2;if(it.dmin){it.dmin+=4;it.dmax+=7}else it.arm+=20}pendingRew[q.id]=it}return pendingRew[q.id]}
@@ -1111,12 +1232,12 @@ function nearest(){let best=null,bd=5.5;
   for(const o of objs){if(o.kind==='node'){const q=QUESTS.find(x=>x.gather===o.q);if(o.hidden||!q||!(q.id in P.qs)||qComplete(q))continue}const d=dist2(o.pos,P.pos);if(d<bd){bd=d;best=o}}
   for(const s of sims){if(s.dead||s.grp||s.state==='fight')continue;const d=dist2(s.pos,P.pos);if(d<4.5&&d<bd-1){bd=d;best=s}}
   return best}
-function actLabel(n){if(n.kind==='corpse')return n.lbl;if(n.ally)return 'Ansprechen: '+n.name;if(n.npc)return 'Sprechen: '+n.name.split(' ').slice(-2).join(' ');if(n.kind==='node')return n.q==='kraut'?'Sammeln':'Untersuchen';if(n.kind==='portal')return n.to==='in'?'Wurzelgruft betreten':'Gruft verlassen';return 'Plündern'}
+function actLabel(n){if(n.kind==='corpse')return n.lbl;if(n.ally)return 'Ansprechen: '+n.name;if(n.npc)return 'Sprechen: '+n.name.split(' ').slice(-2).join(' ');if(n.kind==='node')return GATHERN[n.q]||'Sammeln';if(n.kind==='portal')return n.to==='in'?'Wurzelgruft betreten':'Gruft verlassen';return 'Plündern'}
 function interact(o){if(!o||P.dead)return;audioInit();
   if(o.kind==='corpse')return resurrect(true);
   if(o.ally){if(P.mounted)dismount();setTarget(o);simDlg(o);return}
   if(o.npc){if(P.mounted)dismount();if(!o.spirit){o.model.g.rotation.y=Math.atan2(P.pos.x-o.pos.x,P.pos.z-o.pos.z);o.face=3}npcDlg(o);return}
-  if(o.kind==='node'){if(P.combat)return err('Nicht im Kampf.');if(P.cast)return;if(P.mounted)dismount();P.cast={i:'gather',t:0,dur:o.q==='kraut'?1.5:2,n:o.q==='kraut'?'Sammeln':'Untersuchen',node:o};P.anim.cast=1;P.rot=Math.atan2(o.pos.x-P.pos.x,o.pos.z-P.pos.z);return}
+  if(o.kind==='node'){if(P.combat)return err('Nicht im Kampf.');if(P.cast)return;if(P.mounted)dismount();P.cast={i:'gather',t:0,dur:o.q==='tagebuch'?2:o.q==='erz'?2.5:1.5,n:GATHERN[o.q]||'Sammeln',node:o};P.anim.cast=1;P.rot=Math.atan2(o.pos.x-P.pos.x,o.pos.z-P.pos.z);return}
   if(o.kind==='portal'){if(P.mounted)dismount();if(o.to==='in'){if(P.lvl<5)msg('Achtung: Die Wurzelgruft ist für Stufe 6 bis 8 gedacht.');teleport(true,1000,1005);zoneText('Die Wurzelgruft','Verlies');}else{teleport(false,ENT.x+Math.sin(entG.rotation.y)*6,ENT.z+Math.cos(entG.rotation.y)*6)}return}
   openLoot(o)}
 function say(n,t){n.plate.say.textContent=t;n.plate.say.style.display='block';n.sayT=5;logMsg(`<span style="color:#fffbe0">${esc(n.name)} sagt: ${esc(t)}</span>`)}
@@ -1130,34 +1251,49 @@ function npcDlg(n){
   for(const q of QUESTS){if(q.turn===n.id&&qComplete(q))opts.push([q,'?','']);}
   for(const q of QUESTS){if(q.giver===n.id&&qAvail(q))opts.push([q,'!','']);}
   for(const q of QUESTS){if(q.turn===n.id&&q.id in P.qs&&!qComplete(q))opts.push([q,'?','g']);}
-  if(!n.vendor&&!n.spirit&&opts.length===1)return questView(opts[0][0],n);
+  if(!n.vendor&&!n.spirit&&!n.trainer&&opts.length===1)return questView(opts[0][0],n);
   let b=`<p>${n.spirit&&!P.ghost?'Die Toten finden hier ihren Weg zurück ins Licht. Möge dir dieser Weg erspart bleiben.':n.greet}</p>`;
   b+=opts.map(([q,m,g],i)=>`<button class="ql" data-qo="${i}"><span class="qm ${g}">${m}</span><span style="flex:1"><b style="color:${g?'#bbb':'#ffd23a'}">${q.t}</b>${q.lvl>P.lvl?'':''}</span></button>`).join('');
   if(n.vendor)b+=`<button class="ql" id="vopen"><span class="qm">$</span><span style="flex:1"><b>Handeln</b></span></button>`;
+  if(n.trainer){const o=trainOffers();b+=`<button class="ql" id="topen"><span class="qm">${o.length?'!':'+'}</span><span style="flex:1"><b>Ausbildung</b> <span class="sub">${o.length?o.length+' neu erlernbar':'zurzeit nichts Neues'}</span></span></button>`}
   if(n.spirit&&P.ghost)b+=`<button class="ql" id="sprez"><span class="qm">+</span><span style="flex:1"><b>Hier wiederbeleben</b> <span class="sub">(3 Minuten 25 % weniger Schaden)</span></span></button>`;
   $('dlgb').innerHTML=b;$('dlgr').innerHTML='<button class="btn s" data-close="dlg">Auf Wiedersehen</button>';openPanel('dlg');
   $('dlgb').querySelectorAll('[data-qo]').forEach(el=>el.onclick=()=>questView(opts[+el.dataset.qo][0],n));
-  if($('vopen'))$('vopen').onclick=()=>vendorDlg(n);if($('sprez'))$('sprez').onclick=()=>resurrect(false);
+  if($('vopen'))$('vopen').onclick=()=>vendorDlg(n);if($('topen'))$('topen').onclick=()=>trainerDlg(n);if($('sprez'))$('sprez').onclick=()=>resurrect(false);
   if(n.lines&&!opts.length&&Math.random()<.5)say(n,pick(n.lines));
 }
 function questView(q,n){
   $('dlgn').textContent=n.name;$('dlgs').textContent='<'+n.title+'>';let b='',r='';
-  if(qAvail(q)){b=`<h3>${q.t}${q.elite?' <span style="color:#ffd23a">(Elite)</span>':''}${q.dungeon?' <span style="color:#b65cff">(Verlies)</span>':''}</h3><p>${q.text}</p><div class="obj"><b>Ziel:</b> ${q.obj}: 0/${q.need}<br><b>Belohnung:</b> ${rewText(q)}</div>`;r='<button class="btn" id="qacc">Annehmen</button><button class="btn s" id="qback">Zurück</button>'}
+  if(qAvail(q)){b=`<h3>${q.t}${q.elite?' <span style="color:#ffd23a">(Elite)</span>':''}${q.dungeon?' <span style="color:#b65cff">(Verlies)</span>':''}</h3><p>${q.text}</p><div class="obj"><b>Ziel:</b> ${q.obj}${q.need?': 0/'+q.need:''}<br><b>Belohnung:</b> ${rewText(q)}</div>`;r='<button class="btn" id="qacc">Annehmen</button><button class="btn s" id="qback">Zurück</button>'}
   else if(qComplete(q)&&q.turn===n.id){b=`<h3>${q.t}</h3><p>${q.done}</p><div class="obj"><b>Belohnung:</b> ${rewText(q)}</div>`;r='<button class="btn" id="qdone">Quest abschließen</button>'}
   else{b=`<h3>${q.t}</h3><p>${q.prog}</p><div class="obj">${q.obj}: ${P.qs[q.id]||0}/${q.need}</div>`;r='<button class="btn s" id="qback">Zurück</button>'}
   $('dlgb').innerHTML=b;$('dlgr').innerHTML=r;openPanel('dlg');
   if($('qback'))$('qback').onclick=()=>npcDlg(n);
-  if($('qacc'))$('qacc').onclick=()=>{if(Object.keys(P.qs).length>=6)return err('Dein Questlog ist voll.');P.qs[q.id]=0;SFX.quest();logMsg(`Quest angenommen: <b>${q.t}</b>`,'#ffd23a');closePanels();updQuest();save();if(q.id==='wolf'&&P.lvl<=2)msg('Tippe einen Wolf an und greife mit dem großen Knopf an.')};
+  if($('qacc'))$('qacc').onclick=()=>{if(Object.keys(P.qs).length>=10)return err('Dein Questlog ist voll.');P.qs[q.id]=0;SFX.quest();logMsg(`Quest angenommen: <b>${q.t}</b>`,'#ffd23a');closePanels();updQuest();save();if(q.id==='wolf'&&P.lvl<=2)msg('Tippe einen Wolf an und greife mit dem großen Knopf an.')};
   if($('qdone'))$('qdone').onclick=()=>{const it=rewardItem(q);if(it&&!addItem(it))return;if(!it){P.pots+=q.rew[1];updBadges()}P.coins+=q.coins;delete P.qs[q.id];P.qdone.push(q.id);delete pendingRew[q.id];logMsg(`Quest abgeschlossen: <b>${q.t}</b>. Du erhältst ${money(q.coins)}${it?' und '+itemLine(it):' und '+q.rew[1]+' Heiltränke'}.`,'#ffd23a');SFX.done();gainXP(q.xp);fct(P.pos,'+'+q.xp+' EP','xp',3.2);closePanels();updQuest();msg('Quest abgeschlossen!');save()};
 }
+function trainerDlg(n){$('dlgn').textContent=n.name;$('dlgs').textContent='<'+n.title+'>';
+  const rows=AB.filter(a=>a.k!=='trank').map(a=>{const k=known(a),r=rkOf(a);let st='',cost=0,lvl=0,can=false;
+    if(!k){lvl=a.lvl;cost=trainCost(lvl);st=P.lvl>=lvl?'Erlernbar':'Ab Stufe '+lvl;can=P.lvl>=lvl}
+    else{const nr=r+1;if(nr<=3&&rkLvl(a,nr)<=MAXL){lvl=rkLvl(a,nr);cost=Math.round(trainCost(lvl)*.6);st=P.lvl>=lvl?`Rang ${nr} erlernbar`:`Rang ${nr} ab Stufe ${lvl}`;can=P.lvl>=lvl}else st=r>1?`Rang ${r}, höchster Rang`:'Erlernt'}
+    const col=can?'#ffd23a':k?'#bbb':'#888';
+    return `<button class="ql" data-tr="${a.k}" ${can?'':'disabled style="opacity:.75"'}><span class="slot" style="width:38px;height:38px;border-color:${a.a};color:${a.a};flex:none">${svg(a.ic)}</span><span style="flex:1"><b style="color:${col}">${a.n}</b>${k?` <span class="sub">Rang ${r}</span>`:''}<div class="sub">${st}${k&&r>1&&!can?'':''}</div></span>${cost?`<span style="color:${P.coins>=cost?'#e8c46a':'#ff8a7a'}">${money(cost)}</span>`:''}</button>`}).join('');
+  $('dlgb').innerHTML=`<p>${n.greet} <span class="sub">Eure Börse: ${money(P.coins)}. Ein Rang erhöht die Wirkung um 15 %.</span></p>`+rows;
+  $('dlgr').innerHTML='<button class="btn s" id="tback">Zurück</button>';openPanel('dlg');$('tback').onclick=()=>npcDlg(n);
+  $('dlgb').querySelectorAll('[data-tr]').forEach(el=>el.onclick=()=>{const a=AB.find(x=>x.k===el.dataset.tr);const o=trainOffers().find(x=>x.a===a);if(!o)return;if(P.coins<o.cost)return err('Nicht genug Geld.');
+    P.coins-=o.cost;if(o.rank===1)P.learned.push(a.k);else P.rk[a.k]=o.rank;SFX.quest();logMsg(o.rank===1?`Du hast <b>${a.n}</b> erlernt.`:`<b>${a.n}</b> ist jetzt auf Rang ${o.rank}.`,'#ffe066');emit(P.pos.x,P.pos.y+1.2,P.pos.z,'#ffe080',30,{sp:2,up:4,size:.4,life:1,spread:.8});buildBar();updQuest();save();trainerDlg(n)})}
 let sellMode=false;
+const BAGS=[['Leinensack',800,16,'Tasche mit 16 Plätzen'],['Lederranzen',4000,20,'Tasche mit 20 Plätzen'],['Reisetasche',12000,24,'Tasche mit 24 Plätzen']];
+const MOUNTLVL=10,MOUNTCOST=15000;
 const SHOP=[['Heiltrank',60,()=>P.pots++,()=>P.pots],['Brotlaib',25,()=>P.food++,()=>P.food],['Quellwasser',25,()=>P.drink++,()=>P.drink]];
 function vendorDlg(n){n=n||mira;$('dlgn').textContent=n.name;$('dlgs').textContent='<'+n.title+'>';
   let b=`<p>Was darf es sein? Eure Börse: ${money(P.coins)}</p>`+SHOP.map((s,i)=>`<button class="ql" data-buy="${i}"><span style="flex:1"><b>${s[0]}</b> <span class="sub">(Ihr habt ${s[3]()})</span></span><span>${money(s[1])}</span></button>`).join('');
-  if(!P.hasMount)b+=`<button class="ql" id="buymount"><span style="flex:1"><b>Zügel des Steppenläufers</b> <span class="sub">Reittier, ab Stufe 3</span></span><span>${money(300)}</span></button>`;
+  const bag=BAGS.find(x=>x[2]>P.bagMax);if(bag)b+=`<button class="ql" id="buybag"><span style="flex:1"><b>${bag[0]}</b> <span class="sub">${bag[3]}</span></span><span>${money(bag[1])}</span></button>`;
+  if(!P.hasMount)b+=`<button class="ql" id="buymount"><span style="flex:1"><b>Zügel des Steppenläufers</b> <span class="sub">Reittier, ab Stufe ${MOUNTLVL}</span></span><span>${money(MOUNTCOST)}</span></button>`;
   $('dlgb').innerHTML=b;$('dlgr').innerHTML='<button class="btn" id="vsell">Gegenstände verkaufen</button><button class="btn s" data-close="dlg">Auf Wiedersehen</button>';openPanel('dlg');
   $('dlgb').querySelectorAll('[data-buy]').forEach(el=>el.onclick=()=>{const s=SHOP[+el.dataset.buy];if(P.coins<s[1])return err('Nicht genug Geld.');P.coins-=s[1];s[2]();SFX.loot();updBadges();vendorDlg(n)});
-  if($('buymount'))$('buymount').onclick=()=>{if(P.lvl<3)return err('Du musst mindestens Stufe 3 sein.');if(P.coins<300)return err('Nicht genug Geld.');P.coins-=300;P.hasMount=true;SFX.done();logMsg('Du hast einen Steppenläufer erworben! Rufe ihn mit dem Pferde-Knopf unten.','#ffd23a');updBadges();vendorDlg(n);save()};
+  if($('buybag'))$('buybag').onclick=()=>{if(P.coins<bag[1])return err('Nicht genug Geld.');P.coins-=bag[1];P.bagMax=bag[2];SFX.done();logMsg(`Du hast ${bag[0]} gekauft: ${bag[2]} Taschenplätze.`,'#ffd23a');updBadges();vendorDlg(n);save()};
+  if($('buymount'))$('buymount').onclick=()=>{if(P.lvl<MOUNTLVL)return err(`Du musst mindestens Stufe ${MOUNTLVL} sein.`);if(P.coins<MOUNTCOST)return err('Nicht genug Geld.');P.coins-=MOUNTCOST;P.hasMount=true;SFX.done();logMsg('Du hast einen Steppenläufer erworben! Rufe ihn mit dem Pferde-Knopf unten.','#ffd23a');updBadges();vendorDlg(n);save()};
   $('vsell').onclick=()=>{sellMode=true;openInv()}}
 
 // ================= LOOT / INVENTORY =================
@@ -1172,7 +1308,7 @@ function takeLoot(i){const e=lootE;if(!e)return;const l=e.loot[i];if(!l)return;
   else if(l.pot){P.pots++;updBadges();logMsg('Du erhältst Beute: Heiltrank.')}
   else{if(!addItem(l))return;logMsg(`Du erhältst Beute: ${itemLine(l)}.`)}
   SFX.loot();e.loot.splice(i,1);renderLoot();updQuest();save()}
-function addItem(it){if(P.bag.length>=16){err('Deine Tasche ist voll.');return false}P.bag.push(it);updBadges();return true}
+function addItem(it){if(P.bag.length>=P.bagMax){err('Deine Tasche ist voll.');return false}P.bag.push(it);updBadges();return true}
 function updBadges(){$('bagn').textContent=P.bag.length;const b=abEls[6];if(b)b.ct.textContent=P.pots;$('foodn').textContent=P.food+(CL[P.cls].res==='mana'?'/'+P.drink:'');$('bMount').style.opacity=P.hasMount?1:.45;const tp=talPts();$('taln').style.display=tp>0?'block':'none';$('taln').textContent=tp;$('qln').textContent=Object.keys(P.qs).length}
 let selItem=null,invTab='stats',selSlotEl=null;
 function openInv(){if(sellMode)invTab='bag';renderInv();openPanel('inv');pvOpen()}
@@ -1196,8 +1332,8 @@ function renderInv(){
   $('invsub').textContent=sellMode?'Händlerin Mira kauft deine Gegenstände.':`Stufe ${P.lvl} ${c.n} · ${c.role}`;
   $('eqL').innerHTML=EQL.map(eqSlot).join('');$('eqR').innerHTML=EQR.map(eqSlot).join('');
   $('stt').innerHTML=statRows();
-  $('bagc').textContent=P.bag.length+'/16';
-  let h='';for(let i=0;i<16;i++){const it=P.bag[i];if(!it){h+='<span class="slot"></span>';continue}const col=RAR[it.rar].c;const up=!it.junk&&score(it)>score(P.eq[it.slot]);h+=`<button class="slot${selItem&&selItem.bag===it.id?' sel':''}" data-bag="${it.id}" aria-label="${esc(it.name)}" style="border-color:${col};color:${col}">${svg(it.junk?ICON.junk:ICON[it.slot])}${up?'<em class="gn">▲</em>':''}</button>`}
+  $('bagc').textContent=P.bag.length+'/'+P.bagMax;
+  let h='';for(let i=0;i<P.bagMax;i++){const it=P.bag[i];if(!it){h+='<span class="slot"></span>';continue}const col=RAR[it.rar].c;const up=!it.junk&&score(it)>score(P.eq[it.slot]);h+=`<button class="slot${selItem&&selItem.bag===it.id?' sel':''}" data-bag="${it.id}" aria-label="${esc(it.name)}" style="border-color:${col};color:${col}">${svg(it.junk?ICON.junk:ICON[it.slot])}${up?'<em class="gn">▲</em>':''}</button>`}
   $('bagg').innerHTML=h;$('coins').innerHTML=money(P.coins);
   $('selljunk').style.display=sellMode&&P.bag.some(i=>i.junk)?'block':'none';
   $('inv').querySelectorAll('[data-ct]').forEach(t=>t.classList.toggle('on',t.dataset.ct===invTab));$('ctstats').classList.toggle('on',invTab==='stats');$('ctbag').classList.toggle('on',invTab==='bag');
@@ -1207,7 +1343,7 @@ function renderInv(){
     else{let btn='',body='';if(!it){body=`<div class="n" style="color:#c9b682">${SLOTN[selItem.eq]}</div><div class="sub">Dieser Platz ist leer. Passende Ausrüstung findest du als Beute oder als Questbelohnung.</div>`}
       else{if(selItem.bag){if(!it.junk)btn+='<button class="btn" id="iequip">Anlegen</button>';if(sellMode)btn+=`<button class="btn s" id="isell">Verkaufen</button>`;else btn+='<button class="btn s" id="idel">Wegwerfen</button>'}else btn='<button class="btn s" id="iun">Ablegen</button>';body=tipHtml(it,!!selItem.eq)}
       tip.innerHTML=body+(btn?`<div class="row">${btn}</div>`:'');tip.classList.add('on');placeTip();
-      const q=x=>$(x);if(q('iequip'))q('iequip').onclick=()=>{equip(it)};if(q('isell'))q('isell').onclick=()=>{sell(it)};if(q('idel'))q('idel').onclick=()=>{P.bag=P.bag.filter(i=>i!==it);selItem=null;updBadges();renderInv()};if(q('iun'))q('iun').onclick=()=>{if(P.bag.length>=16)return err('Deine Tasche ist voll.');P.bag.push(it);delete P.eq[selItem.eq];selItem=null;stats();applyLook();updBadges();renderInv()}}}
+      const q=x=>$(x);if(q('iequip'))q('iequip').onclick=()=>{equip(it)};if(q('isell'))q('isell').onclick=()=>{sell(it)};if(q('idel'))q('idel').onclick=()=>{P.bag=P.bag.filter(i=>i!==it);selItem=null;updBadges();renderInv()};if(q('iun'))q('iun').onclick=()=>{if(P.bag.length>=P.bagMax)return err('Deine Tasche ist voll.');P.bag.push(it);delete P.eq[selItem.eq];selItem=null;stats();applyLook();updBadges();renderInv()}}}
   else tip.classList.remove('on');
 }
 // Tooltip neben dem angetippten Platz positionieren (innerhalb des Fensters)
@@ -1235,7 +1371,7 @@ function pvTick(dt){if(!pv||!pv.m||!$('inv').classList.contains('on'))return;if(
 function equip(it){if(P.combat&&it.slot!=='waffe')return err('Rüstung kannst du im Kampf nicht wechseln.');const old=P.eq[it.slot];P.bag=P.bag.filter(i=>i!==it);if(old)P.bag.push(old);P.eq[it.slot]=it;selItem=null;stats();applyLook();SFX.click();noise(.2,.2,1500);updBadges();renderInv();logMsg(`Angelegt: ${itemLine(it)}.`);save()}
 function sell(it){P.bag=P.bag.filter(i=>i!==it);P.coins+=it.val;SFX.loot();logMsg(`Verkauft: ${itemLine(it)} für ${money(it.val,true)}.`);selItem=null;updBadges();renderInv();save()}
 // quest log & talents
-function openQl(){const act=QUESTS.filter(q=>q.id in P.qs);$('qlsub').textContent=act.length+' von 6 Quests aktiv';
+function openQl(){const act=QUESTS.filter(q=>q.id in P.qs);$('qlsub').textContent=act.length+' von 10 Quests aktiv';
   $('qlb').innerHTML=act.length?act.map(q=>{const ok=qComplete(q);return `<div class="obj" style="margin-top:8px"><b style="color:#ffd23a">${q.t}</b>${q.elite?' <span class="sub">(Elite)</span>':''}<br><span class="${ok?'gn':''}">${ok?'Erfüllt. Kehre zu '+esc(npcById(q.turn).name)+' zurück.':`${q.obj}: ${P.qs[q.id]}/${q.need}`}</span><p class="sub" style="font-size:14px">${q.text.split('. ').slice(0,2).join('. ')}.</p><button class="btn s" data-ab="${q.id}">Aufgeben</button></div>`}).join(''):'<p>Keine aktiven Quests. Suche nach Figuren mit einem gelben Ausrufezeichen.</p>';
   $('qlb').querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>{delete P.qs[b.dataset.ab];updQuest();openQl();save()});openPanel('ql')}
 let selTal=null,talTab='tal';
@@ -1246,13 +1382,13 @@ function talTier(k){return TIERS.find(t=>t.keys.includes(k))}
 function talLocked(k){return talSpent()<talTier(k).need}
 function canSpend(k){return talPts()>0&&tl(k)<TALMAX&&!talLocked(k)}
 function spendTal(k){if(!canSpend(k))return;P.tal[k]=tl(k)+1;SFX.quest();stats();updBadges();openTal();save()}
-function abInfo(a){const c=CL[P.cls];const m=[];if(P.lvl<a.lvl)m.push('Ab Stufe '+a.lvl);if(a.cost)m.push(costOf(a)+' '+c.resN);if(a.range)m.push('Reichweite '+Math.round(a.range)+' m');if(a.cast)m.push('Zauberzeit '+a.cast+' s');if(a.cd)m.push('Abklingzeit '+a.cd+' s');if(a.k==='trank')m.push(P.pots+' Stück');return m.join(' · ')}
+function abInfo(a){const c=CL[P.cls];const m=[];if(!known(a))m.push(P.lvl<a.lvl?'Lehrmeister, ab Stufe '+a.lvl:'Beim Lehrmeister erlernbar');else if(a.k!=='trank')m.push('Rang '+rkOf(a));if(a.cost)m.push(costOf(a)+' '+c.resN);if(a.range)m.push('Reichweite '+Math.round(a.range)+' m');if(a.cast)m.push('Zauberzeit '+a.cast+' s');if(a.cd)m.push('Abklingzeit '+a.cd+' s');if(a.k==='trank')m.push(P.pots+' Stück');return m.join(' · ')}
 function openTal(){const pts=talPts(),sp=talSpent();
   $('talsub').textContent=P.lvl<3?'Ab Stufe 3 erhältst du mit jeder Stufe einen Talentpunkt.':`${pts} freie Talentpunkte · ${sp} vergeben · bis zu ${TALMAX} Ränge pro Talent`;
   $('talfree').textContent=pts>0?'('+pts+')':'';
   if(!selTal||!talDef(selTal))selTal=TAL[P.cls][0][0];
   $('talb').innerHTML=TIERS.map((tier,i)=>{const lk=sp<tier.need;return `${i?`<div class="tierl${lk?'':' ok'}">${lk?svg(ICON.lock).replace('<svg','<svg style="width:12px;height:12px;fill:currentColor;vertical-align:-1px"')+' Benötigt '+tier.need+' vergebene Punkte':'Reihe '+(i+1)}</div>`:'<div class="tierl ok">Reihe 1</div>'}<div class="tier${lk?' locked':''}">${tier.keys.map(k=>{const[,n,,ic]=talDef(k);const r=tl(k);const cls=['tn',r>=TALMAX?'max':r>0?'has':'',lk?'lk':'',canSpend(k)?'av':'',selTal===k?'sel':''].join(' ');
-    return `<button class="${cls}" data-tal="${k}" aria-label="${n}, Rang ${r} von ${TALMAX}"><span class="ic">${svg(ICON[ic])}<span class="rk">${r}/${TALMAX}</span></span><span class="nm">${n}</span><span class="pips">${[0,1,2].map(j=>`<i class="${j<r?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>`}).join('');
+    return `<button class="${cls}" data-tal="${k}" aria-label="${n}, Rang ${r} von ${TALMAX}"><span class="ic">${svg(ICON[ic])}<span class="rk">${r}/${TALMAX}</span></span><span class="nm">${n}</span><span class="pips">${Array.from({length:TALMAX},(_,j)=>j).map(j=>`<i class="${j<r?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>`}).join('');
   const[k,n,d]=talDef(selTal);const r=tl(k),per=talPer(d),lk=talLocked(k);
   const eff=per?`<div class="eff"><div>Aktuell: <b class="${r?'gn':''}">${r?(per.v>0?'+':'')+per.v*r+' % '+per.u:'kein Bonus'}</b></div>${r<TALMAX?`<div>Nächster Rang: <b>${per.v>0?'+':''}${per.v*(r+1)} % ${per.u}</b></div>`:'<div class="gn">Höchster Rang erreicht</div>'}</div>`:'';
   $('tinfo').innerHTML=`<div class="n">${n}</div><div class="rk">Rang ${r} von ${TALMAX} · ${d}</div>${eff}${lk?`<div class="lock">Gesperrt: zuerst ${talTier(k).need} Punkte in Reihe 1 vergeben.</div>`:''}
@@ -1260,7 +1396,7 @@ function openTal(){const pts=talPts(),sp=talSpent();
   $('talspend').onclick=()=>spendTal(k);
   // erstes Tippen zeigt die Info, erneutes Tippen auf das gewählte Talent setzt den Punkt
   $('talb').querySelectorAll('[data-tal]').forEach(b=>b.onclick=()=>{const key=b.dataset.tal;if(selTal===key){if(canSpend(key))spendTal(key);else SFX.click()}else{selTal=key;SFX.click();openTal()}});
-  $('abl').innerHTML=AB.map((a,i)=>`<div class="abl${P.lvl<a.lvl?' lk':''}" style="--a:${a.a};--b:${a.b}"><span class="ic">${svg(a.ic)}</span><div><b>${a.n}</b> <span class="m">· Taste ${i+1}</span><div class="m">${abInfo(a)}</div><p>${a.d||''}</p></div></div>`).join('');
+  $('abl').innerHTML=AB.map((a,i)=>`<div class="abl${!known(a)?' lk':''}" style="--a:${a.a};--b:${a.b}"><span class="ic">${svg(a.ic)}</span><div><b>${a.n}</b> <span class="m">· Taste ${i+1}</span><div class="m">${abInfo(a)}</div><p>${a.d||''}</p></div></div>`).join('');
   $('tal').querySelectorAll('[data-tt]').forEach(t=>t.classList.toggle('on',t.dataset.tt===talTab));$('tttal').classList.toggle('on',talTab==='tal');$('ttab').classList.toggle('on',talTab==='ab');
   openPanel('tal')}
 // Fähigkeiten-Info bei langem Drücken eines Leistenknopfs
@@ -1293,7 +1429,7 @@ function jump(){if(P.dead||!P.ground||P.swim||P.rootT>0)return;if(P.rest)stopRes
 const abEls=[];
 function buildBar(){const bar=$('bar');bar.innerHTML='';abEls.length=0;
   const mk=(html,cls,fn,a,b,ab)=>{const el=document.createElement('button');el.className='ab '+(cls||'');el.innerHTML=html;if(a){el.style.setProperty('--a',a);el.style.setProperty('--b',b)}el.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();el.classList.add('pr');fn();if(ab){clearTimeout(abTipT);abTipT=setTimeout(()=>showAbTip(ab,el),450)}});const up=()=>{el.classList.remove('pr');hideAbTip()};el.addEventListener('pointerup',up);el.addEventListener('pointerleave',up);el.addEventListener('pointercancel',up);bar.appendChild(el);return el};
-  AB.forEach((a,i)=>{const el=mk(svg(a.ic)+`<span class="kb">${i+1}</span><span class="ct">${a.k==='trank'?P.pots:P.lvl<a.lvl?'St. '+a.lvl:''}</span><span class="cd"></span>`,P.lvl<a.lvl?'lock':'',()=>useAbility(i),a.a,a.b,a);el.setAttribute('aria-label',a.n);el.title=a.n+': '+(a.d||'');abEls.push({el,cd:el.querySelector('.cd'),ct:el.querySelector('.ct'),a,last:''})});
+  AB.forEach((a,i)=>{const el=mk(svg(a.ic)+`<span class="kb">${i+1}</span><span class="ct">${a.k==='trank'?P.pots:!known(a)?(P.lvl<a.lvl?'St. '+a.lvl:'Lehrer'):rkOf(a)>1?'R'+rkOf(a):''}</span><span class="cd"></span>`,!known(a)?'lock':'',()=>useAbility(i),a.a,a.b,a);el.setAttribute('aria-label',a.n);el.title=a.n+': '+(a.d||'');abEls.push({el,cd:el.querySelector('.cd'),ct:el.querySelector('.ct'),a,last:''})});
   const j=mk('<svg viewBox="0 0 24 24"><path d="M12 3l8 9h-5v9H9v-9H4z"/></svg>','ib2',jump);j.setAttribute('aria-label','Springen');abEls.jump=j;
   const t=mk('<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 3v3H8v2h3v3h2v-3h3v-2h-3V8z"/></svg>','ib2',cycleTarget);t.setAttribute('aria-label','Nächstes Ziel');abEls.tgt=t;
   layoutBar()}
@@ -1339,18 +1475,18 @@ const ROLE={krieger:'tank',runenklinge:'heiler',schatten:'dd',arkanist:'dd'};
 const ROLEN={tank:'Schutz',heiler:'Heilung',dd:'Schaden'};
 const ROLEIC={tank:ICON.shield,heiler:ICON.heal,dd:ICON.waffe};
 const SIMDEF=[
-  {id:'borgrim',name:'Borgrim',cls:'krieger',lvl:3,tint:'#d8c0a0',p:'rau'},
-  {id:'taralin',name:'Taralin',cls:'arkanist',lvl:2,tint:'#b8d0ff',p:'nett'},
-  {id:'ysolde',name:'Ysolde',cls:'runenklinge',lvl:4,tint:'#e8d8c0',p:'ruhig'},
-  {id:'fennick',name:'Fennick',cls:'schatten',lvl:1,tint:'#b0b0c0',p:'frech'},
-  {id:'kaelmar',name:'Kaelmar',cls:'krieger',lvl:6,tint:'#a0b0c8',p:'knapp'},
-  {id:'dreva',name:'Dreva',cls:'schatten',lvl:5,tint:'#d0a8a8',p:'frech'},
-  {id:'orwin',name:'Orwin',cls:'runenklinge',lvl:7,tint:'#c0d0a8',p:'nett'},
-  {id:'lysandra',name:'Lysandra',cls:'arkanist',lvl:6,tint:'#e0c0f0',p:'ruhig'}
+  {id:'borgrim',name:'Borgrim',cls:'krieger',lvl:5,tint:'#d8c0a0',p:'rau'},
+  {id:'taralin',name:'Taralin',cls:'arkanist',lvl:3,tint:'#b8d0ff',p:'nett'},
+  {id:'ysolde',name:'Ysolde',cls:'runenklinge',lvl:7,tint:'#e8d8c0',p:'ruhig'},
+  {id:'fennick',name:'Fennick',cls:'schatten',lvl:2,tint:'#b0b0c0',p:'frech'},
+  {id:'kaelmar',name:'Kaelmar',cls:'krieger',lvl:12,tint:'#a0b0c8',p:'knapp'},
+  {id:'dreva',name:'Dreva',cls:'schatten',lvl:9,tint:'#d0a8a8',p:'frech'},
+  {id:'orwin',name:'Orwin',cls:'runenklinge',lvl:15,tint:'#c0d0a8',p:'nett'},
+  {id:'lysandra',name:'Lysandra',cls:'arkanist',lvl:11,tint:'#e0c0f0',p:'ruhig'}
 ];
-const HUNT=[{kinds:['wolf'],x:50,z:36,r:24,l:[1,3],zone:'im Wolfsforst'},{kinds:['boar'],x:-38,z:70,r:18,l:[2,4],zone:'auf den Bullenwiesen'},{kinds:['moor','seer'],x:-70,z:-50,r:44,r0:31,l:[4,10],zone:'im Schlickmoor'}];
+const HUNT=[{kinds:['wolf'],x:50,z:36,r:24,l:[1,3],zone:'im Wolfsforst'},{kinds:['boar'],x:-38,z:70,r:18,l:[2,4],zone:'auf den Bullenwiesen'},{kinds:['moor','seer'],x:-70,z:-50,r:44,r0:31,l:[4,8],zone:'im Schlickmoor'},{kinds:['grauwolf','urbulle'],x:15,z:-98,r:30,l:[8,11],zone:'in den Nordhügeln'},{kinds:['nebelwandler','nebelseher','nebelspinne'],x:20,z:120,r:34,l:[11,14],zone:'in der Nebelsenke'},{kinds:['klammratte','felsnatter','klammwaechter'],x:112,z:-62,r:34,l:[14,20],zone:'in der Rauhklamm'}];
 const SIMLINES={
-  idle:['Weiß jemand, wo das Glimmkraut wächst?','Die Dornwölfe im Osten droppen heute gut.','Hat jemand Lust auf die Wurzelgruft später?','Mir fehlen noch zwei Bullenhörner, dann bin ich durch.','Hat Mira die Trankpreise erhöht oder bilde ich mir das ein?','Der Nebel im Moor ist heute wieder dicht.','Kennt jemand einen guten Platz zum Leveln ab Stufe 4?','Ich glaub, ich hab Joriks Spuren im Nordwesten gesehen.','Wer den Friedhof sucht: westlich vom Lager, hinter den Zelten.','Brannoc redet schon wieder von seinen Schleifsteinen.','Vorsicht bei den Nattern, die spucken aus der Ferne.','Noch jemand wach hier?','Hat schon mal jemand Gnarzahn zu zweit gelegt?','Die Sumpfnattern fliehen bei wenig Leben, nicht hinterherrennen.'],
+  idle:['Weiß jemand, wo das Glimmkraut wächst?','Die Dornwölfe im Osten droppen heute gut.','Hat jemand Lust auf die Wurzelgruft später?','Mir fehlen noch zwei Bullenhörner, dann bin ich durch.','Hat Mira die Trankpreise erhöht oder bilde ich mir das ein?','Der Nebel im Moor ist heute wieder dicht.','Kennt jemand einen guten Platz zum Leveln ab Stufe 4?','Ich glaub, ich hab Joriks Spuren im Nordwesten gesehen.','Wer den Friedhof sucht: westlich vom Lager, hinter den Zelten.','Brannoc redet schon wieder von seinen Schleifsteinen.','Vorsicht bei den Nattern, die spucken aus der Ferne.','Noch jemand wach hier?','Hat schon mal jemand Gnarzahn zu zweit gelegt?','Die Sumpfnattern fliehen bei wenig Leben, nicht hinterherrennen.','Spart euer Geld, Aldric nimmt für jeden Rang ordentlich was.','Die Nebelsenke im Süden ist gruselig, aber die Quests dort sind gut.','Hat jemand schon die Matriarchin in der Klamm gesehen? Riesig.','Taschenerweiterung bei Mira ist jeden Kupfer wert.','Ich spare auf das Reittier. Noch lange.'],
   hunt:['Wölfe ohne Ende hier {zone}.','Bin {zone}, falls jemand mitkommen will.','{zone} ist heute ziemlich voll.','Ein Zottelbulle hat mich fast über den Haufen gerannt.','Ratet mal, wer schon wieder drei Kröten am Hals hat.'],
   town:['Kurz im Lager, Tasche voll.','Verkauf gerade meinen Schrott bei Mira.','Wer braucht Heiltränke? Hab zu viele gekauft.','Am Lagerfeuer ist es am schönsten.'],
   lfg:['Suche Gruppe für Gnarzahn, bin Stufe {lvl} {cls}.','Jemand Lust auf die Wurzelgruft? Hab einen Heiler.','Stufe {lvl} {cls} sucht Anschluss zum Questen.','Suche noch Leute für das Schlickmoor.'],
@@ -1370,7 +1506,7 @@ const SIMLINES={
   lfgR:['Ich hätte Zeit! Stufe {lvl} {cls}. Lade mich ein.','Suchst du noch? Ich komme mit.','Nimm mich mit, ich bin {cls}.'],
   dun:['Die Gruft? Nur mit Heiler und ab Stufe 6.','Morgrath haut mit Knochensturm rein, aus dem Kreis laufen!','In der Gruft kommen die Spinnen von der Seite, aufpassen.'],
   gnarz:['Wenn Gnarzahn tief Luft holt: weg von ihm!','Gnarzahn ruft bei halbem Leben sein Rudel, Flächenschaden hilft.'],
-  where:['Glimmkraut leuchtet blau, südöstlich vom Lager.','Das Moor liegt nordwestlich, folge dem Pfad.','Die Wurzelgruft ist im Südwesten, am Ende des Bullenpfads.'],
+  where:['Glimmkraut leuchtet blau, südöstlich vom Lager.','Das Moor liegt nordwestlich, folge dem Pfad.','Die Wurzelgruft ist im Südwesten, am Ende des Bullenpfads.','Der Lehrmeister steht im Lager beim Gasthaus.','Die Nordhügel liegen hinter Runas Posten im Norden.','Die Rauhklamm ist im Nordosten, bei Gilms Lager.'],
   misc:['Jo.','Hm.','Was meinst du genau?','Kann sein.','Haha.','Stimmt.'],
   taunt:['Ich hab ihn!','Zu mir, du Vieh!','Auf mich!'],
   heal:['Heilung kommt.','Ich hab dich.','Bleib stehen, Heilung!'],
@@ -1559,7 +1695,7 @@ function updSims(dt){if((grpFoeT-=dt)<=0){grpFoeT=.2;updGrpFoes()}for(let i=0;i<
 function simsOnTeleport(){for(const s of group){const a=rnd(0,6.28);simWarp(s,P.pos.x+Math.cos(a)*2.5,P.pos.z+Math.sin(a)*2.5);if(P.inDun)dunClamp(s.pos,P.pos.x,P.pos.z,.8);s.target=null;for(const e of enemies)if(e.thr.has(s))dropThreat(e,s)}if(P.inDun&&group.length&&Math.random()<.8)setTimeout(()=>{const s=pick(group);if(s&&s.grp&&!s.dead)chatMsg('g',s,pick(SIMLINES.dunIn))},2500)}
 function simsSave(){return sims.map(s=>({id:s.id,lvl:s.lvl,xp:Math.round(s.xp),gear:s.gear,kills:s.kills,deaths:s.deaths,pos:[+s.pos.x.toFixed(1),+s.pos.z.toFixed(1)],grp:s.grp}))}
 function simsLoad(list){if(!Array.isArray(list))return;for(const d of list){const s=simById(d.id);if(!s)continue;s.lvl=clamp(d.lvl||s.lvl,1,MAXL);s.xp=d.xp||0;s.gear=d.gear??s.lvl*1.5;s.kills=d.kills||0;s.deaths=d.deaths||0;simStats(s);s.hp=s.ST.mhp;s.mp=s.ST.mmp;
-    if(d.pos&&d.pos[0]<600){s.pos.set(d.pos[0],0,d.pos[1]);s.pos.y=groundY(s.pos.x,s.pos.z)}
+    if(d.pos&&d.pos[0]<600&&Math.hypot(d.pos[0],d.pos[1])<176){s.pos.set(d.pos[0],0,d.pos[1]);s.pos.y=groundY(s.pos.x,s.pos.z)}
     if(d.grp&&group.length<4){s.grp=true;group.push(s);s.leaveT=rnd(1100,2400);s.state='follow'}}
   renderParty()}
 $('invok').onclick=()=>answerInvite(true);$('invno').onclick=()=>answerInvite(false);
@@ -1570,10 +1706,14 @@ $('chips').innerHTML=['Hallo!','Suche Gruppe','Danke!','Hilfe!','Wo ist das Glim
 
 // ================= SAVE =================
 const SKEY='valdren-save-2';let resetting=false;
-function saveObj(){return{v:2,cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,coins:P.coins,pots:P.pots,food:P.food,drink:P.drink,bag:P.bag,eq:P.eq,qs:P.qs,qdone:P.qdone,tal:P.tal,hasMount:P.hasMount,runeCd:Math.round(P.runeCd),pos:[+P.pos.x.toFixed(1),+P.pos.z.toFixed(1)],hp:Math.round(P.hp),mp:Math.round(P.mp),iid,yaw:cam.yaw,muted,musOn,ghost:P.ghost||P.dead,sims:simsSave()}}
+function saveObj(){return{v:3,cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,coins:P.coins,learned:P.learned,rk:P.rk,bagMax:P.bagMax,pots:P.pots,food:P.food,drink:P.drink,bag:P.bag,eq:P.eq,qs:P.qs,qdone:P.qdone,tal:P.tal,hasMount:P.hasMount,runeCd:Math.round(P.runeCd),pos:[+P.pos.x.toFixed(1),+P.pos.z.toFixed(1)],hp:Math.round(P.hp),mp:Math.round(P.mp),iid,yaw:cam.yaw,muted,musOn,ghost:P.ghost||P.dead,sims:simsSave()}}
 function save(){if(resetting||!P.chosen)return;try{localStorage.setItem(SKEY,JSON.stringify(saveObj()))}catch(_){}}
-function migrate(d){if(!d)return null;if(d.v===2)return d;if(d.v===1){const ids=['wolf','hauer','moor','gnarz'];const qdone=ids.slice(0,d.q);const qs={};if(d.qst===1&&ids[d.q])qs[ids[d.q]]=d.qn;return{...d,v:2,cls:'runenklinge',name:'Abenteurer',qs,qdone,tal:{},food:2,drink:2}}return null}
-function load(d){d=migrate(d);if(!d)return false;P.chosen=true;Object.assign(P,{cls:CL[d.cls]?d.cls:'runenklinge',name:d.name||'Abenteurer',lvl:d.lvl,xp:d.xp,coins:d.coins,pots:d.pots??3,food:d.food||0,drink:d.drink||0,bag:d.bag||[],eq:d.eq||{},qs:d.qs||{},qdone:d.qdone||[],tal:d.tal||{},hasMount:!!d.hasMount,runeCd:d.runeCd||0});
+function migrate(d){if(!d||!d.v)return null;
+  if(d.v===1){const ids=['wolf','hauer','moor','gnarz'];const qdone=ids.slice(0,d.q);const qs={};if(d.qst===1&&ids[d.q])qs[ids[d.q]]=d.qn;d={...d,v:2,cls:'runenklinge',name:'Abenteurer',qs,qdone,tal:{},food:2,drink:2}}
+  if(d.v===2){// v3: Fähigkeiten werden gelernt, Taschengröße; alte Stufe und bisher bekannte Fähigkeiten bleiben erhalten
+    const old=OLDLVL[d.cls]||{};const learned=Object.keys(old).filter(k=>old[k]<=(d.lvl||1));d={...d,v:3,learned,rk:{},bagMax:16,xp:Math.min(d.xp||0,need(d.lvl||1)-1)}}
+  return d.v===3?d:null}
+function load(d){d=migrate(d);if(!d)return false;P.chosen=true;Object.assign(P,{cls:CL[d.cls]?d.cls:'runenklinge',name:d.name||'Abenteurer',lvl:clamp(d.lvl||1,1,MAXL),xp:d.xp||0,coins:d.coins||0,learned:Array.isArray(d.learned)?d.learned:[],rk:d.rk||{},bagMax:clamp(d.bagMax||12,12,24),pots:d.pots??3,food:d.food||0,drink:d.drink||0,bag:d.bag||[],eq:d.eq||{},qs:d.qs||{},qdone:d.qdone||[],tal:d.tal||{},hasMount:!!d.hasMount,runeCd:d.runeCd||0});
   AB=ABS[P.cls];makePM();iid=d.iid||500;if(d.pos)P.pos.set(d.pos[0],0,d.pos[1]);if(d.ghost)P.pos.set(GY.x+2,0,GY.z+2);if(P.pos.x>600&&!inRect(P.pos.x,P.pos.z,1))P.pos.set(1000,0,1008);
   stats();P.hp=d.hp>0&&!d.ghost?d.hp:ST.mhp*.5;P.mp=d.mp??ST.mmp;cam.yaw=d.yaw??cam.yaw;muted=!!d.muted;musOn=d.musOn!==false;$('mSnd').textContent='Ton: '+(muted?'aus':'an');$('mMus').textContent='Musik: '+(musOn?'an':'aus');simsLoad(d.sims);return true}
 
@@ -1667,7 +1807,7 @@ function updEnemy(e,dt){
   const m=e.model;
   if(e.dead){e.deadT+=dt;animModel(m,e.anim,dt,now);if(e.loot.length&&Math.random()<dt*4)emit(e.pos.x+rnd(-.5,.5),e.pos.y+1,e.pos.z+rnd(-.5,.5),'#ffe680',1,{sp:.3,up:1.2,g:0,size:.35,life:.8});
     const gone=e.removeMe?0:(e.loot.length?75:22);
-    if(e.deadT>gone){m.g.visible=false;e.shadow.visible=false;if(lootE===e)closePanels();if(P.target===e)setTarget(null);if(e.temp){e.removeMe=true;return}if(e.deadT>gone+(e.K.dun?240:e.K.critter?20:15)+(e.K.boss?60:0)){respawn(e)}}
+    if(e.deadT>gone){m.g.visible=false;e.shadow.visible=false;if(lootE===e)closePanels();if(P.target===e)setTarget(null);if(e.temp){e.removeMe=true;return}if(e.deadT>gone+(e.resp||60)){respawn(e)}}
     else{m.g.position.copy(e.pos);if(e.deadT>gone-3)m.g.position.y-=(e.deadT-(gone-3))*.6}
     e.plate.el.style.display='none';e.plate.vis=false;return}
   const dx=P.pos.x-e.pos.x,dz=P.pos.z-e.pos.z,d=Math.hypot(dx,dz);
@@ -1783,7 +1923,7 @@ let booted=false,selCls='krieger';
 function chooseClass(){const g=$('clsg');g.innerHTML=Object.entries(CL).map(([k,c])=>`<button class="cc${k===selCls?' sel':''}" data-cls="${k}"><b>${c.n}</b><div class="r" style="color:${c.col}">${c.role} · ${c.resN}</div><p>${c.desc}</p></button>`).join('');
   g.querySelectorAll('[data-cls]').forEach(b=>b.onclick=()=>{selCls=b.dataset.cls;SFX.click();chooseClass()});$('cls').classList.add('on')}
 $('clsgo').onclick=()=>{P.cls=selCls;P.name=($('pname').value||'').trim().slice(0,14)||'Abenteurer';P.chosen=true;AB=ABS[P.cls];makePM();newChar();$('cls').classList.remove('on');beginPlay()};
-function newChar(){const w=P.cls==='arkanist'?{name:'Krummer Wanderstab',dmin:2,dmax:5}:P.cls==='schatten'?{name:'Schartiger Dolch',dmin:1,dmax:3}:{name:'Abgenutztes Übungsschwert',dmin:2,dmax:4};
+function newChar(){P.learned=[];P.rk={};P.bagMax=12;P.lvl=1;P.xp=0;P.coins=0;P.tal={};P.qs={};P.qdone=[];P.bag=[];const w=P.cls==='arkanist'?{name:'Krummer Wanderstab',dmin:2,dmax:5}:P.cls==='schatten'?{name:'Schartiger Dolch',dmin:1,dmax:3}:{name:'Abgenutztes Übungsschwert',dmin:2,dmax:4};
   P.eq={waffe:Object.assign({id:iid++,slot:'waffe',rar:1,lvl:1,str:0,sta:0,int:0,arm:0,val:8},w),brust:{id:iid++,slot:'brust',rar:1,lvl:1,name:'Einfaches Leinenhemd',arm:5,str:0,sta:0,int:0,val:5}};P.food=3;P.drink=CL[P.cls].res==='mana'?3:0;
   stats();P.hp=ST.mhp;P.mp=CL[P.cls].res==='mana'?ST.mmp:CL[P.cls].res==='energie'?100:0;applyLook();P.fresh=true;$('pmp').className='bar mp '+CL[P.cls].res;buildBar();updBadges();updQuest();save()}
 function beginPlay(){audioInit();if(AC&&AC.state==='suspended')AC.resume();$('title').style.display='none';$('hud').classList.remove('off');started=true;
@@ -1804,7 +1944,7 @@ function boot(d){if(booted)return;booted=true;
 }
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 addEventListener('pagehide',save);
-window.vdbg={stepWorld:dt=>{updSims(dt);for(const e of enemies)updEnemy(e,dt)},P,sims,group,enemies,npcs,joinGroup,invite,leaveGroup,teleport,dmgEnemy,hurtPlayer,chatMsg,sendChat,updSims,setTarget,engage,save,chat,gainXP,playerDie,resurrect,releaseSpirit,simDie,SIMLINES};
+window.vdbg={stepWorld:dt=>{updSims(dt);for(const e of enemies)updEnemy(e,dt)},P,sims,group,enemies,npcs,genLoot,trainOffers,joinGroup,invite,leaveGroup,teleport,dmgEnemy,hurtPlayer,chatMsg,sendChat,updSims,setTarget,engage,save,chat,gainXP,playerDie,resurrect,releaseSpirit,simDie,SIMLINES};
 const hot=window.claude?.hot;
 if(hot?.ready){hot.ready(d=>boot(d));setTimeout(()=>boot(null),2000)}else boot(hot?.data??null);
 }
