@@ -1,5 +1,5 @@
 // Service Worker: Seite immer frisch vom Netz (Fallback Cache), Modelle/Bibliotheken/Schriften aus dem Cache.
-const CACHE = 'valdren-v1';
+const CACHE = 'valdren-v2';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())
