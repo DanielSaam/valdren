@@ -39,6 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #tcast{display:none}#tcast.on{display:block}
 #xp{position:absolute;left:0;right:0;bottom:0;height:12px;background:#000c;border-top:1px solid #4a3a5a;pointer-events:none}
 #xp i{position:absolute;top:0;bottom:0;left:0;background:linear-gradient(#b77cff,#6a2fb5);transition:width .3s}
+#xp i#xpr{background:linear-gradient(#6aa8e8,#2a5a9a);opacity:.75}
 #xp b{position:absolute;inset:0;text-align:center;font-size:11px;line-height:12px;font-weight:800;text-shadow:0 1px 1px #000}
 #mm{position:absolute;top:8px;right:8px;width:122px;pointer-events:auto;text-align:center}
 #mmc{width:122px;height:122px;border-radius:50%;border:3px solid #8a6f3e;box-shadow:0 0 0 2px #000,0 4px 14px #000a;display:block;background:#233}
@@ -306,7 +307,7 @@ i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{backgrou
   <div id="bar"></div>
   <button id="act">Sprechen</button>
   <div id="quick"><button class="ib" id="bRest" aria-label="Rasten"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zm4-8c2 2-1 3 1 5M11 3c2 2-1 3 1 5M15 3c2 2-1 3 1 5" stroke="currentColor" stroke-width="1.6" /></svg><em id="foodn">0</em></button><button class="ib" id="bMount" aria-label="Reittier"><svg viewBox="0 0 24 24"><path d="M4 20l2-7 3-2 1-4 3-3 1 3 4 1 3 4-2 2-3-1-2 3 1 4h-2l-2-4-4 1-1 3z"/></svg></button><button class="ib" id="bRune" aria-label="Rückkehrrune"><svg viewBox="0 0 24 24"><path d="M12 2l7 5v10l-7 5-7-5V7zm0 4-3 3h2v6h2V9h2z"/></svg><span class="cdq" id="runecd"></span></button></div>
-  <div id="xp"><i id="xpi"></i><b id="xpt"></b></div>
+  <div id="xp"><i id="xpr"></i><i id="xpi"></i><b id="xpt"></b></div>
 
   <div class="panel" id="dlg"><button class="x" data-close="dlg">×</button><h2 id="dlgn"></h2><div class="sub" id="dlgs"></div><div id="dlgb"></div><div class="row" id="dlgr"></div></div>
   <div class="panel" id="loot"><button class="x" data-close="loot">×</button><h2>Beute</h2><div class="sub" id="lootn"></div><div id="lootl"></div><div class="row"><button class="btn" id="lootall">Alles plündern</button></div></div>
@@ -335,7 +336,7 @@ i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{backgrou
     <div class="row"><button class="btn s" id="mSnd">Ton: an</button><button class="btn s" id="mFs">Vollbild</button><button class="btn s" id="mMus">Musik: an</button><button class="btn s" id="mGfx">Grafik: Hoch</button><button class="btn s" id="mReset">Charaktere</button></div>
     <div class="credits">3D-Modelle: <b>KayKit</b> von Kay Lousberg (kaylousberg.com) und <b>Quaternius</b> (quaternius.com), beide CC0 · Engine: three.js</div>
     <h3>Steuerung</h3>
-    <p><b>Laufen:</b> Daumen links auf den Bildschirm legen und ziehen.<br><b>Kamera:</b> rechts wischen, mit zwei Fingern zoomen.<br><b>Ziel wählen:</b> Gegner oder Figur antippen, oder die Ziel-Taste für den nächsten Gegner.<br><b>Kämpfen:</b> der große Knopf ist dein Hauptangriff und startet den Automatik-Angriff. Rot getönte Knöpfe sind außer Reichweite, blau getönte brauchen mehr Mana.<br><b>Zauber mit Zauberzeit</b> brechen ab, wenn du dich bewegst.<br><b>Charaktere:</b> Bis zu vier Charaktere, Wechsel über den Knopf „Charaktere“ oben.<br><b>Lernen:</b> Neue Fähigkeiten und Ränge gibt es gegen Münzen bei Lehrmeister Aldric im Lager.<br><b>Rasten:</b> Essen und Trinken bei Mira kaufen, dann außerhalb des Kampfes rasten.<br><b>Tod:</b> Als Geist vom Friedhof zurück zum Körper laufen.<br><b>Mitspieler:</b> Im Tal sind andere Abenteurer unterwegs. Über die Sprechblase öffnest du den Chat und die Spielerliste, dort lädst du sie in deine Gruppe ein. Gruppen teilen Erfahrung, Gruppenkills zählen für Quests, Heiler heilen dich, Schutzkrieger halten Gegner von dir fern. Runenklingen können mit Lichtquell auch einen ausgewählten Mitspieler heilen.<br><b>Am PC:</b> WASD laufen, Leertaste springen, 1 bis 7 Fähigkeiten, Tab Ziel, F Interagieren, B Tasche, L Questlog, N Talente, R Reittier, X Rasten, Enter Chat.</p>
+    <p><b>Laufen:</b> Daumen links auf den Bildschirm legen und ziehen.<br><b>Kamera:</b> rechts wischen, mit zwei Fingern zoomen.<br><b>Ziel wählen:</b> Gegner oder Figur antippen, oder die Ziel-Taste für den nächsten Gegner.<br><b>Kämpfen:</b> der große Knopf ist dein Hauptangriff und startet den Automatik-Angriff. Rot getönte Knöpfe sind außer Reichweite, blau getönte brauchen mehr Mana.<br><b>Zauber mit Zauberzeit</b> brechen ab, wenn du dich bewegst.<br><b>Charaktere:</b> Bis zu vier Charaktere, Wechsel über den Knopf „Charaktere“ oben.<br><b>Lernen:</b> Neue Fähigkeiten und Ränge gibt es gegen Münzen bei Lehrmeister Aldric im Lager.<br><b>Rasten:</b> Essen und Trinken bei Mira kaufen, dann außerhalb des Kampfes rasten.<br><b>Erholung:</b> Wer im Lager oder an einem Außenposten rastet oder dort das Spiel beendet, sammelt Erholung: Erfahrung aus Kämpfen zählt dann doppelt (blauer Teil der Erfahrungsleiste).<br><b>Tag und Nacht:</b> Ein Tag im Tal dauert 24 Minuten.<br><b>Tod:</b> Als Geist vom Friedhof zurück zum Körper laufen.<br><b>Mitspieler:</b> Im Tal sind andere Abenteurer unterwegs. Über die Sprechblase öffnest du den Chat und die Spielerliste, dort lädst du sie in deine Gruppe ein. Gruppen teilen Erfahrung, Gruppenkills zählen für Quests, Heiler heilen dich, Schutzkrieger halten Gegner von dir fern. Runenklingen können mit Lichtquell auch einen ausgewählten Mitspieler heilen.<br><b>Am PC:</b> WASD laufen, Leertaste springen, 1 bis 7 Fähigkeiten, Tab Ziel, F Interagieren, B Tasche, L Questlog, N Talente, R Reittier, X Rasten, Enter Chat.</p>
     <p class="sub" id="lasterr"></p>
   </div>
 </div>
@@ -377,9 +378,18 @@ const sun=new T.DirectionalLight('#ffc890',2.5);sun.position.copy(SUNDIR).multip
 sun.castShadow=HI;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.near=20;sun.shadow.camera.far=260;sun.shadow.camera.left=sun.shadow.camera.bottom=-48;sun.shadow.camera.right=sun.shadow.camera.top=48;sun.shadow.bias=-.0006;sun.shadow.normalBias=.6;sun.shadow.camera.updateProjectionMatrix();
 const GRAD=(()=>{const d=new Uint8Array([70,120,185,255]);const t=new T.DataTexture(d,4,1,T.RedFormat);t.minFilter=t.magFilter=T.NearestFilter;t.needsUpdate=true;return t})();
 const swayU=[];function sway(m,amt,byY){m.onBeforeCompile=sh=>{sh.uniforms.uT={value:0};swayU.push(sh.uniforms.uT);sh.vertexShader='uniform float uT;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nfloat swx=instanceMatrix[3].x,swz=instanceMatrix[3].z;\n#else\nfloat swx=0.,swz=0.;\n#endif\nfloat swk=max(0.,'+(byY?'position.y*.3':'uv.y')+')*'+amt+';transformed.x+=sin(uT*1.4+swx*.35+swz*.5)*swk;transformed.z+=cos(uT*1.1+swz*.4+swx*.2)*swk*.6;')};return m}
-const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{sd:{value:sun.position.clone().normalize()}},
+const skyMat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{sd:{value:sun.position.clone().normalize()},md:{value:new T.Vector3(0,1,0)},night:{value:0},dusk:{value:0},tw:{value:0}},
 vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-fragmentShader:'varying vec3 v;uniform vec3 sd;void main(){float h=v.y;vec3 top=vec3(.13,.24,.48);vec3 mid=vec3(.52,.50,.66);vec3 hor=vec3(.92,.66,.50);vec3 c=mix(hor,mid,smoothstep(0.,.22,h));c=mix(c,top,smoothstep(.22,.75,h));float s=max(dot(v,sd),0.);c+=vec3(1.,.62,.32)*pow(s,5.)*.7+vec3(1.,.8,.55)*pow(s,40.)*.6+vec3(1.,.95,.8)*pow(s,900.)*4.;if(h<0.)c=mix(hor,vec3(.5,.42,.38),clamp(-h*5.,0.,1.));gl_FragColor=vec4(c,1.);}'});
+fragmentShader:`varying vec3 v;uniform vec3 sd,md;uniform float night,dusk,tw;
+float hash(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+void main(){float h=v.y;
+ vec3 top=mix(vec3(.13,.24,.48),vec3(.02,.03,.09),night);vec3 mid=mix(vec3(.52,.50,.66),vec3(.05,.07,.15),night);vec3 hor=mix(vec3(.92,.66,.50),vec3(.10,.10,.20),night);
+ hor=mix(hor,vec3(.98,.45,.25),dusk*.8);mid=mix(mid,vec3(.70,.40,.50),dusk*.5);
+ vec3 c=mix(hor,mid,smoothstep(0.,.22,h));c=mix(c,top,smoothstep(.22,.75,h));
+ float s=max(dot(v,sd),0.);float sunA=1.-night;c+=(vec3(1.,.62,.32)*pow(s,5.)*.7+vec3(1.,.8,.55)*pow(s,40.)*.6+vec3(1.,.95,.8)*pow(s,900.)*4.)*sunA;
+ float m=max(dot(v,md),0.);c+=(vec3(.6,.7,.9)*pow(m,60.)*.35+vec3(.95,.97,1.)*pow(m,1500.)*3.)*night;
+ if(night>.02&&h>.02){vec3 g=floor(v*140.);float r=hash(g);float st=step(.992,r)*smoothstep(.02,.25,h);float tk=.6+.4*sin(tw*(2.+4.*fract(r*13.))+r*40.);c+=vec3(.9,.92,1.)*st*tk*night*(.7+.6*fract(r*7.));}
+ if(h<0.)c=mix(hor,mix(vec3(.5,.42,.38),vec3(.06,.06,.1),night),clamp(-h*5.,0.,1.));gl_FragColor=vec4(c,1.);}`});
 const sky=new T.Mesh(new T.SphereGeometry(650,32,16),skyMat);sky.renderOrder=-1;scene.add(sky);
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?74:58;camera.updateProjectionMatrix();layoutBar&&layoutBar();pvSize();if(selItem)placeTip()}
 
@@ -492,7 +502,8 @@ inst(mtGeo,lam(white),mts,t=>({x:t.x,y:t.b,z:t.z,sx:t.s,sy:t.h+16,sz:t.s,ry:t.a*
 inst(mtGeo,lam('#f2f0f6'),mts,t=>({x:t.x,y:t.b+(t.h+16)*.7,z:t.z,sx:t.s*.3+.01,sy:(t.h+16)*.3+.6,sz:t.s*.3+.01,ry:t.a*6}));
 // clouds
 const clouds=new T.Group();scene.add(clouds);
-{const cm=new T.MeshBasicMaterial({color:'#ffd9c0',fog:false,transparent:true,opacity:.85});seed=3;for(let i=0;i<16;i++){const g=new T.Group();for(let k=0;k<4;k++){const s=new T.Mesh(new T.IcosahedronGeometry(1,1),cm);s.position.set(k*9-13+srnd()*4,srnd()*3,srnd()*6);s.scale.set(10+srnd()*6,4+srnd()*2,7+srnd()*4);g.add(s)}const a=srnd()*6.28,d=150+srnd()*200;g.position.set(Math.cos(a)*d,110+srnd()*40,Math.sin(a)*d);clouds.add(g)}}
+const cloudM=new T.MeshBasicMaterial({color:'#ffd9c0',fog:false,transparent:true,opacity:.85});
+{const cm=cloudM;seed=3;for(let i=0;i<16;i++){const g=new T.Group();for(let k=0;k<4;k++){const s=new T.Mesh(new T.IcosahedronGeometry(1,1),cm);s.position.set(k*9-13+srnd()*4,srnd()*3,srnd()*6);s.scale.set(10+srnd()*6,4+srnd()*2,7+srnd()*4);g.add(s)}const a=srnd()*6.28,d=150+srnd()*200;g.position.set(Math.cos(a)*d,110+srnd()*40,Math.sin(a)*d);clouds.add(g)}}
 
 // ================= CAMP =================
 const camp=new T.Group();scene.add(camp);
@@ -847,7 +858,7 @@ const GATHERN={kraut:'Sammeln',beere:'Pflücken',mondbluete:'Pflücken',nebelkap
 const ZONES=[['Die Wurzelgruft',1000,950,200],['Jägerposten',34,16,9],['Wegposten Nord',14,-58,9],['Ormunds Rast',-6,98,9],['Gilms Lager',92,-48,9],['Nordhügel',18,-98,42],['Nebelsenke',18,120,42],['Rauhklamm',118,-68,44],['Gnarzahns Bau',118,98,24],['Lager Rauhfels',0,0,19],['Friedhof des Lagers',-28,22,9],['Wolfsforst',60,44,42],['Bullenwiesen',-38,68,30],['Gruftpfad',-80,88,16],['Schlickmoor',-70,-50,44]];
 
 // ================= PLAYER =================
-const P={pos:new T.Vector3(0,0,7),rot:Math.PI,vy:0,ground:true,hp:1,mp:1,lvl:1,xp:0,coins:0,pots:3,food:0,drink:0,bag:[],eq:{},qs:{},qdone:[],tal:{},learned:[],rk:{},bagMax:12,cls:'runenklinge',name:'Abenteurer',target:null,auto:false,swingT:0,gcd:0,cds:[0,0,0,0,0,0,0],cast:null,dead:false,ghost:false,corpse:null,charge:null,combat:false,lastCombat:-99,cp:0,buffs:[],rootT:0,rest:null,hasMount:false,mounted:false,runeCd:0,inDun:false};
+const P={pos:new T.Vector3(0,0,7),rot:Math.PI,vy:0,ground:true,hp:1,mp:1,lvl:1,xp:0,coins:0,pots:3,food:0,drink:0,bag:[],eq:{},qs:{},qdone:[],tal:{},learned:[],rk:{},bagMax:12,rested:0,offRest:0,cls:'runenklinge',name:'Abenteurer',target:null,auto:false,swingT:0,gcd:0,cds:[0,0,0,0,0,0,0],cast:null,dead:false,ghost:false,corpse:null,charge:null,combat:false,lastCombat:-99,cp:0,buffs:[],rootT:0,rest:null,hasMount:false,mounted:false,runeCd:0,inDun:false};
 let pm=null;
 function makePM(){if(pm){scene.remove(pm.g)}const lk=CL[P.cls].look;pm=charModel(lk.model,{scale:1.12,anims:lk.anims,atkTs:1.6});scene.add(pm.g);P.model=pm}
 makePM();P.anim={phase:0,walk:0,atk:0,cast:0,spin:0,seed:0};addShadow(P,1.6);
@@ -904,7 +915,38 @@ const torches=[];for(const[x,z]of[[990,990],[1010,990],[990,1012],[1010,1012],[9
 const exitPortal=makePortal(1000,0,1015.2,Math.PI);
 const dunLight=new T.PointLight('#ffb070',0,30,1.4);scene.add(dunLight);
 const ENV={out:{fog:'#d9b09a',n:70,f:330,hemi:1.55,sun:2.5},dun:{fog:'#0c0a08',n:8,f:55,hemi:.55,sun:0}};
-function setEnv(d){P.inDun=d;const e=d?ENV.dun:ENV.out;scene.fog.color.set(e.fog);scene.fog.near=e.n;scene.fog.far=e.f;hemi.intensity=e.hemi;sun.intensity=e.sun;sky.visible=!d;clouds.visible=!d;dunLight.intensity=d?60:0;renderer.setClearColor(d?'#0c0a08':'#000')}
+function setEnv(d){P.inDun=d;const e=d?ENV.dun:ENV.out;scene.fog.color.set(e.fog);scene.fog.near=e.n;scene.fog.far=e.f;hemi.intensity=e.hemi;sun.intensity=e.sun;sky.visible=!d;clouds.visible=!d;dunLight.intensity=d?60:0;renderer.setClearColor(d?'#0c0a08':'#000');if(!d)applyDay(true)}
+// ---- Tag und Nacht: ein Tag dauert 24 Minuten (Weltzeit nach Uhr, für alle Charaktere gleich), etwa 15 Minuten Tag, 9 Minuten Nacht ----
+const DAYLEN=1440;
+const dayT=()=>((Date.now()/1000+300)%DAYLEN)/DAYLEN;
+const sstep=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const C_=(a,b,k)=>new T.Color(a).lerp(new T.Color(b),k);
+const DAY={night:0,dusk:0,phase:'',e:0};
+const moonDir=new T.Vector3(.3,.8,.5).normalize();
+function applyDay(force){const t=dayT();const e=-Math.cos(t*6.2832)+.35;DAY.e=e;// Sonnenhöhe: >0 Tag
+  const day=sstep(-.12,.4,e),night=1-day,dusk=Math.exp(-Math.pow(e-.08,2)/.03)*.9;DAY.night=night;DAY.dusk=dusk;
+  // Sonnenbahn von Ost nach West
+  const p=clamp((t-.19)/.62,0,1),th=p*Math.PI;if(e>-.05)SUNDIR.set(Math.cos(th)*.85,Math.sin(th)*.75+.12,-.5+Math.sin(th)*.1).normalize();else SUNDIR.copy(moonDir);
+  skyMat.uniforms.sd.value.copy(SUNDIR);skyMat.uniforms.md.value.copy(moonDir);skyMat.uniforms.night.value=night;skyMat.uniforms.dusk.value=dusk;skyMat.uniforms.tw.value=now*.002;
+  sun.intensity=lerp(.5,2.5,sstep(0,.4,e));sun.color.copy(e>-.05?C_('#ff9a50','#ffc890',sstep(0,.45,e)):new T.Color('#7f8fc0'));
+  hemi.intensity=lerp(.6,1.55,day);hemi.color.copy(C_('#3a4a7a','#ffe6c8',day));hemi.groundColor.copy(C_('#141a26','#4a5a30',day));
+  const fogC=C_('#1a1e30','#d9b09a',day).lerp(new T.Color('#c8805a'),dusk*.6);scene.fog.color.copy(fogC);ENV.out.fog=fogC.getStyle();scene.fog.near=lerp(45,70,day);scene.fog.far=lerp(240,330,day);
+  cloudM.color.copy(C_('#2a2e44','#ffd9c0',day).lerp(new T.Color('#ffb090'),dusk*.7));
+  const ph=e>.4?'day':e>0?(p<.5?'dawn':'dusk'):'night';
+  if(DAY.phase&&ph!==DAY.phase&&started&&!P.inDun){if(ph==='night')logMsg('Die Nacht senkt sich über das Dornfeldtal. Sterne erscheinen.','#bfe8ff');else if(ph==='dawn'&&DAY.phase==='night')logMsg('Der Morgen graut über dem Tal.','#ffe9a0');else if(ph==='dusk')logMsg('Die Sonne sinkt. Zeit, ans Lagerfeuer zurückzukehren.','#ffd27a')}
+  DAY.phase=ph}
+// Laternen an den Lagertoren und ein wanderndes Licht für das nächste Lagerfeuer draußen
+const GATES_=PATHS.map(p=>Math.atan2(p[1][1],p[1][0]));
+const lanterns=[];for(const a of GATES_){for(const side of[-.2,.2]){const x=Math.cos(a+side)*17.6,z=Math.sin(a+side)*17.6;prop('torch_mounted',1.1,x,H(x,z)+1.6,z,-a+Math.PI/2);const f=new T.Mesh(new T.ConeGeometry(.16,.45,6),new T.MeshBasicMaterial({color:'#ffb040',transparent:true,blending:T.AdditiveBlending,depthWrite:false}));f.position.set(x,H(x,z)+2.45,z);scene.add(f);lanterns.push(f)}}
+const OUTFIRES=[[37.5,19.5],[11,-60.5],[-6.5,101],[94,-46]];
+const fireL2=new T.PointLight('#ff9a40',0,24,1.6);scene.add(fireL2);
+// ---- Erholung: ausgeruhte Erfahrung (doppelte EP aus Kämpfen, bis der Vorrat aufgebraucht ist) ----
+const RESTZ=['Lager Rauhfels','Jägerposten','Wegposten Nord','Ormunds Rast','Gilms Lager'];
+const restedMax=()=>Math.round(need(P.lvl)*1.5);
+const inRestZone=(x,z)=>x<600&&RESTZ.includes(zoneAt(x,z));
+// Zuwachs pro Sekunde: im Lager/Außenposten ein voller Vorrat in 8 Stunden, unterwegs ein Viertel davon; beim Rasten im Lager zwanzigfach
+function restedRate(inZone,resting){const base=restedMax()/(8*3600);return base*(inZone?1:.25)*(resting&&inZone?20:1)}
+function addRested(n){if(P.lvl>=MAXL)return;P.rested=Math.min(restedMax(),(P.rested||0)+n)}
 // gather nodes & objects
 const objs=[];
 const glowTex=dotTex;
@@ -1001,16 +1043,16 @@ const SFX={
   hoof:()=>{noise(.06,.1,500);noise(.06,.1,450,.18)}
 };
 // procedural music
-const MUS={out:[[57,60,64],[53,57,60],[48,52,55],[55,59,62],[57,60,64],[53,57,60],[52,55,59],[52,56,59]],dun:[[50,53,57],[46,50,53],[43,46,50],[45,49,52]],ghost:[[57,60,64],[53,57,62],[50,53,57],[52,55,59]]};
-const SCALE={out:[57,59,60,62,64,65,67,69,71,72,74,76],dun:[50,52,53,55,57,58,61,62,64,65],ghost:[57,60,62,64,67,69,72,74,76]};
+const MUS={night:[[45,52,57],[41,48,53],[43,50,55],[45,52,59]],out:[[57,60,64],[53,57,60],[48,52,55],[55,59,62],[57,60,64],[53,57,60],[52,55,59],[52,56,59]],dun:[[50,53,57],[46,50,53],[43,46,50],[45,49,52]],ghost:[[57,60,64],[53,57,62],[50,53,57],[52,55,59]]};
+const SCALE={night:[57,60,62,64,67,69,72],out:[57,59,60,62,64,65,67,69,71,72,74,76],dun:[50,52,53,55,57,58,61,62,64,65],ghost:[57,60,62,64,67,69,72,74,76]};
 const mf=n=>440*2**((n-69)/12);
 let musNext=0,musBar=0;
 function pad(n,t,d,v){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;o.type='triangle';o2.type='sine';o.frequency.value=mf(n);o2.frequency.value=mf(n)*1.004;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+1.4);g.gain.linearRampToValueAtTime(v*.8,t+d-1.2);g.gain.linearRampToValueAtTime(0,t+d+.6);o.connect(f);o2.connect(f);f.connect(g);g.connect(musG);o.start(t);o2.start(t);o.stop(t+d+.8);o2.stop(t+d+.8)}
 function pluck(n,t,v){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=mf(n);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+1.6);o.connect(g);g.connect(musG);o.start(t);o.stop(t+1.7)}
 function musicTick(){if(!AC||muted||!musOn)return;const t=AC.currentTime;if(musNext<t)musNext=t+.2;if(musNext-t>.6)return;
-  const mode=P.ghost?'ghost':P.inDun?'dun':'out';const prog=MUS[mode],ch=prog[musBar%prog.length],D=mode==='dun'?6:5.2;
-  ch.forEach(n=>pad(n-12,musNext,D,.05));pad(ch[0]-24,musNext,D,.06);
-  const sc=SCALE[mode];const notes=mode==='dun'?3:6;for(let i=0;i<notes;i++){if(Math.random()<.35)continue;const n=Math.random()<.5?ch[ri(0,2)]+12:sc[ri(0,sc.length-1)];pluck(n,musNext+i*(D/notes)+rnd(0,.08),.045)}
+  const mode=P.ghost?'ghost':P.inDun?'dun':DAY.night>.6?'night':'out';const prog=MUS[mode],ch=prog[musBar%prog.length],D=mode==='dun'?6:mode==='night'?7:5.2;
+  ch.forEach(n=>pad(n-12,musNext,D,mode==='night'?.035:.05));pad(ch[0]-24,musNext,D,mode==='night'?.045:.06);
+  const sc=SCALE[mode];const notes=mode==='dun'?3:mode==='night'?3:6;for(let i=0;i<notes;i++){if(Math.random()<.35)continue;const n=Math.random()<.5?ch[ri(0,2)]+12:sc[ri(0,sc.length-1)];pluck(n,musNext+i*(D/notes)+rnd(0,.08),.045)}
   if(P.combat&&!P.ghost)for(let i=0;i<4;i++){const tt=musNext+i*D/4;const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(110,tt);o.frequency.exponentialRampToValueAtTime(40,tt+.3);g.gain.setValueAtTime(.12,tt);g.gain.exponentialRampToValueAtTime(.001,tt+.35);o.connect(g);g.connect(musG);o.start(tt);o.stop(tt+.4)}
   musNext+=D;musBar++}
 
@@ -1074,8 +1116,8 @@ function killEnemy(e,by){by=by||P;
   const tagged=e.thr.has(P)||(by!==P&&by.grp&&dist2(P.pos,e.pos)<70)||group.some(s=>e.thr.has(s)&&dist2(P.pos,e.pos)<70);
   if(tagged){
     const mem=group.filter(nearE);const n=mem.length+1;const share=n>1?(1/n)*(1+.22*(n-1)):1;
-    const xp=Math.round(xpFor(e)*share);if(!e.K.critter)logMsg(`${esc(e.name)} stirbt.${xp?` Du erhältst <span style="color:#d6a6ff">${xp} Erfahrung</span>.`:''}`);
-    if(xp){fct(P.pos,'+'+xp+' EP','xp',3.2);gainXP(xp)}
+    const xp=Math.round(xpFor(e)*share);const rb=xp&&P.rested>0?Math.min(xp,Math.floor(P.rested)):0;if(!e.K.critter)logMsg(`${esc(e.name)} stirbt.${xp?` Du erhältst <span style="color:#d6a6ff">${xp+rb} Erfahrung</span>${rb?' <span style="color:#8ad0ff">(erholt)</span>':''}.`:''}`);
+    if(xp){fct(P.pos,'+'+(xp+rb)+' EP'+(rb?' erholt':''),'xp',3.2);gainXP(xp,true)}
     e.loot=e.K.critter?[]:genLoot(e);
     questKill(e.kind);
     for(const s of mem){s.kills++;gainSimXP(s,Math.round(simXp(s,e)*share))}
@@ -1122,7 +1164,7 @@ function resurrect(atCorpse){P.ghost=false;setGhostLook(false);corpseBeam.visibl
   if(atCorpse){if(P.corpse.dun){setEnv(true);P.pos.set(1000,0,1005)}else P.pos.set(P.corpse.x,0,P.corpse.z);P.hp=ST.mhp*.5;P.mp=CL[P.cls].res==='mana'?ST.mmp*.5:CL[P.cls].res==='energie'?100:0}
   else{P.hp=ST.mhp*.6;P.mp=CL[P.cls].res==='mana'?ST.mmp*.6:CL[P.cls].res==='energie'?100:0;addBuff('schwach',180);logMsg('Du leidest unter Wiederbelebungsschwäche: 25 % weniger Schaden für 3 Minuten.','#ff9a7a')}
   P.pos.y=groundY(P.pos.x,P.pos.z);P.corpse=null;closePanels();emit(P.pos.x,P.pos.y+1.5,P.pos.z,'#fff4c0',30,{sp:2,up:4,size:.5,life:1});SFX.heal()}
-function gainXP(n){if(P.lvl>=MAXL)return;P.xp+=n;while(P.lvl<MAXL&&P.xp>=need(P.lvl)){P.xp-=need(P.lvl);P.lvl++;levelUp()}if(P.lvl>=MAXL)P.xp=0}
+function gainXP(n,kill){if(P.lvl>=MAXL)return;if(kill&&P.rested>0){const b=Math.min(Math.round(n),Math.floor(P.rested));if(b>0){P.rested-=b;n+=b;if(P.rested<1){P.rested=0;logMsg('Dein Erholungsbonus ist aufgebraucht. Eine Rast im Lager füllt ihn wieder auf.','#bfe8ff')}}}P.xp+=n;while(P.lvl<MAXL&&P.xp>=need(P.lvl)){P.xp-=need(P.lvl);P.lvl++;levelUp()}if(P.lvl>=MAXL)P.xp=0}
 function talPts(){return Math.max(0,P.lvl-2)-Object.values(P.tal).reduce((a,b)=>a+b,0)}
 function levelUp(){stats();P.hp=ST.mhp;P.anim.cheer=1.8;if(CL[P.cls].res==='mana')P.mp=ST.mmp;pillar.visible=true;pillarT=0;SFX.lvl();
   emit(P.pos.x,P.pos.y+1,P.pos.z,'#ffe080',60,{sp:3,up:7,g:-2,size:.5,life:1.4,spread:1});
@@ -1327,7 +1369,7 @@ const EQL=['kopf','schultern','brust','haende'],EQR=['waffe','beine','fuesse','s
 function eqSlot(sl){const it=P.eq[sl];const col=it?RAR[it.rar].c:'#555';const sel=selItem&&selItem.eq===sl;return `<button class="slot${it?'':' empty'}${sel?' sel':''}" data-eq="${sl}" aria-label="${SLOTN[sl]}${it?': '+esc(it.name):' (leer)'}" style="border-color:${col};color:${it?col:'#666'}">${svg(ICON[sl])}<small>${SLOTN[sl]}</small></button>`}
 function statRows(){const c=CL[P.cls],w=P.eq.waffe,L=P.lvl;const red=ST.arm/(ST.arm+40+L*15);const cr=Math.min(100,(.07+ST.int*.0012+ST.str*.0008+tl('crit')*.02)*100);
   const g=(t,rows)=>`<div class="sgrp"><h3>${t}</h3>${rows.map(([a,b,cls])=>`<div class="srow"><span>${a}</span><b class="${cls||''}">${b}</b></div>`).join('')}</div>`;
-  const xp=L>=MAXL?'<div class="sub">Höchststufe erreicht</div>':`<div class="xpb"><i style="width:${Math.round(P.xp/need(L)*100)}%"></i></div><div class="sub">Erfahrung ${P.xp} / ${need(L)}</div>`;
+  const xp=L>=MAXL?'<div class="sub">Höchststufe erreicht</div>':`<div class="xpb"><i style="width:${Math.round(P.xp/need(L)*100)}%"></i></div><div class="sub">Erfahrung ${Math.floor(P.xp)} / ${need(L)}${P.rested>=1?` · <span style="color:#8ad0ff">erholt: ${Math.floor(P.rested)} EP doppelt</span>`:''}</div>`;
   const spec=P.cls==='krieger'?['Wut-Erzeugung','+'+tl('spec')*15+' %']:P.cls==='schatten'?['Energie-Regeneration','+'+tl('spec')*8+' %']:P.cls==='arkanist'?['Manakosten','-'+tl('spec')*6+' %']:['Heilung','+'+tl('spec')*12+' %'];
   return xp+g('Grundwerte',[['Stärke',ST.str],['Ausdauer',ST.sta],['Intellekt',ST.int],['Leben',ST.mhp],[c.resN,c.res==='mana'?ST.mmp:'bis 100']])
     +g('Angriff',[['Waffenschaden',w?w.dmin+' bis '+w.dmax:'2 bis 4'],['Schadensbonus','+'+tl('dmg')*4+' %',tl('dmg')?'gn':''],['Kritische Treffer',cr.toFixed(1).replace('.',',')+' %'],spec])
@@ -1718,7 +1760,7 @@ const slotKey=n=>'valdren-c'+n;
 function setSlot(n){curSlot=n;SKEY=slotKey(n);try{localStorage.setItem('valdren-slot',String(n))}catch(_){}}
 function slotData(n){try{return JSON.parse(localStorage.getItem(slotKey(n))||'null')}catch(_){return null}}
 function migrateSlots(){try{if(!localStorage.getItem(slotKey(1))){const old=localStorage.getItem('valdren-save-2')||localStorage.getItem('valdren-save-1');if(old){localStorage.setItem(slotKey(1),old)}}localStorage.removeItem('valdren-save-2');localStorage.removeItem('valdren-save-1');const ls=+localStorage.getItem('valdren-slot');if(ls>=1&&ls<=NSLOT)setSlot(ls)}catch(_){}}
-function saveObj(){return{v:3,t:Date.now(),cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,coins:P.coins,learned:P.learned,rk:P.rk,bagMax:P.bagMax,pots:P.pots,food:P.food,drink:P.drink,bag:P.bag,eq:P.eq,qs:P.qs,qdone:P.qdone,tal:P.tal,hasMount:P.hasMount,runeCd:Math.round(P.runeCd),pos:[+P.pos.x.toFixed(1),+P.pos.z.toFixed(1)],hp:Math.round(P.hp),mp:Math.round(P.mp),iid,yaw:cam.yaw,muted,musOn,ghost:P.ghost||P.dead,sims:simsSave()}}
+function saveObj(){return{v:3,t:Date.now(),cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,rested:Math.round(P.rested||0),coins:P.coins,learned:P.learned,rk:P.rk,bagMax:P.bagMax,pots:P.pots,food:P.food,drink:P.drink,bag:P.bag,eq:P.eq,qs:P.qs,qdone:P.qdone,tal:P.tal,hasMount:P.hasMount,runeCd:Math.round(P.runeCd),pos:[+P.pos.x.toFixed(1),+P.pos.z.toFixed(1)],hp:Math.round(P.hp),mp:Math.round(P.mp),iid,yaw:cam.yaw,muted,musOn,ghost:P.ghost||P.dead,sims:simsSave()}}
 function save(){if(resetting||!P.chosen)return;try{localStorage.setItem(SKEY,JSON.stringify(saveObj()))}catch(_){}}
 function migrate(d){if(!d||!d.v)return null;
   if(d.v===1){const ids=['wolf','hauer','moor','gnarz'];const qdone=ids.slice(0,d.q);const qs={};if(d.qst===1&&ids[d.q])qs[ids[d.q]]=d.qn;d={...d,v:2,cls:'runenklinge',name:'Abenteurer',qs,qdone,tal:{},food:2,drink:2}}
@@ -1727,6 +1769,9 @@ function migrate(d){if(!d||!d.v)return null;
   return d.v===3?d:null}
 function load(d){d=migrate(d);if(!d)return false;P.chosen=true;Object.assign(P,{cls:CL[d.cls]?d.cls:'runenklinge',name:d.name||'Abenteurer',lvl:clamp(d.lvl||1,1,MAXL),xp:d.xp||0,coins:d.coins||0,learned:Array.isArray(d.learned)?d.learned:[],rk:d.rk||{},bagMax:clamp(d.bagMax||12,12,24),pots:d.pots??3,food:d.food||0,drink:d.drink||0,bag:d.bag||[],eq:d.eq||{},qs:d.qs||{},qdone:d.qdone||[],tal:d.tal||{},hasMount:!!d.hasMount,runeCd:d.runeCd||0});
   AB=ABS[P.cls];makePM();iid=d.iid||500;if(d.pos)P.pos.set(d.pos[0],0,d.pos[1]);if(d.ghost)P.pos.set(GY.x+2,0,GY.z+2);if(P.pos.x>600&&!inRect(P.pos.x,P.pos.z,1))P.pos.set(1000,0,1008);
+  P.rested=Math.max(0,d.rested||0);
+  // Offline-Erholung: Zeit seit dem letzten Speichern, höchstens 3 Tage, im Lager schneller
+  if(d.t){const secs=clamp((Date.now()-d.t)/1000,0,3*86400);const pos=d.pos||[0,7];const before=P.rested;addRested(restedRate(inRestZone(pos[0],pos[1]),false)*secs);P.offRest=Math.floor(P.rested-before)}
   stats();P.hp=d.hp>0&&!d.ghost?d.hp:ST.mhp*.5;P.mp=d.mp??ST.mmp;cam.yaw=d.yaw??cam.yaw;muted=!!d.muted;musOn=d.musOn!==false;$('mSnd').textContent='Ton: '+(muted?'aus':'an');$('mMus').textContent='Musik: '+(musOn?'an':'aus');simsLoad(d.sims);return true}
 
 // ================= HUD UPDATE =================
@@ -1891,7 +1936,7 @@ function updUI(dt){
   const cl=CL[P.cls];
   setW($('phpb'),P.hp/ST.mhp*100);setT($('phpt'),P.ghost?'Geist':Math.ceil(P.hp)+' / '+ST.mhp);setW($('pmpb'),P.mp/ST.mmp*100);setT($('pmpt'),Math.floor(P.mp)+' / '+ST.mmp);setT($('plv'),String(P.lvl));
   $('pf').classList.toggle('cmb',P.combat);
-  if(P.lvl<MAXL){setW($('xpi'),P.xp/need(P.lvl)*100);setT($('xpt'),`Stufe ${P.lvl} · ${Math.floor(P.xp)} / ${need(P.lvl)} EP`)}else{setW($('xpi'),100);setT($('xpt'),'Höchststufe erreicht')}
+  if(P.lvl<MAXL){setW($('xpi'),P.xp/need(P.lvl)*100);setW($('xpr'),(P.xp+(P.rested||0))/need(P.lvl)*100);setT($('xpt'),`Stufe ${P.lvl} · ${Math.floor(P.xp)} / ${need(P.lvl)} EP${P.rested>=1?' · erholt ('+Math.floor(P.rested)+')':''}`)}else{setW($('xpi'),100);setW($('xpr'),0);setT($('xpt'),'Höchststufe erreicht')}
   updTargetFrame();
   if(P.cast){$('castbar').classList.add('on');setW($('cbi'),P.cast.t/P.cast.dur*100);setT($('cbt'),P.cast.n)}else $('castbar').classList.remove('on');
   const t=P.target;const td=t&&!t.npc&&!t.ally&&!t.dead?dist2(P.pos,t.pos)-t.r*.5:null;
@@ -1908,7 +1953,12 @@ function updWorld(dt){
   if(!P.inDun){if(Math.random()<dt*7)emit(rnd(-.3,.3),.9,rnd(-.3,.3),'#ffa040',1,{sp:.4,up:2.4,g:.5,size:.18,life:1.4,spread:.2});
     for(let i=0;i<ffN;i++){const b=ffB[i];ffP[i*3]=b.x+Math.sin(now*.0005+b.p)*1.5;ffP[i*3+1]=b.y+Math.sin(now*.0011+b.p*2)*.6;ffP[i*3+2]=b.z+Math.cos(now*.0006+b.p)*1.5}ffG.attributes.position.needsUpdate=true;ff.material.opacity=.6+Math.sin(now*.003)*.3;
     banners.forEach((b,i)=>{const p=b.geometry.attributes.position;for(let k=0;k<p.count;k++){const x=p.getX(k);p.setZ(k,Math.sin(now*.004+x*2.5+i)*.25*x)}p.needsUpdate=true});
-    clouds.rotation.y+=dt*.004;water.material.opacity=.8+Math.sin(now*.001)*.04;rippleTex.offset.x=now*.00002;rippleTex.offset.y=now*.000013}
+    clouds.rotation.y+=dt*.004;water.material.opacity=.8+Math.sin(now*.001)*.04;rippleTex.offset.x=now*.00002;rippleTex.offset.y=now*.000013;
+    applyDay();const nf=DAY.night;ff.material.opacity*=.25+.75*nf;fireL.intensity=40*fl*(1+nf*.8);
+    lanterns.forEach((f,i)=>{f.visible=nf>.05;f.scale.y=1+Math.sin(now*.02+i*3)*.25;f.material.opacity=.4+nf*.6});
+    let bf=null,bd=60;for(const o of OUTFIRES){const d=Math.hypot(P.pos.x-o[0],P.pos.z-o[1]);if(d<bd){bd=d;bf=o}}
+    if(bf){fireL2.position.set(bf[0],H(bf[0],bf[1])+1.4,bf[1]);fireL2.intensity=30*fl*(.6+nf*.8)}else fireL2.intensity=0;
+    if(P.rest&&inRestZone(P.pos.x,P.pos.z))addRested(restedRate(true,true)*dt);else addRested(restedRate(inRestZone(P.pos.x,P.pos.z),false)*dt)}
   else{dunLight.position.set(P.pos.x,P.pos.y+5,P.pos.z);dunLight.intensity=55+Math.sin(now*.01)*5;torches.forEach((f,i)=>{f.scale.y=1+Math.sin(now*.02+i*3)*.25;if(Math.random()<dt*2)emit(f.position.x,f.position.y+.3,f.position.z,'#ffa040',1,{sp:.2,up:1.5,g:.3,size:.2,life:.8,spread:.1})})}
   for(const u of swayU)u.value=now/1000;
   for(const p of[entPortal,exitPortal]){p.children[0].rotation.z+=dt*.8;p.children[0].material.opacity=.55+Math.sin(now*.003)*.2}
@@ -1938,13 +1988,14 @@ let booted=false,selCls='krieger';
 function chooseClass(){const g=$('clsg');g.innerHTML=Object.entries(CL).map(([k,c])=>`<button class="cc${k===selCls?' sel':''}" data-cls="${k}"><b>${c.n}</b><div class="r" style="color:${c.col}">${c.role} · ${c.resN}</div><p>${c.desc}</p></button>`).join('');
   g.querySelectorAll('[data-cls]').forEach(b=>b.onclick=()=>{selCls=b.dataset.cls;SFX.click();chooseClass()});$('cls').classList.add('on')}
 $('clsgo').onclick=()=>{P.cls=selCls;P.name=($('pname').value||'').trim().slice(0,14)||'Abenteurer';P.chosen=true;AB=ABS[P.cls];makePM();newChar();$('cls').classList.remove('on');beginPlay()};
-function newChar(){P.learned=[];P.rk={};P.bagMax=12;P.lvl=1;P.xp=0;P.coins=0;P.tal={};P.qs={};P.qdone=[];P.bag=[];P.pots=3;P.hasMount=false;P.runeCd=0;P.pos.set(0,0,7);const w=P.cls==='arkanist'?{name:'Krummer Wanderstab',dmin:2,dmax:5}:P.cls==='schatten'?{name:'Schartiger Dolch',dmin:1,dmax:3}:{name:'Abgenutztes Übungsschwert',dmin:2,dmax:4};
+function newChar(){P.learned=[];P.rk={};P.bagMax=12;P.lvl=1;P.xp=0;P.rested=Math.round(need(1)*.5);P.coins=0;P.tal={};P.qs={};P.qdone=[];P.bag=[];P.pots=3;P.hasMount=false;P.runeCd=0;P.pos.set(0,0,7);const w=P.cls==='arkanist'?{name:'Krummer Wanderstab',dmin:2,dmax:5}:P.cls==='schatten'?{name:'Schartiger Dolch',dmin:1,dmax:3}:{name:'Abgenutztes Übungsschwert',dmin:2,dmax:4};
   P.eq={waffe:Object.assign({id:iid++,slot:'waffe',rar:1,lvl:1,str:0,sta:0,int:0,arm:0,val:8},w),brust:{id:iid++,slot:'brust',rar:1,lvl:1,name:'Einfaches Leinenhemd',arm:5,str:0,sta:0,int:0,val:5}};P.food=3;P.drink=CL[P.cls].res==='mana'?3:0;
   stats();P.hp=ST.mhp;P.mp=CL[P.cls].res==='mana'?ST.mmp:CL[P.cls].res==='energie'?100:0;applyLook();P.fresh=true;$('pmp').className='bar mp '+CL[P.cls].res;buildBar();updBadges();updQuest();save()}
 function beginPlay(){audioInit();if(AC&&AC.state==='suspended')AC.resume();$('title').style.display='none';$('hud').classList.remove('off');started=true;
   if(P.pos.x>600)setEnv(true);
   $('pnm').textContent=P.name;$('ppor').firstChild.textContent=P.name[0].toUpperCase();$('ppor').style.background=`radial-gradient(circle at 40% 35%,${CL[P.cls].col},#1a1414)`;$('pmp').className='bar mp '+CL[P.cls].res;
   curZone=zoneAt(P.pos.x,P.pos.z);$('zn').textContent=curZone;zoneText(curZone,curZone==='Die Wurzelgruft'?'Verlies':'Dornfeldtal');
+  if(P.offRest>0){setTimeout(()=>logMsg(`Du fühlst dich erholt: ${Math.floor(P.rested)} EP aus Kämpfen zählen doppelt.`,'#8ad0ff'),1500);P.offRest=0}
   if(P.fresh){setTimeout(()=>{if(!Object.keys(P.qs).length&&!P.qdone.length)msg('Sprich mit Hauptfrau Edda. Figuren mit gelbem „!“ haben Aufgaben.')},3000);logMsg(`Willkommen im Dornfeldtal, ${esc(P.name)}.`,'#ffe9a0');setTimeout(()=>{if(started)simReact(null,'hi',0)},6000)}
   renderBuffs();save()}
 // ---- Charakterauswahl ----
@@ -1976,7 +2027,7 @@ function boot(d){if(booted)return;booted=true;
 }
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 addEventListener('pagehide',save);
-window.vdbg={stepWorld:dt=>{updSims(dt);for(const e of enemies)updEnemy(e,dt)},P,sims,group,enemies,npcs,genLoot,trainOffers,joinGroup,invite,leaveGroup,teleport,dmgEnemy,hurtPlayer,chatMsg,sendChat,updSims,setTarget,engage,save,chat,gainXP,playerDie,resurrect,releaseSpirit,simDie,SIMLINES};
+window.vdbg={stepWorld:dt=>{updSims(dt);for(const e of enemies)updEnemy(e,dt)},P,sims,group,enemies,npcs,genLoot,trainOffers,cam,DAY,joinGroup,invite,leaveGroup,teleport,dmgEnemy,hurtPlayer,chatMsg,sendChat,updSims,setTarget,engage,save,chat,gainXP,playerDie,resurrect,releaseSpirit,simDie,SIMLINES};
 const hot=window.claude?.hot;
 boot(null);
 }
