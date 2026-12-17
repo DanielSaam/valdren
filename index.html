@@ -201,8 +201,14 @@ i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{backgrou
 #quick .ib{width:46px;height:46px}
 #quick .ib.on{border-color:#ffd23a;box-shadow:0 0 10px #ffd23a88}
 #quick .ib .cdq{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;font:800 13px 'Alegreya Sans';color:#fff;text-shadow:0 1px 2px #000}
-#cls{position:fixed;inset:0;z-index:6;display:none;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1a1a24cc,#07070bf2);padding:14px;overflow:auto;touch-action:pan-y}
-#cls.on{display:grid}
+#cls,#chars{position:fixed;inset:0;z-index:6;display:none;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1a1a24cc,#07070bf2);padding:14px;overflow:auto;touch-action:pan-y}
+#cls.on,#chars.on{display:grid}
+#chars h2{margin:0;font:800 clamp(24px,4vw,36px) Cinzel,serif;color:#ffe3a0;text-align:center}
+#chars .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px auto;max-width:880px}
+#chars .nr{display:flex;gap:10px;justify-content:center}
+.cc .cs{font-size:14px;color:#d9ccb0;margin:4px 0 8px;line-height:1.35}
+.cc .cb{display:flex;gap:8px;flex-wrap:wrap}
+.cc.empty{border-style:dashed;display:grid;place-items:center;min-height:120px;text-align:center}
 #cls h2{margin:0;font:800 clamp(24px,4vw,36px) Cinzel,serif;color:#ffe3a0;text-align:center}
 #cls .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px auto;max-width:860px}
 .cc{background:#1c1a24;border:2px solid #4a3e2a;border-radius:14px;padding:12px;text-align:left;color:var(--ink);min-height:44px}
@@ -326,16 +332,17 @@ i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{backgrou
     <div class="ct" id="chtgrp"></div></div>
   <div id="abtip"></div>
   <div class="panel" id="menu"><button class="x" data-close="menu">×</button><h2>Menü</h2>
-    <div class="row"><button class="btn s" id="mSnd">Ton: an</button><button class="btn s" id="mFs">Vollbild</button><button class="btn s" id="mMus">Musik: an</button><button class="btn s" id="mGfx">Grafik: Hoch</button><button class="btn s" id="mReset">Neues Spiel</button></div>
+    <div class="row"><button class="btn s" id="mSnd">Ton: an</button><button class="btn s" id="mFs">Vollbild</button><button class="btn s" id="mMus">Musik: an</button><button class="btn s" id="mGfx">Grafik: Hoch</button><button class="btn s" id="mReset">Charaktere</button></div>
     <div class="credits">3D-Modelle: <b>KayKit</b> von Kay Lousberg (kaylousberg.com) und <b>Quaternius</b> (quaternius.com), beide CC0 · Engine: three.js</div>
     <h3>Steuerung</h3>
-    <p><b>Laufen:</b> Daumen links auf den Bildschirm legen und ziehen.<br><b>Kamera:</b> rechts wischen, mit zwei Fingern zoomen.<br><b>Ziel wählen:</b> Gegner oder Figur antippen, oder die Ziel-Taste für den nächsten Gegner.<br><b>Kämpfen:</b> der große Knopf ist dein Hauptangriff und startet den Automatik-Angriff. Rot getönte Knöpfe sind außer Reichweite, blau getönte brauchen mehr Mana.<br><b>Zauber mit Zauberzeit</b> brechen ab, wenn du dich bewegst.<br><b>Lernen:</b> Neue Fähigkeiten und Ränge gibt es gegen Münzen bei Lehrmeister Aldric im Lager.<br><b>Rasten:</b> Essen und Trinken bei Mira kaufen, dann außerhalb des Kampfes rasten.<br><b>Tod:</b> Als Geist vom Friedhof zurück zum Körper laufen.<br><b>Mitspieler:</b> Im Tal sind andere Abenteurer unterwegs. Über die Sprechblase öffnest du den Chat und die Spielerliste, dort lädst du sie in deine Gruppe ein. Gruppen teilen Erfahrung, Gruppenkills zählen für Quests, Heiler heilen dich, Schutzkrieger halten Gegner von dir fern. Runenklingen können mit Lichtquell auch einen ausgewählten Mitspieler heilen.<br><b>Am PC:</b> WASD laufen, Leertaste springen, 1 bis 7 Fähigkeiten, Tab Ziel, F Interagieren, B Tasche, L Questlog, N Talente, R Reittier, X Rasten, Enter Chat.</p>
-    <p class="sub" id="confirmReset" style="display:none">Wirklich alles zurücksetzen? <button class="btn" id="mReset2">Ja, neu beginnen</button></p>
+    <p><b>Laufen:</b> Daumen links auf den Bildschirm legen und ziehen.<br><b>Kamera:</b> rechts wischen, mit zwei Fingern zoomen.<br><b>Ziel wählen:</b> Gegner oder Figur antippen, oder die Ziel-Taste für den nächsten Gegner.<br><b>Kämpfen:</b> der große Knopf ist dein Hauptangriff und startet den Automatik-Angriff. Rot getönte Knöpfe sind außer Reichweite, blau getönte brauchen mehr Mana.<br><b>Zauber mit Zauberzeit</b> brechen ab, wenn du dich bewegst.<br><b>Charaktere:</b> Bis zu vier Charaktere, Wechsel über den Knopf „Charaktere“ oben.<br><b>Lernen:</b> Neue Fähigkeiten und Ränge gibt es gegen Münzen bei Lehrmeister Aldric im Lager.<br><b>Rasten:</b> Essen und Trinken bei Mira kaufen, dann außerhalb des Kampfes rasten.<br><b>Tod:</b> Als Geist vom Friedhof zurück zum Körper laufen.<br><b>Mitspieler:</b> Im Tal sind andere Abenteurer unterwegs. Über die Sprechblase öffnest du den Chat und die Spielerliste, dort lädst du sie in deine Gruppe ein. Gruppen teilen Erfahrung, Gruppenkills zählen für Quests, Heiler heilen dich, Schutzkrieger halten Gegner von dir fern. Runenklingen können mit Lichtquell auch einen ausgewählten Mitspieler heilen.<br><b>Am PC:</b> WASD laufen, Leertaste springen, 1 bis 7 Fähigkeiten, Tab Ziel, F Interagieren, B Tasche, L Questlog, N Talente, R Reittier, X Rasten, Enter Chat.</p>
+    <p class="sub" id="lasterr"></p>
   </div>
 </div>
 <div id="joy"><i></i></div>
 <div id="death"><div><h2>Du bist gestorben</h2><p style="text-shadow:0 2px 3px #000;font-size:16px;max-width:420px;margin:0 auto 14px">Dein Geist erscheint am Friedhof beim Lager. Lauf zurück zu deinem Körper, um dich wiederzubeleben.</p><button class="btn" id="rez">Geist freilassen</button></div></div>
 <div id="cls"><div><h2>Wähle deine Klasse</h2><div class="grid" id="clsg"></div><div class="nr"><input id="pname" maxlength="14" value="Abenteurer" aria-label="Name deiner Figur"><button class="btn" id="clsgo">Abenteuer beginnen</button></div></div></div>
+<div id="chars"><div><h2>Wähle deinen Charakter</h2><div class="grid" id="charg"></div><div class="nr"><button class="btn s" id="charback">Zurück</button></div></div></div>
 <div id="title"><div><h1>Chroniken<br>von Valdren</h1><div class="tg">Ein Abenteuer im Dornfeldtal</div><button class="btn" id="play" disabled>Lädt …</button><div class="hint">Am besten im Querformat spielen. Links laufen, rechts die Kamera drehen, Gegner antippen und mit den Fähigkeiten rechts unten kämpfen.</div><div class="ld" id="ld"></div></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -1457,14 +1464,14 @@ $('bBag').onclick=()=>{$('inv').classList.contains('on')?closePanels():(sellMode
 $('bQl').onclick=()=>{$('ql').classList.contains('on')?closePanels():openQl()};
 $('bTal').onclick=()=>{$('tal').classList.contains('on')?closePanels():openTal()};
 $('talreset').onclick=()=>{P.tal={};stats();updBadges();openTal();save()};
-$('bMenu').onclick=()=>{$('confirmReset').style.display='none';openPanel('menu')};
+$('bMenu').onclick=()=>{openPanel('menu')};
 for(const[id,fn]of[['bRest',startRest],['bMount',toggleMount],['bRune',useRune]])$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audioInit();fn()});
 $('mSnd').onclick=()=>{muted=!muted;$('mSnd').textContent='Ton: '+(muted?'aus':'an');if(master)master.gain.value=muted?0:.55;save()};
 $('mGfx').textContent='Grafik: '+(HI?'Hoch':'Niedrig');$('mGfx').onclick=()=>{try{localStorage.setItem('valdren-gfx',HI?'niedrig':'hoch')}catch(_){}save();location.reload()};
 $('mMus').onclick=()=>{musOn=!musOn;$('mMus').textContent='Musik: '+(musOn?'an':'aus');if(musG)musG.gain.value=musOn?.32:0;save()};
 $('mFs').onclick=()=>{const d=document.documentElement;try{const r=document.fullscreenElement?document.exitFullscreen():(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(r&&r.catch)r.catch(()=>err('Vollbild ist hier nicht erlaubt.'))}catch(_){err('Vollbild ist hier nicht erlaubt.')}};
-$('mReset').onclick=()=>{$('confirmReset').style.display='block'};
-$('mReset2').onclick=()=>{try{localStorage.removeItem(SKEY);localStorage.removeItem('valdren-save-1')}catch(_){}resetting=true;location.reload()};
+// Zur Charakterauswahl: speichern und neu laden, die Auswahl öffnet sich dann von selbst
+$('mReset').onclick=()=>{save();try{sessionStorage.setItem('valdren-chars','1')}catch(_){}location.reload()};
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();interact(nearest())});
 $('rez').onclick=releaseSpirit;
 $('qt').onclick=()=>openQl();
@@ -1686,7 +1693,7 @@ function updSim(s,dt,i){const m=s.model;
   const d=dist2(s.pos,P.pos);
   m.g.position.copy(s.pos);m.g.rotation.y+=angD(m.g.rotation.y,s.rot)*Math.min(1,dt*10);
   m.g.visible=d<130&&(d<14||inView(s.pos,s.h*1.2));
-  if(d<120||s.grp)animModel(m,s.anim,dt,now);
+  if(d<60||s.grp||m.g.visible)animModel(m,s.anim,dt,now);
   s.shadow.position.set(s.pos.x,s.pos.y+.06,s.pos.z);s.shadow.visible=m.g.visible}
 function updSims(dt){if((grpFoeT-=dt)<=0){grpFoeT=.2;updGrpFoes()}for(let i=0;i<sims.length;i++)updSim(sims[i],dt,i);updParty(dt);
   if(simPending){simPending.t-=dt;if(simPending.t<=0)answerInvite(false)}
@@ -1705,8 +1712,13 @@ $('chatch').onclick=()=>{chatCh=chatCh==='w'?'g':'w';$('chatch').textContent=cha
 $('chips').innerHTML=['Hallo!','Suche Gruppe','Danke!','Hilfe!','Wo ist das Glimmkraut?','Lust auf die Gruft?'].map(t=>`<button class="chip" data-chip="${esc(t)}">${esc(t)}</button>`).join('');
 
 // ================= SAVE =================
-const SKEY='valdren-save-2';let resetting=false;
-function saveObj(){return{v:3,cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,coins:P.coins,learned:P.learned,rk:P.rk,bagMax:P.bagMax,pots:P.pots,food:P.food,drink:P.drink,bag:P.bag,eq:P.eq,qs:P.qs,qdone:P.qdone,tal:P.tal,hasMount:P.hasMount,runeCd:Math.round(P.runeCd),pos:[+P.pos.x.toFixed(1),+P.pos.z.toFixed(1)],hp:Math.round(P.hp),mp:Math.round(P.mp),iid,yaw:cam.yaw,muted,musOn,ghost:P.ghost||P.dead,sims:simsSave()}}
+// Charakterplätze: valdren-c1 … valdren-c4, zuletzt gespielter Platz in valdren-slot. Alte Spielstände (valdren-save-1/-2) wandern in Platz 1.
+const NSLOT=4;let curSlot=1,SKEY='valdren-c1';let resetting=false;
+const slotKey=n=>'valdren-c'+n;
+function setSlot(n){curSlot=n;SKEY=slotKey(n);try{localStorage.setItem('valdren-slot',String(n))}catch(_){}}
+function slotData(n){try{return JSON.parse(localStorage.getItem(slotKey(n))||'null')}catch(_){return null}}
+function migrateSlots(){try{if(!localStorage.getItem(slotKey(1))){const old=localStorage.getItem('valdren-save-2')||localStorage.getItem('valdren-save-1');if(old){localStorage.setItem(slotKey(1),old)}}localStorage.removeItem('valdren-save-2');localStorage.removeItem('valdren-save-1');const ls=+localStorage.getItem('valdren-slot');if(ls>=1&&ls<=NSLOT)setSlot(ls)}catch(_){}}
+function saveObj(){return{v:3,t:Date.now(),cls:P.cls,name:P.name,lvl:P.lvl,xp:P.xp,coins:P.coins,learned:P.learned,rk:P.rk,bagMax:P.bagMax,pots:P.pots,food:P.food,drink:P.drink,bag:P.bag,eq:P.eq,qs:P.qs,qdone:P.qdone,tal:P.tal,hasMount:P.hasMount,runeCd:Math.round(P.runeCd),pos:[+P.pos.x.toFixed(1),+P.pos.z.toFixed(1)],hp:Math.round(P.hp),mp:Math.round(P.mp),iid,yaw:cam.yaw,muted,musOn,ghost:P.ghost||P.dead,sims:simsSave()}}
 function save(){if(resetting||!P.chosen)return;try{localStorage.setItem(SKEY,JSON.stringify(saveObj()))}catch(_){}}
 function migrate(d){if(!d||!d.v)return null;
   if(d.v===1){const ids=['wolf','hauer','moor','gnarz'];const qdone=ids.slice(0,d.q);const qs={};if(d.qst===1&&ids[d.q])qs[ids[d.q]]=d.qn;d={...d,v:2,cls:'runenklinge',name:'Abenteurer',qs,qdone,tal:{},food:2,drink:2}}
@@ -1851,7 +1863,7 @@ function updEnemy(e,dt){
   e.anim.walk=mv>0?mv/7:0;
   m.g.position.copy(e.pos);m.g.rotation.y+=angD(m.g.rotation.y,e.rot)*Math.min(1,dt*10);
   m.g.visible=d<130&&(d<14||inView(e.pos,e.h*1.2));
-  if(d<120){if(e.K.critter&&e.state==='idle'&&!(e.anim.eat>0)&&Math.random()<dt*.08)e.anim.eat=rnd(3,6);animModel(m,e.anim,dt,now)}
+  if(d<60||m.g.visible){if(e.K.critter&&e.state==='idle'&&!(e.anim.eat>0)&&Math.random()<dt*.08)e.anim.eat=rnd(3,6);animModel(m,e.anim,dt,now)}
   if(e.flash>0){e.flash-=dt;m.setEm(.6,.6,.6)}else if(e.root>0)m.setEm(.1,.25,.45);else if(e.dots.length)m.setEm(.15,.06,0);else m.setEm(0,0,0);
   e.shadow.position.set(e.pos.x,e.pos.y+.06,e.pos.z);
 }
@@ -1912,7 +1924,10 @@ function updWorld(dt){
 }
 function titleCam(){const a=now*.00004+2.2;camera.position.set(Math.cos(a)*34,14,Math.sin(a)*34);camera.lookAt(0,3,0);sky.position.copy(camera.position)}
 let last=performance.now();
-function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;now=t;
+let lastErr=null,errShown=0;
+function reportErr(e){lastErr=e;console.error(e);const m=(e&&e.message)||String(e);if(now-errShown>8000){errShown=now;try{err('Fehler: '+m.slice(0,90))}catch(_){}}const el=$('lasterr');if(el)el.textContent='Letzter Fehler: '+m+(e&&e.stack?' @ '+String(e.stack).split('\n')[1]:'')}
+function loop(t){requestAnimationFrame(loop);try{frame(t)}catch(e){reportErr(e)}}
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;now=t;
   if(started){updPlayer(dt);updBuffs(dt);updFrustum();updSims(dt);for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];updEnemy(e,dt);if(e.removeMe&&e.dead&&e.deadT>1&&!e.loot.length){scene.remove(e.model.g);scene.remove(e.shadow);e.plate.el.remove();if(P.target===e)setTarget(null);enemies.splice(i,1)}}if(!enemies.some(e=>e.cast&&e.cast.ab.type==='aoe'))tele.visible=false;updProjs(dt);updCamera(dt);updPlates();updFct(dt);updUI(dt);musicTick();if((mmT-=dt)<=0){mmT=.1;drawMinimap()}if((saveT-=dt)<=0){saveT=6;save()}}
   else{titleCam();for(const s of sims){animModel(s.model,s.anim,dt,now);s.model.g.position.copy(s.pos);s.model.g.rotation.y=s.rot;s.shadow.position.set(s.pos.x,s.pos.y+.06,s.pos.z)}}
   updWorld(dt);updParts(dt);updRings(dt);
@@ -1923,7 +1938,7 @@ let booted=false,selCls='krieger';
 function chooseClass(){const g=$('clsg');g.innerHTML=Object.entries(CL).map(([k,c])=>`<button class="cc${k===selCls?' sel':''}" data-cls="${k}"><b>${c.n}</b><div class="r" style="color:${c.col}">${c.role} · ${c.resN}</div><p>${c.desc}</p></button>`).join('');
   g.querySelectorAll('[data-cls]').forEach(b=>b.onclick=()=>{selCls=b.dataset.cls;SFX.click();chooseClass()});$('cls').classList.add('on')}
 $('clsgo').onclick=()=>{P.cls=selCls;P.name=($('pname').value||'').trim().slice(0,14)||'Abenteurer';P.chosen=true;AB=ABS[P.cls];makePM();newChar();$('cls').classList.remove('on');beginPlay()};
-function newChar(){P.learned=[];P.rk={};P.bagMax=12;P.lvl=1;P.xp=0;P.coins=0;P.tal={};P.qs={};P.qdone=[];P.bag=[];const w=P.cls==='arkanist'?{name:'Krummer Wanderstab',dmin:2,dmax:5}:P.cls==='schatten'?{name:'Schartiger Dolch',dmin:1,dmax:3}:{name:'Abgenutztes Übungsschwert',dmin:2,dmax:4};
+function newChar(){P.learned=[];P.rk={};P.bagMax=12;P.lvl=1;P.xp=0;P.coins=0;P.tal={};P.qs={};P.qdone=[];P.bag=[];P.pots=3;P.hasMount=false;P.runeCd=0;P.pos.set(0,0,7);const w=P.cls==='arkanist'?{name:'Krummer Wanderstab',dmin:2,dmax:5}:P.cls==='schatten'?{name:'Schartiger Dolch',dmin:1,dmax:3}:{name:'Abgenutztes Übungsschwert',dmin:2,dmax:4};
   P.eq={waffe:Object.assign({id:iid++,slot:'waffe',rar:1,lvl:1,str:0,sta:0,int:0,arm:0,val:8},w),brust:{id:iid++,slot:'brust',rar:1,lvl:1,name:'Einfaches Leinenhemd',arm:5,str:0,sta:0,int:0,val:5}};P.food=3;P.drink=CL[P.cls].res==='mana'?3:0;
   stats();P.hp=ST.mhp;P.mp=CL[P.cls].res==='mana'?ST.mmp:CL[P.cls].res==='energie'?100:0;applyLook();P.fresh=true;$('pmp').className='bar mp '+CL[P.cls].res;buildBar();updBadges();updQuest();save()}
 function beginPlay(){audioInit();if(AC&&AC.state==='suspended')AC.resume();$('title').style.display='none';$('hud').classList.remove('off');started=true;
@@ -1932,21 +1947,38 @@ function beginPlay(){audioInit();if(AC&&AC.state==='suspended')AC.resume();$('ti
   curZone=zoneAt(P.pos.x,P.pos.z);$('zn').textContent=curZone;zoneText(curZone,curZone==='Die Wurzelgruft'?'Verlies':'Dornfeldtal');
   if(P.fresh){setTimeout(()=>{if(!Object.keys(P.qs).length&&!P.qdone.length)msg('Sprich mit Hauptfrau Edda. Figuren mit gelbem „!“ haben Aufgaben.')},3000);logMsg(`Willkommen im Dornfeldtal, ${esc(P.name)}.`,'#ffe9a0');setTimeout(()=>{if(started)simReact(null,'hi',0)},6000)}
   renderBuffs();save()}
+// ---- Charakterauswahl ----
+function slotInfo(d){if(!d||!d.v)return null;const c=CL[d.cls]?CL[d.cls]:CL.runenklinge;const pos=d.pos||[0,7];const zone=pos[0]>600?'Die Wurzelgruft':zoneAt(pos[0],pos[1]);const t=d.t?new Date(d.t):null;return{name:d.name||'Abenteurer',cls:c,lvl:d.lvl||1,zone,coins:d.coins||0,when:t?t.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+t.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):''}}
+let delAsk=0;
+function openChars(){$('title').style.display='none';$('cls').classList.remove('on');const g=$('charg');let h='';
+  for(let n=1;n<=NSLOT;n++){const d=slotData(n),i=slotInfo(d);
+    if(!i){h+=`<button class="cc empty" data-new="${n}"><b>+ Neuer Charakter</b><p>Platz ${n}</p></button>`;continue}
+    h+=`<div class="cc${n===curSlot?' sel':''}"><b style="color:${i.cls.col}">${esc(i.name)}</b><div class="r" style="color:${i.cls.col}">Stufe ${i.lvl} ${i.cls.n}</div><div class="cs">${esc(i.zone)}<br>${money(i.coins)}${i.when?'<br><span class="sub">Zuletzt '+i.when+'</span>':''}</div>
+      <div class="cb"><button class="btn" data-play="${n}">Spielen</button>${delAsk===n?`<button class="btn s" data-del2="${n}" style="color:#ff8a7a">Wirklich löschen</button>`:`<button class="btn s" data-del="${n}">Löschen</button>`}</div></div>`}
+  g.innerHTML=h;$('chars').classList.add('on');
+  g.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{audioInit();SFX.click();setSlot(+b.dataset.new);$('chars').classList.remove('on');chooseClass()});
+  g.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{audioInit();playSlot(+b.dataset.play)});
+  g.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{SFX.click();delAsk=+b.dataset.del;openChars()});
+  g.querySelectorAll('[data-del2]').forEach(b=>b.onclick=()=>{const n=+b.dataset.del2;try{localStorage.removeItem(slotKey(n))}catch(_){}delAsk=0;SFX.click();openChars()})}
+function playSlot(n){const d=slotData(n);if(!d)return;setSlot(n);if(!load(d)){err('Dieser Spielstand ist beschädigt.');return}
+  applyLook();P.pos.y=groundY(P.pos.x,P.pos.z);buildBar();updBadges();updQuest();$('chars').classList.remove('on');beginPlay()}
+$('charback').onclick=()=>{SFX.click();delAsk=0;$('chars').classList.remove('on');$('title').style.display=''};
 function boot(d){if(booted)return;booted=true;
-  let data=d&&d.v?d:null;if(!data){try{data=JSON.parse(localStorage.getItem(SKEY)||'null')||JSON.parse(localStorage.getItem('valdren-save-1')||'null')}catch(_){}}
-  const loaded=load(data);
-  if(loaded){applyLook();P.pos.y=groundY(P.pos.x,P.pos.z);buildBar();updBadges();updQuest()}else{stats();buildBar()}
+  migrateSlots();
+  stats();buildBar();
   resize();
-  window.claude?.hot?.snapshot?.(()=>saveObj());
   requestAnimationFrame(loop);
-  const pb=$('play');pb.disabled=false;pb.textContent=loaded?'Weiterspielen':'Spielen';
-  pb.onclick=()=>{audioInit();if(loaded)beginPlay();else{$('title').style.display='none';chooseClass()}};
+  const any=[1,2,3,4].some(n=>slotData(n));
+  const pb=$('play');pb.disabled=false;pb.textContent=any?'Weiterspielen':'Spielen';
+  pb.onclick=()=>{audioInit();delAsk=0;openChars()};
+  let again=false;try{again=sessionStorage.getItem('valdren-chars')==='1';sessionStorage.removeItem('valdren-chars')}catch(_){}
+  if(again)openChars();
 }
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 addEventListener('pagehide',save);
 window.vdbg={stepWorld:dt=>{updSims(dt);for(const e of enemies)updEnemy(e,dt)},P,sims,group,enemies,npcs,genLoot,trainOffers,joinGroup,invite,leaveGroup,teleport,dmgEnemy,hurtPlayer,chatMsg,sendChat,updSims,setTarget,engage,save,chat,gainXP,playerDie,resurrect,releaseSpirit,simDie,SIMLINES};
 const hot=window.claude?.hot;
-if(hot?.ready){hot.ready(d=>boot(d));setTimeout(()=>boot(null),2000)}else boot(hot?.data??null);
+boot(null);
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
