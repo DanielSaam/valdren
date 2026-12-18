@@ -573,7 +573,8 @@ const ANIM={
  rat:{idle:'RatArmature|Rat_Idle',walk:'RatArmature|Rat_Walk',run:'RatArmature|Rat_Run',atk:'RatArmature|Rat_Attack',death:'RatArmature|Rat_Death'}};
 function cloneMats(root,list){root.traverse(c=>{if(c.isMesh){const f=m=>{const n=m.clone();list.push(n);return n};c.material=Array.isArray(c.material)?c.material.map(f):f(c.material)}})}
 // Waffen, die die KayKit-Figuren zusätzlich mitbringen und die unter die Füße ragen bzw. doppelt in der Hand liegen
-const HIDEPROP=new Set(['1H_Crossbow','2H_Crossbow','Throwable']);
+// Pro Figur bleibt eine Bewaffnung: Ritter Schwert + Wappenschild, Schurke zwei Dolche, Magier Stab, Barbar Axt + Rundschild
+const HIDEPROP=new Set(['1H_Crossbow','2H_Crossbow','Throwable', 'Rectangle_Shield','Round_Shield','Spike_Shield','2H_Sword','1H_Sword_Offhand', 'Spellbook','Spellbook_open','1H_Wand', '1H_Axe_Offhand','2H_Axe','Mug']);
 function charModel(name,o){o=o||{};const src=GLB[name];const sc=SkeletonUtils.clone(src.scene);const g=new T.Group(),body=new T.Group();g.add(body);body.add(sc);
   if(o.ry)sc.rotation.y=o.ry;
   sc.traverse(c=>{if(c.isMesh&&HIDEPROP.has(c.name))c.visible=false});
