@@ -199,7 +199,7 @@ i.cg{background:radial-gradient(circle at 35% 30%,#fff2a8,#d4a514)}i.cs{backgrou
 .mp.wut i{background:linear-gradient(#ff6a5a,#a81e14)}
 .mp.energie i{background:linear-gradient(#fff07a,#c9a414)}
 #quick{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
-#quick .ib{width:46px;height:46px}
+#quick .ib{width:46px;height:46px}@media (max-height:500px){#quick .ib{width:38px;height:38px}#quick .ib svg{width:20px;height:20px}#quick{bottom:18px}}
 #quick .ib.on{border-color:#ffd23a;box-shadow:0 0 10px #ffd23a88}
 #quick .ib .cdq{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;font:800 13px 'Alegreya Sans';color:#fff;text-shadow:0 1px 2px #000}
 #cls,#chars{position:fixed;inset:0;z-index:6;display:none;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1a1a24cc,#07070bf2);padding:14px;overflow:auto;touch-action:pan-y}
@@ -384,7 +384,7 @@ vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=proje
 fragmentShader:`varying vec3 v;uniform vec3 sd,md;uniform float night,dusk,tw;
 float hash(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 void main(){float h=v.y;
- vec3 top=mix(vec3(.13,.24,.48),vec3(.02,.03,.09),night);vec3 mid=mix(vec3(.52,.50,.66),vec3(.05,.07,.15),night);vec3 hor=mix(vec3(.92,.66,.50),vec3(.10,.10,.20),night);
+ vec3 top=mix(vec3(.13,.24,.48),vec3(.04,.06,.16),night);vec3 mid=mix(vec3(.52,.50,.66),vec3(.10,.13,.26),night);vec3 hor=mix(vec3(.92,.66,.50),vec3(.18,.20,.34),night);
  hor=mix(hor,vec3(.98,.45,.25),dusk*.8);mid=mix(mid,vec3(.70,.40,.50),dusk*.5);
  vec3 c=mix(hor,mid,smoothstep(0.,.22,h));c=mix(c,top,smoothstep(.22,.75,h));
  float s=max(dot(v,sd),0.);float sunA=1.-night;c+=(vec3(1.,.62,.32)*pow(s,5.)*.7+vec3(1.,.8,.55)*pow(s,40.)*.6+vec3(1.,.95,.8)*pow(s,900.)*4.)*sunA;
@@ -989,10 +989,10 @@ function applyDay(force){const t=dayT();const e=-Math.cos(t*6.2832)+.35;DAY.e=e;
   // Sonnenbahn von Ost nach West
   const p=clamp((t-.19)/.62,0,1),th=p*Math.PI;if(e>-.05)SUNDIR.set(Math.cos(th)*.85,Math.sin(th)*.75+.12,-.5+Math.sin(th)*.1).normalize();else SUNDIR.copy(moonDir);
   skyMat.uniforms.sd.value.copy(SUNDIR);skyMat.uniforms.md.value.copy(moonDir);skyMat.uniforms.night.value=night;skyMat.uniforms.dusk.value=dusk;skyMat.uniforms.tw.value=now*.002;
-  sun.intensity=lerp(.5,2.5,sstep(0,.4,e));sun.color.copy(e>-.05?C_('#ff9a50','#ffc890',sstep(0,.45,e)):new T.Color('#7f8fc0'));
-  hemi.intensity=lerp(.6,1.55,day);hemi.color.copy(C_('#3a4a7a','#ffe6c8',day));hemi.groundColor.copy(C_('#141a26','#4a5a30',day));
-  const fogC=C_('#1a1e30','#d9b09a',day).lerp(new T.Color('#c8805a'),dusk*.6);scene.fog.color.copy(fogC);ENV.out.fog=fogC.getStyle();scene.fog.near=lerp(45,70,day);scene.fog.far=lerp(240,330,day);
-  cloudM.color.copy(C_('#2a2e44','#ffd9c0',day).lerp(new T.Color('#ffb090'),dusk*.7));
+  sun.intensity=e>-.05?lerp(.9,2.5,sstep(0,.4,e)):1.15;sun.color.copy(e>-.05?C_('#ff9a50','#ffc890',sstep(0,.45,e)):new T.Color('#a8b8e8'));renderer.toneMappingExposure=lerp(1.3,1.08,day);
+  hemi.intensity=lerp(1.15,1.55,day);hemi.color.copy(C_('#6a7cb8','#ffe6c8',day));hemi.groundColor.copy(C_('#2c3650','#4a5a30',day));
+  const fogC=C_('#2e3656','#d9b09a',day).lerp(new T.Color('#c8805a'),dusk*.6);scene.fog.color.copy(fogC);ENV.out.fog=fogC.getStyle();scene.fog.near=lerp(45,70,day);scene.fog.far=lerp(240,330,day);
+  cloudM.color.copy(C_('#3c4262','#ffd9c0',day).lerp(new T.Color('#ffb090'),dusk*.7));
   const ph=e>.4?'day':e>0?(p<.5?'dawn':'dusk'):'night';
   if(DAY.phase&&ph!==DAY.phase&&started&&!P.inDun){if(ph==='night')logMsg('Die Nacht senkt sich über das Dornfeldtal. Sterne erscheinen.','#bfe8ff');else if(ph==='dawn'&&DAY.phase==='night')logMsg('Der Morgen graut über dem Tal.','#ffe9a0');else if(ph==='dusk')logMsg('Die Sonne sinkt. Zeit, ans Lagerfeuer zurückzukehren.','#ffd27a')}
   DAY.phase=ph}
@@ -1571,7 +1571,7 @@ function buildBar(){const bar=$('bar');bar.innerHTML='';abEls.length=0;
   const j=mk('<svg viewBox="0 0 24 24"><path d="M12 3l8 9h-5v9H9v-9H4z"/></svg>','ib2',jump);j.setAttribute('aria-label','Springen');abEls.jump=j;
   const t=mk('<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 3v3H8v2h3v3h2v-3h3v-2h-3V8z"/></svg>','ib2',cycleTarget);t.setAttribute('aria-label','Nächstes Ziel');abEls.tgt=t;
   layoutBar()}
-function layoutBar(){if(!abEls.length)return;const k=clamp((innerHeight-140)/270,.62,1.12),c=66*k,B=16;
+function layoutBar(){if(!abEls.length)return;const k=clamp((innerHeight-140)/330,.55,.95),c=62*k,B=12;
   const put=(el,ang,R,s)=>{const a=ang*Math.PI/180;el.style.width=el.style.height=s*k+'px';el.style.right=(c+R*k*Math.cos(a))+'px';el.style.bottom=(c+B+R*k*Math.sin(a))+'px'};
   put(abEls[0].el,0,0,90);const R1=114,R2=190;
   put(abEls[1].el,0,R1,58);put(abEls[2].el,30,R1,58);put(abEls[3].el,60,R1,58);put(abEls[4].el,90,R1,58);
