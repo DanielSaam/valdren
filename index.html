@@ -572,12 +572,15 @@ const ANIM={
  spider:{idle:'SpiderArmature|Spider_Idle',walk:'SpiderArmature|Spider_Walk',run:'SpiderArmature|Spider_Walk',atk:'SpiderArmature|Spider_Attack',death:'SpiderArmature|Spider_Death'},
  rat:{idle:'RatArmature|Rat_Idle',walk:'RatArmature|Rat_Walk',run:'RatArmature|Rat_Run',atk:'RatArmature|Rat_Attack',death:'RatArmature|Rat_Death'}};
 function cloneMats(root,list){root.traverse(c=>{if(c.isMesh){const f=m=>{const n=m.clone();list.push(n);return n};c.material=Array.isArray(c.material)?c.material.map(f):f(c.material)}})}
+// Waffen, die die KayKit-Figuren zusätzlich mitbringen und die unter die Füße ragen bzw. doppelt in der Hand liegen
+const HIDEPROP=new Set(['1H_Crossbow','2H_Crossbow','Throwable']);
 function charModel(name,o){o=o||{};const src=GLB[name];const sc=SkeletonUtils.clone(src.scene);const g=new T.Group(),body=new T.Group();g.add(body);body.add(sc);
   if(o.ry)sc.rotation.y=o.ry;
+  sc.traverse(c=>{if(c.isMesh&&HIDEPROP.has(c.name))c.visible=false});
   const emats=[];cloneMats(sc,emats);sc.traverse(c=>{if(c.isSkinnedMesh)c.frustumCulled=false});if(o.tint){const tc=new T.Color(o.tint);for(const m of emats)m.color.multiply(tc)}
   const mixer=new T.AnimationMixer(sc),acts={};const A=Object.assign({},ANIM[o.set||'hum'],o.anims||{});for(const key in A){const clip=src.anims.find(a=>a.name===A[key]);if(clip)acts[key]=mixer.clipAction(clip)}
   // measure the real (skinned) size in the idle pose, then scale to the wanted height
-  let hm=src.h,minY=src.minY;if(acts.idle){acts.idle.play();mixer.update(.01);sc.updateMatrixWorld(true);const bb=new T.Box3(),tb=new T.Box3();sc.traverse(c=>{if(c.isSkinnedMesh){c.skeleton.update();c.computeBoundingBox();tb.copy(c.boundingBox).applyMatrix4(c.matrixWorld);bb.union(tb)}else if(c.isMesh){tb.setFromObject(c);bb.union(tb)}});if(!bb.isEmpty()){hm=bb.max.y-bb.min.y;minY=bb.min.y}acts.idle.stop()}
+  let hm=src.h,minY=src.minY;if(acts.idle){acts.idle.play();mixer.update(.01);sc.updateMatrixWorld(true);const bb=new T.Box3(),tb=new T.Box3(),fb=new T.Box3();sc.traverse(c=>{if(!c.visible)return;if(c.isSkinnedMesh){c.skeleton.update();c.computeBoundingBox();tb.copy(c.boundingBox).applyMatrix4(c.matrixWorld);bb.union(tb);fb.union(tb)}else if(c.isMesh){tb.setFromObject(c);bb.union(tb)}});if(!fb.isEmpty())bb.min.y=fb.min.y;if(!bb.isEmpty()){hm=bb.max.y-bb.min.y;minY=bb.min.y}acts.idle.stop()}
   const k=o.h?o.h/hm:(o.scale||1);body.scale.setScalar(k);sc.position.y=-minY;
   const m={g,body,sc,mixer,acts,emats,type:'glb',cur:null,busy:0,h:(o.h||hm*k),atkTs:o.atkTs||1.5};
   m.setEm=(r,g2,b)=>{for(const mt of emats)mt.emissive.setRGB(r,g2,b)};
